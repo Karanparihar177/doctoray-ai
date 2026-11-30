@@ -4,7 +4,7 @@ A small Python job that turns a doctor-patient **video call** into a **transcrip
 through your **existing Node.js backend APIs**. No database, no queue, no web server: one command, one appointment id.
 
 ```
-python -m summarizer <appointment_id>
+python -m src <appointment_id>
 ```
 
 ```
@@ -24,7 +24,7 @@ Requirements: Python 3.12, `ffmpeg` on the PATH (`sudo apt install ffmpeg` or `b
 
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt                # run every command from the repo root (the package is `src`)
 python -m spacy download en_core_web_sm      # used by Presidio to find names (skip with PII_ENGINE=regex)
 cp .env.example .env                         # then fill it in (section 2)
 ```
@@ -32,10 +32,10 @@ cp .env.example .env                         # then fill it in (section 2)
 Try it without writing anything to your backend:
 
 ```bash
-python -m summarizer 12345 --dry-run --pretty
+python -m src 12345 --dry-run --pretty
 ```
 
-Then for real: `python -m summarizer 12345`. Results land in `./output/12345/` too (section 6).
+Then for real: `python -m src 12345`. Results land in `./output/12345/` too (section 6).
 
 ## 2. Configuration (`.env`)
 
@@ -61,12 +61,12 @@ Everything else is in `.env.example` with comments.
 | `POST {BASE}/appointments/{id}/transcript` | Body: `{ transcript, segments:[{start,end,speaker,text}], language, durationSeconds, provider, model }` |
 | `POST {BASE}/appointments/{id}/summary` | Body: `{ summary (Markdown text), summaryJson (structured), metadata:{ generatedAt, model, guardrailsPassed, urgentFlags, aiGenerated } }` |
 
-**If your endpoints expect other field names, edit `summarizer/payloads.py`** (one small file). Unsigned S3 URLs are
+**If your endpoints expect other field names, edit `src/integrations/backend_api/payloads.py`** (one small file). Unsigned S3 URLs are
 fetched with your AWS credentials; pre-signed URLs are fetched over plain HTTP. The backend token is never sent to S3.
 
 ## 4. Run it as a background job from Node.js
 
-Copy `node-example/summarizer.js` into your Node project and call it when a call ends:
+Copy `clients/node/summarizer.js` into your Node project (set `SUMMARIZER_DIR` to this folder) and call it when a call ends:
 
 ```js
 const { summarizeAppointment } = require('./summarizer');
@@ -124,22 +124,44 @@ the draft is kept in `output/<id>/summary_rejected.json` and the exit code is 3.
 
 ```bash
 pip install -r requirements-dev.txt && python -m pytest -q
+lint-imports        # checks the module boundaries described in section 9
 ```
 
-27 tests: guardrails, full graph runs (happy path, retry, rejection, blocks, failure classification), backend client
+27 tests in `tests/unit/<module>/` and `tests/integration/`: guardrails, full graph runs (happy path, retry, rejection, blocks, failure classification), backend client
 (shapes, S3 parsing, error mapping, retries), Deepgram parsing, the CLI contract, and one integration test that runs a
 local fake backend over real HTTP with a real video, real ffmpeg and real Presidio (skipped if ffmpeg is missing).
 
 ## 9. Layout
 
+One Python package (`src/`, imported as `src`), split into modules that each own one job. A module exposes its
+public API in its `__init__.py`; other modules import only from there.
+
 ```
-summarizer/__main__.py   CLI                       summarizer/backend.py    Node API client + S3 download
-summarizer/runner.py     run one appointment       summarizer/media.py      ffmpeg
-summarizer/graph.py      LangGraph pipeline        summarizer/stt.py        Deepgram
-summarizer/llm.py        Gemini (LangChain)        summarizer/pii.py        PII masking
-summarizer/guardrails/   input.py, output.py       summarizer/payloads.py   JSON sent to your backend  <- edit me
-summarizer/config.py     settings                  node-example/summarizer.js  Node.js wrapper
+src/
+  cli/             command-line entry point (JSON result on stdout, exit codes)
+  pipeline/        orchestration only
+    nodes.py         the stages (fetch videos, extract audio, transcribe, save, guardrails, summarise, save)
+    graph.py         LangGraph wiring between the stages
+    ports.py         interfaces the pipeline depends on (+ the Deps bundle)
+    container.py     the ONE place that picks concrete providers (Deepgram, Gemini, ffmpeg, ...)
+    runner.py        runs one appointment, builds the result
+  integrations/    adapters for external systems, independent of each other
+    backend_api/     Node.js API client, payloads.py (JSON sent to your backend  <- edit me), video ref parsing
+    storage/         S3 / HTTP video download, local output copy
+    media/           ffmpeg
+    stt/             Deepgram
+    llm/             Gemini (LangChain)
+  guardrails/      input/ (injection, LLM screen) and output/ (groundedness, safety, urgent flags, LLM judge)
+  summarization/   ClinicalSummary schema, prompt, service, Markdown rendering
+  transcription/   transcript models, provider interfaces, formatting
+  privacy/         PII masking
+  core/            settings (one section per module), errors, logging, metrics, LLM interface
+clients/node/summarizer.js   Node.js wrapper
 ```
+
+Dependencies only point downwards: `cli -> pipeline -> integrations -> guardrails -> summarization -> privacy |
+transcription -> core`. Domain modules never import a vendor SDK, so switching Deepgram or Gemini means writing one
+adapter in `integrations/` and changing `pipeline/container.py`. `lint-imports` enforces this (rules in `.importlinter`).
 
 ## 10. Troubleshooting
 

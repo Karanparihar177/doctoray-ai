@@ -6,3 +6,33 @@ __pycache__/
 *.pyc
 .pytest_cache/
 */__pycache__/
+
+# IDE
+.idea/
+.vscode/
+
+# Temporary processing files
+temp/
+tmp/
+data/recordings/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+
+# Test data
+*.part
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.flac
+
+# Dev data tracked in git: public PriMock57 transcripts, generated audio and
+# Deepgram transcripts. WAV files and data/recordings/ stay ignored (see above).
+# Real consultation files must never be committed, so the default
+# "appointment" names stay ignored.
+data/audio/appointment*
+data/transcripts/appointment*

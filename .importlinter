@@ -1,0 +1,25 @@
+# Module boundaries. Run from the repo root: lint-imports
+[importlinter]
+root_package = src
+
+[importlinter:contract:layers]
+name = Dependencies point downwards only
+type = layers
+layers =
+    src.cli
+    src.pipeline
+    src.integrations
+    src.guardrails
+    src.summarization
+    src.privacy | src.transcription
+    src.core
+
+[importlinter:contract:integrations]
+name = Integrations are independent of each other
+type = independence
+modules =
+    src.integrations.backend_api
+    src.integrations.storage
+    src.integrations.media
+    src.integrations.stt
+    src.integrations.llm
