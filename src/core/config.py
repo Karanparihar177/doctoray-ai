@@ -43,7 +43,7 @@ class StorageSettings(_Section):
     aws_region: str = ""
     s3_bucket: str = "doctoray-s3"  # only needed if the backend returns bare keys like "recordings/42/call.mp4"
     work_dir: str = "./work"  # temporary video/audio, deleted after every run
-    output_dir: str = "./output"  # local copy of transcript / summary / run report
+    output_dir: str = "./result"  # local copy of transcript / summary / run report
     save_local_copy: bool = True
 
 
