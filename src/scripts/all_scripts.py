@@ -103,7 +103,7 @@ def build_pipeline(settings: AppSettings, name: str) -> tuple[Pipeline, RunMetri
         settings=settings, backend=LocalBackend(store), downloader=NoDownloader(), media=FfmpegMedia(settings.media),
         stt=build_stt_provider(settings.stt),
         llm=SummarizationService(llm, settings.llm.summary_language) if llm else None,
-        pii=PiiRedactor(settings.privacy.pii_engine, "en", settings.privacy.pii_score_threshold),
+        pii=PiiRedactor(settings.privacy.pii_engine, settings.privacy.pii_languages, settings.privacy.pii_score_threshold),
         input_guard=InputGuardrails(settings.guardrails, LlmInputScreen(llm) if llm else None),
         output_guard=OutputGuardrails(settings.guardrails, LlmGroundednessJudge(llm) if llm else None),
         metrics=metrics, local=store, workdir=workdir,

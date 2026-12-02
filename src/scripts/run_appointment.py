@@ -101,7 +101,7 @@ def build_pipeline(settings: AppSettings, appointment_id: str, save_to_backend: 
         media=FfmpegMedia(settings.media),
         stt=build_stt_provider(settings.stt),
         llm=SummarizationService(llm, settings.llm.summary_language),
-        pii=PiiRedactor(settings.privacy.pii_engine, "en", settings.privacy.pii_score_threshold),
+        pii=PiiRedactor(settings.privacy.pii_engine, settings.privacy.pii_languages, settings.privacy.pii_score_threshold),
         input_guard=InputGuardrails(settings.guardrails, LlmInputScreen(llm)),
         output_guard=OutputGuardrails(settings.guardrails, LlmGroundednessJudge(llm)),
         metrics=metrics, local=store, workdir=workdir,

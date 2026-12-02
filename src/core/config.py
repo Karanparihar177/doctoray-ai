@@ -95,15 +95,16 @@ class LlmSettings(_Section):
 
 
 class PrivacySettings(_Section):
-    pii_engine: Literal["presidio", "regex"] = "presidio"
+    pii_engine: Literal["presidio", "regex"] = "regex"
+    pii_languages: str = "en,ar"  # comma-separated Presidio languages
     pii_score_threshold: float = 0.6
 
 
 class GuardrailSettings(_Section):
     min_transcript_words: int = 30
-    injection_action: Literal["block", "flag"] = "block"
+    injection_action: Literal["block", "flag"] = "flag"
     groundedness_threshold: int = 85  # rapidfuzz partial_ratio, 0-100
-    max_ungrounded_ratio: float = 0.50
+    max_ungrounded_ratio: float = 0.10
     groundedness_llm_judge: bool = False
     max_summary_attempts: int = 2
     # No clinician review step: what happens if the summary still fails output guardrails after the retry?
