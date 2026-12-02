@@ -1,9 +1,12 @@
-"""Deepgram Nova speech-to-text (pre-recorded audio, with speaker diarization). Implements transcription.SttProvider."""
+"""Deepgram Nova speech-to-text (pre-recorded audio, with speaker diarization) wrapped as a LangChain Runnable.
+
+Implements transcription.SttProvider."""
 from __future__ import annotations
 
 from pathlib import Path
 
 import httpx
+from langchain_core.runnables import Runnable, RunnableLambda
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
 from src.core.config import SttSettings
@@ -21,10 +24,21 @@ class DeepgramStt:
     def __init__(self, settings: SttSettings):
         self.api_key = settings.deepgram_api_key
         self.model = settings.deepgram_model
+        self._runnable: Runnable[tuple[Path, str | None], SttResult] = RunnableLambda(
+            lambda req: self._transcribe_with_retry(req[0], req[1])
+        ).with_config({
+            "run_name": "stt_deepgram",
+            "tags": ["stt", "deepgram"],
+            "metadata": {"provider": self.name, "model": self.model},
+        })
+
+    def as_runnable(self) -> Runnable[tuple[Path, str | None], SttResult]:
+        """Return the LangChain Runnable for composition (e.g. `.with_fallbacks(...)`)."""
+        return self._runnable
 
     @retry(retry=retry_if_exception_type(TransientError), stop=stop_after_attempt(3),
            wait=wait_exponential(multiplier=2, max=30), reraise=True)
-    def transcribe(self, audio: Path, language: str | None) -> SttResult:
+    def _transcribe_with_retry(self, audio: Path, language: str | None) -> SttResult:
         params = {"model": self.model, "smart_format": "true", "punctuate": "true", "diarize": "true", "utterances": "true"}
         if language:
             params["language"] = language
@@ -57,4 +71,13 @@ class DeepgramStt:
             text = ((channel.get("alternatives") or [{}])[0].get("transcript") or "").strip()
             if text:
                 segments = [Segment(0.0, float(data.get("metadata", {}).get("duration", 0.0)), None, text)]
-        return SttResult(segments, channel.get("detected_language") or language, data.get("metadata", {}).get("duration"))
+        return SttResult(
+            segments=segments,
+            language=channel.get("detected_language") or language,
+            duration=data.get("metadata", {}).get("duration"),
+            provider=self.name,
+            model=self.model,
+        )
+
+    def transcribe(self, audio: Path, language: str | None) -> SttResult:
+        return self._runnable.invoke((audio, language))

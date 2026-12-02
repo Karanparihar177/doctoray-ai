@@ -11,8 +11,8 @@ Speaker = Literal["doctor", "patient", "other", "unknown"]
 class SummaryItem(BaseModel):
     text: str = Field(description="One concise statement, written in the summary language.")
     speaker: Speaker = Field(default="unknown", description="Who said it.")
-    evidence_quote: str = Field(
-        default="", description="EXACT contiguous excerpt (max 25 words) copied from the transcript that supports this item."
+    evidence_quote: str | None = Field(
+        default=None, description="EXACT contiguous excerpt (max 25 words) copied from the transcript that supports this item."
     )
     verified: bool | None = Field(default=None, description="Set by the system. Always leave null.")
 
@@ -20,7 +20,7 @@ class SummaryItem(BaseModel):
 class MedicationItem(BaseModel):
     name: str = Field(description="Medication name exactly as spoken.")
     instruction: str | None = Field(default=None, description="Dose / frequency / duration ONLY if spoken, else null.")
-    evidence_quote: str = Field(default="", description="EXACT excerpt (max 25 words) from the transcript.")
+    evidence_quote: str | None = Field(default=None, description="EXACT excerpt (max 25 words) from the transcript.")
     verified: bool | None = Field(default=None, description="Set by the system. Always leave null.")
 
 

@@ -68,24 +68,34 @@ class Pipeline:
         language = None if self.s.stt.stt_language.lower() in ("", "auto") else self.s.stt.stt_language
         segments: list[Segment] = []
         detected, offset = None, 0.0
+        used_provider, used_model = self.d.stt.name, self.d.stt.model
         for path, duration in zip(state["audio_paths"], state["audio_durations"]):
             with ls.trace(name="stt_transcribe", run_type="tool",
                           inputs={"provider": self.d.stt.name, "model": self.d.stt.model, "audio_seconds": round(duration, 1)}) as rt:
                 result = self.d.stt.transcribe(Path(path), language)
-                rt.end(outputs={"segments": len(result.segments), "language": result.language})
+                used_provider = result.provider or self.d.stt.name
+                used_model = result.model or self.d.stt.model
+                rt.end(outputs={"provider": used_provider, "model": used_model,
+                                "segments": len(result.segments), "language": result.language})
             segments += [Segment(x.start + offset, x.end + offset, x.speaker, x.text) for x in result.segments]
             detected = detected or result.language
             offset += duration  # multiple recordings of one appointment are joined in order
         if not segments:
             raise PermanentError("no speech detected in the recording")
 
-        raw = {"provider": self.d.stt.name, "model": self.d.stt.model, "language": detected,
+        raw = {"provider": used_provider, "model": used_model, "language": detected,
                "duration_seconds": round(state["audio_seconds"], 1), "segments": [asdict(x) for x in segments]}
         raw_path = self.d.workdir / "transcript.raw.json"
         raw_path.write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
+        price_map = {
+            "deepgram": self.s.stt.deepgram_price_per_hour,
+            "groq": self.s.stt.groq_price_per_hour,
+            "sarvam": self.s.stt.sarvam_price_per_hour,
+        }
+        price_per_hour = price_map.get(used_provider, self.s.stt.deepgram_price_per_hour)
         self.d.metrics.stt = {
-            "provider": self.d.stt.name, "model": self.d.stt.model, "audio_seconds": raw["duration_seconds"],
-            "cost_usd": round(state["audio_seconds"] / 3600 * self.s.stt.deepgram_price_per_hour, 6)}
+            "provider": used_provider, "model": used_model, "audio_seconds": raw["duration_seconds"],
+            "cost_usd": round(state["audio_seconds"] / 3600 * price_per_hour, 6)}
         return {"raw_transcript_path": str(raw_path), "stt_language": detected}
 
     @_stage("save_transcript")

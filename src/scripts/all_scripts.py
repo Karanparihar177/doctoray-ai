@@ -30,10 +30,10 @@ from src.core.logging import setup_logging
 from src.core.metrics import RunMetrics
 from src.guardrails import InputGuardrails, LlmGroundednessJudge, LlmInputScreen, OutputGuardrails
 from src.integrations.backend_api import build_summary_payload, build_transcript_payload
-from src.integrations.llm import GeminiLlm
+from src.integrations.llm import build_llm_provider
 from src.integrations.media import FfmpegMedia
 from src.integrations.storage import LocalCopy
-from src.integrations.stt import DeepgramStt
+from src.integrations.stt import build_stt_provider
 from src.pipeline import Deps
 from src.pipeline.nodes import Pipeline
 from src.privacy import PiiRedactor
@@ -75,9 +75,12 @@ class NoDownloader:
 
 def check_keys(settings: AppSettings, need_stt: bool, need_llm: bool) -> None:
     """Fail early with a clear message instead of a provider 401 halfway through."""
-    missing = [name for name, needed, value in (("DEEPGRAM_API_KEY", need_stt, settings.stt.deepgram_api_key),
-                                                ("GEMINI_API_KEY", need_llm, settings.llm.gemini_api_key))
-               if needed and not value]
+    missing = [name for name, needed, value in (
+        ("DEEPGRAM_API_KEY, GROQ_API_KEY, or SARVAM_API_KEY",
+         need_stt,
+         settings.stt.deepgram_api_key or settings.stt.groq_api_key or settings.stt.sarvam_api_key),
+        ("GEMINI_API_KEY or GROQ_API_KEY", need_llm, settings.llm.gemini_api_key or settings.llm.groq_llm_api_key),
+    ) if needed and not value]
     if missing:
         raise PipelineError(f"missing in .env: {', '.join(missing)}")
 
@@ -90,11 +93,15 @@ def build_pipeline(settings: AppSettings, name: str) -> tuple[Pipeline, RunMetri
 
     metrics = RunMetrics(settings.llm.gemini_price_input_per_m, settings.llm.gemini_price_output_per_m,
                          settings.stt.deepgram_price_per_hour)
-    llm = GeminiLlm(settings.llm, usage_sink=metrics.record_llm) if settings.llm.gemini_api_key else None
+    llm = (
+        build_llm_provider(settings.llm, usage_sink=metrics.record_llm)
+        if (settings.llm.gemini_api_key or settings.llm.groq_llm_api_key)
+        else None
+    )
     store = LocalCopy(settings.storage.output_dir, enabled=True)  # always keep files: this is a test run
     deps = Deps(
         settings=settings, backend=LocalBackend(store), downloader=NoDownloader(), media=FfmpegMedia(settings.media),
-        stt=DeepgramStt(settings.stt),
+        stt=build_stt_provider(settings.stt),
         llm=SummarizationService(llm, settings.llm.summary_language) if llm else None,
         pii=PiiRedactor(settings.privacy.pii_engine, "en", settings.privacy.pii_score_threshold),
         input_guard=InputGuardrails(settings.guardrails, LlmInputScreen(llm) if llm else None),

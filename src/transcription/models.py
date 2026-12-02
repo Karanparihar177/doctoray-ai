@@ -17,3 +17,5 @@ class SttResult:
     segments: list[Segment] = field(default_factory=list)
     language: str | None = None
     duration: float | None = None
+    provider: str | None = None
+    model: str | None = None
