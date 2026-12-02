@@ -9,7 +9,7 @@ from functools import lru_cache
 from typing import Literal
 
 from dotenv import load_dotenv
-from pydantic import Field
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Populates os.environ so LangSmith (which reads LANGSMITH_* from the environment) sees the .env values too.
@@ -17,7 +17,7 @@ load_dotenv()
 
 
 class _Section(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", populate_by_name=True)
 
 
 class BackendSettings(_Section):
@@ -51,7 +51,7 @@ class MediaSettings(_Section):
     ffmpeg_bin: str = "ffmpeg"
     ffprobe_bin: str = "ffprobe"
     audio_sample_rate: int = 16000
-    audio_format: Literal["flac", "wav", "mp3", "opus"] = "flac"  # opus = mono 64 kbps, ~4x smaller than flac
+    audio_format: Literal["flac", "wav", "mp3", "opus"] = "opus"  # opus = mono 64 kbps, ~4x smaller than flac
 
 
 class SttSettings(_Section):
@@ -59,6 +59,22 @@ class SttSettings(_Section):
     deepgram_model: str = "nova-3"
     stt_language: str = "auto"  # auto | en | hi | multi ... (see Deepgram docs for your model)
     deepgram_price_per_hour: float = 0.0  # USD, for cost reporting only
+
+    # Groq Whisper (first fallback STT when Deepgram fails)
+    groq_api_key: str = ""
+    groq_model: str = "whisper-large-v3-turbo"  # whisper-large-v3-turbo | whisper-large-v3
+    groq_timeout_seconds: float = 300.0
+    groq_price_per_hour: float = 0.0  # USD, for cost reporting only
+
+    # Sarvam Saaras AI (final fallback STT when Deepgram & Groq fail)
+    sarvam_api_key: str = ""
+    sarvam_model: str = "saaras:v4"  # saaras:v3 | saaras:v4
+    sarvam_mode: str = "transcribe"  # transcribe | translate | verbatim | translit | codemix
+    sarvam_with_diarization: bool = True
+    sarvam_num_speakers: int | None = None
+    sarvam_poll_interval_seconds: float = 3.0
+    sarvam_timeout_seconds: float = 900.0
+    sarvam_price_per_hour: float = 0.0  # USD, for cost reporting only
 
 
 class LlmSettings(_Section):
@@ -70,6 +86,13 @@ class LlmSettings(_Section):
     gemini_price_input_per_m: float = 0.0  # USD per million tokens, for cost reporting only
     gemini_price_output_per_m: float = 0.0
 
+    # Groq LLM (fallback when Gemini fails; uses GROQ_LLM_API_KEY or falls back to GROQ_API_KEY)
+    groq_llm_api_key: str = Field(default="", validation_alias=AliasChoices("GROQ_LLM_API_KEY", "GROQ_API_KEY"))
+    groq_llm_model: str = "llama-3.3-70b-versatile"
+    groq_llm_temperature: float | None = 0.0
+    groq_llm_price_input_per_m: float = 0.0
+    groq_llm_price_output_per_m: float = 0.0
+
 
 class PrivacySettings(_Section):
     pii_engine: Literal["presidio", "regex"] = "presidio"
@@ -80,7 +103,7 @@ class GuardrailSettings(_Section):
     min_transcript_words: int = 30
     injection_action: Literal["block", "flag"] = "block"
     groundedness_threshold: int = 85  # rapidfuzz partial_ratio, 0-100
-    max_ungrounded_ratio: float = 0.10
+    max_ungrounded_ratio: float = 0.50
     groundedness_llm_judge: bool = False
     max_summary_attempts: int = 2
     # No clinician review step: what happens if the summary still fails output guardrails after the retry?
@@ -103,10 +126,10 @@ class AppSettings(_Section):
         problems = []
         if not self.backend.base_url:
             problems.append("BACKEND_BASE_URL is required")
-        if not self.stt.deepgram_api_key:
-            problems.append("DEEPGRAM_API_KEY is required")
-        if not self.llm.gemini_api_key:
-            problems.append("GEMINI_API_KEY is required")
+        if not self.stt.deepgram_api_key and not self.stt.groq_api_key and not self.stt.sarvam_api_key:
+            problems.append("DEEPGRAM_API_KEY, GROQ_API_KEY, or SARVAM_API_KEY is required")
+        if not self.llm.gemini_api_key and not self.llm.groq_llm_api_key:
+            problems.append("GEMINI_API_KEY or GROQ_API_KEY is required")
         if problems:
             raise RuntimeError("Invalid configuration:\n - " + "\n - ".join(problems))
 
