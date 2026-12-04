@@ -19,6 +19,32 @@ logger = logging.getLogger(__name__)
 EXIT_CODES = {"completed": 0, "failed": 1, "blocked": 2, "rejected": 3}
 
 
+def _report_failure(deps: Deps, appointment_id: str, transcript_saved: bool, error_message: str, error_obj: dict) -> None:
+    """Notify the backend of a failure before transcript (save_transcript) or before summary (save_summary)."""
+    try:
+        if not transcript_saved:
+            deps.backend.save_transcript(
+                appointment_id,
+                {"segments": []},
+                "",
+                status=2,
+                error_message=error_message,
+                error=error_obj,
+            )
+        else:
+            deps.backend.save_summary(
+                appointment_id,
+                None,
+                "",
+                {"model": deps.llm.model_name, "guardrails_passed": False, "urgent_flags": []},
+                status=2,
+                error_message=error_message,
+                error=error_obj,
+            )
+    except Exception as report_exc:
+        logger.warning("could not report failure to backend: %s", report_exc)
+
+
 def run(appointment_id: str, *, settings: AppSettings | None = None, deps: Deps | None = None, dry_run: bool = False) -> dict:
     settings = settings or get_settings()
     appointment_id = str(appointment_id)
@@ -43,11 +69,17 @@ def run(appointment_id: str, *, settings: AppSettings | None = None, deps: Deps 
             status = "rejected"
     except TransientError as exc:
         error, retryable = str(exc), True
+        _report_failure(deps, appointment_id, pipeline.transcript_saved, error,
+                        {"type": type(exc).__name__, "message": error, "retryable": True})
     except PermanentError as exc:
         error = str(exc)
+        _report_failure(deps, appointment_id, pipeline.transcript_saved, error,
+                        {"type": type(exc).__name__, "message": error, "retryable": False})
     except Exception as exc:  # unexpected bug: report it instead of crashing without a result
         logger.exception("pipeline crashed")
         error = f"{type(exc).__name__}: {exc}"
+        _report_failure(deps, appointment_id, pipeline.transcript_saved, error,
+                        {"type": type(exc).__name__, "message": str(exc), "retryable": False})
     finally:
         shutil.rmtree(deps.workdir, ignore_errors=True)  # videos / audio / raw temp file never outlive the run
 

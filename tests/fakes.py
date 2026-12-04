@@ -30,11 +30,13 @@ class FakeBackend:
             raise self.error
         return self.refs
 
-    def save_transcript(self, appointment_id, transcript, text):
-        self.transcripts.append((appointment_id, build_transcript_payload(transcript, text)))
+    def save_transcript(self, appointment_id, transcript, text, status=1, error_message=None, error=None):
+        self.transcripts.append((appointment_id, build_transcript_payload(
+            transcript, text, status=status, error_message=error_message, error=error)))
 
-    def save_summary(self, appointment_id, summary, markdown, meta):
-        self.summaries.append((appointment_id, build_summary_payload(summary, markdown, meta)))
+    def save_summary(self, appointment_id, summary, markdown, meta, status=1, error_message=None, error=None):
+        self.summaries.append((appointment_id, build_summary_payload(
+            summary, markdown, meta, status=status, error_message=error_message, error=error)))
 
 
 class FakeDownloader:

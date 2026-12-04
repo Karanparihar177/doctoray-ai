@@ -19,9 +19,26 @@ class AppointmentApi(Protocol):
 
     def get_video_refs(self, appointment_id: str) -> list[str]: ...
 
-    def save_transcript(self, appointment_id: str, transcript: dict, text: str) -> None: ...
+    def save_transcript(
+        self,
+        appointment_id: str,
+        transcript: dict,
+        text: str,
+        status: int = 1,
+        error_message: str | None = None,
+        error: dict | None = None,
+    ) -> None: ...
 
-    def save_summary(self, appointment_id: str, summary: ClinicalSummary, markdown: str, meta: dict) -> None: ...
+    def save_summary(
+        self,
+        appointment_id: str,
+        summary: ClinicalSummary | None,
+        markdown: str,
+        meta: dict,
+        status: int = 1,
+        error_message: str | None = None,
+        error: dict | None = None,
+    ) -> None: ...
 
 
 class VideoFetcher(Protocol):

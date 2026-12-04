@@ -63,13 +63,17 @@ class RecordingBackend:
     def get_video_refs(self, appointment_id):  # a real GET on the backend
         return self.client.get_video_refs(appointment_id)
 
-    def save_transcript(self, appointment_id, transcript, text):
-        self.store.write(appointment_id, "backend_transcript_payload.json", build_transcript_payload(transcript, text))
-        self.client.save_transcript(appointment_id, transcript, text)  # no-op in dry-run
+    def save_transcript(self, appointment_id, transcript, text, status=1, error_message=None, error=None):
+        self.store.write(appointment_id, "backend_transcript_payload.json", build_transcript_payload(
+            transcript, text, status=status, error_message=error_message, error=error))
+        self.client.save_transcript(appointment_id, transcript, text,
+                                    status=status, error_message=error_message, error=error)  # no-op in dry-run
 
-    def save_summary(self, appointment_id, summary, markdown, meta):
-        self.store.write(appointment_id, "backend_summary_payload.json", build_summary_payload(summary, markdown, meta))
-        self.client.save_summary(appointment_id, summary, markdown, meta)  # no-op in dry-run
+    def save_summary(self, appointment_id, summary, markdown, meta, status=1, error_message=None, error=None):
+        self.store.write(appointment_id, "backend_summary_payload.json", build_summary_payload(
+            summary, markdown, meta, status=status, error_message=error_message, error=error))
+        self.client.save_summary(appointment_id, summary, markdown, meta,
+                                 status=status, error_message=error_message, error=error)  # no-op in dry-run
 
 
 # --------------------------------------------------------------------------

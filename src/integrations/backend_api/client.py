@@ -62,16 +62,33 @@ class BackendClient:
         return refs
 
     # ---- write (the JSON bodies are built in payloads.py)
-    def save_transcript(self, appointment_id: str, transcript: dict, text: str) -> None:
+    def save_transcript(
+        self,
+        appointment_id: str,
+        transcript: dict,
+        text: str,
+        status: int = 1,
+        error_message: str | None = None,
+        error: dict | None = None,
+    ) -> None:
         if self.dry_run:
             logger.info("dry-run: transcript not sent to backend")
             return
         self._send(self.s.transcript_method, self.s.transcript_path, appointment_id, "save transcript",
-                   build_transcript_payload(transcript, text))
+                   build_transcript_payload(transcript, text, status=status, error_message=error_message, error=error))
 
-    def save_summary(self, appointment_id: str, summary: ClinicalSummary, markdown: str, meta: dict) -> None:
+    def save_summary(
+        self,
+        appointment_id: str,
+        summary: ClinicalSummary | None,
+        markdown: str,
+        meta: dict,
+        status: int = 1,
+        error_message: str | None = None,
+        error: dict | None = None,
+    ) -> None:
         if self.dry_run:
             logger.info("dry-run: summary not sent to backend")
             return
         self._send(self.s.summary_method, self.s.summary_path, appointment_id, "save summary",
-                   build_summary_payload(summary, markdown, meta))
+                   build_summary_payload(summary, markdown, meta, status=status, error_message=error_message, error=error))

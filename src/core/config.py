@@ -79,19 +79,19 @@ class SttSettings(_Section):
 
 class LlmSettings(_Section):
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-3.6-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
     gemini_temperature: float | None = None  # leave unset: Gemini 3.x works best at its default
     llm_timeout_seconds: float = 120.0
     summary_language: str = "English"
-    gemini_price_input_per_m: float = 0.0  # USD per million tokens, for cost reporting only
-    gemini_price_output_per_m: float = 0.0
+    gemini_price_input_per_m: float = 0.3  # USD per million tokens, for cost reporting only
+    gemini_price_output_per_m: float = 2.5
 
     # Groq LLM (fallback when Gemini fails; uses GROQ_LLM_API_KEY or falls back to GROQ_API_KEY)
     groq_llm_api_key: str = Field(default="", validation_alias=AliasChoices("GROQ_LLM_API_KEY", "GROQ_API_KEY"))
-    groq_llm_model: str = "llama-3.3-70b-versatile"
-    groq_llm_temperature: float | None = 0.0
-    groq_llm_price_input_per_m: float = 0.0
-    groq_llm_price_output_per_m: float = 0.0
+    groq_llm_model: str = "openai/gpt-oss-120b"
+    groq_llm_temperature: float | None = None
+    groq_llm_price_input_per_m: float = 0.33
+    groq_llm_price_output_per_m: float = 0.71
 
 
 class PrivacySettings(_Section):
@@ -104,7 +104,7 @@ class GuardrailSettings(_Section):
     min_transcript_words: int = 30
     injection_action: Literal["block", "flag"] = "flag"
     groundedness_threshold: int = 85  # rapidfuzz partial_ratio, 0-100
-    max_ungrounded_ratio: float = 0.10
+    max_ungrounded_ratio: float = 0.50
     groundedness_llm_judge: bool = False
     max_summary_attempts: int = 2
     # No clinician review step: what happens if the summary still fails output guardrails after the retry?

@@ -9,21 +9,40 @@ from datetime import datetime, timezone
 from src.summarization.schemas import ClinicalSummary
 
 
-def build_transcript_payload(raw: dict, text: str) -> dict:
-    return {
+def build_transcript_payload(
+    raw: dict,
+    text: str,
+    status: int = 1,
+    error_message: str | None = None,
+    error: dict | None = None,
+) -> dict:
+    payload: dict = {
         "transcript": text,  # readable text: "[00:12] SPEAKER_0: ..."
-        "segments": raw["segments"],  # [{start, end, speaker, text}]
+        "status": status,  # 1 = success, 2 = failed
+        "segments": raw.get("segments", []),  # [{start, end, speaker, text}]
         "language": raw.get("language"),
         "durationSeconds": raw.get("duration_seconds"),
         "provider": raw.get("provider"),
         "model": raw.get("model"),
     }
+    if status == 2 or error_message is not None or error is not None:
+        payload["errorMessage"] = error_message
+        payload["error"] = error
+    return payload
 
 
-def build_summary_payload(summary: ClinicalSummary, markdown: str, meta: dict) -> dict:
-    return {
+def build_summary_payload(
+    summary: ClinicalSummary | None,
+    markdown: str,
+    meta: dict,
+    status: int = 1,
+    error_message: str | None = None,
+    error: dict | None = None,
+) -> dict:
+    payload: dict = {
         "summary": markdown,  # readable text for display
-        "summaryJson": summary.model_dump(),  # structured version (with evidence quotes)
+        "summaryJson": summary.model_dump() if summary is not None else None,  # structured version (with evidence quotes)
+        "status": status,  # 1 = success, 2 = failed
         "metadata": {
             "generatedAt": datetime.now(timezone.utc).isoformat(),
             "model": meta.get("model"),
@@ -32,3 +51,7 @@ def build_summary_payload(summary: ClinicalSummary, markdown: str, meta: dict) -
             "aiGenerated": True,
         },
     }
+    if status == 2 or error_message is not None or error is not None:
+        payload["errorMessage"] = error_message
+        payload["error"] = error
+    return payload

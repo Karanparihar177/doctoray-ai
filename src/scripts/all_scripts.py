@@ -55,11 +55,13 @@ class LocalBackend:
     def get_video_refs(self, appointment_id):  # never called: we start from audio, not from an appointment
         raise PipelineError("local runs start from an audio file")
 
-    def save_transcript(self, appointment_id, transcript, text):
-        self.store.write(appointment_id, "backend_transcript_payload.json", build_transcript_payload(transcript, text))
+    def save_transcript(self, appointment_id, transcript, text, status=1, error_message=None, error=None):
+        self.store.write(appointment_id, "backend_transcript_payload.json", build_transcript_payload(
+            transcript, text, status=status, error_message=error_message, error=error))
 
-    def save_summary(self, appointment_id, summary, markdown, meta):
-        self.store.write(appointment_id, "backend_summary_payload.json", build_summary_payload(summary, markdown, meta))
+    def save_summary(self, appointment_id, summary, markdown, meta, status=1, error_message=None, error=None):
+        self.store.write(appointment_id, "backend_summary_payload.json", build_summary_payload(
+            summary, markdown, meta, status=status, error_message=error_message, error=error))
 
 
 class NoDownloader:

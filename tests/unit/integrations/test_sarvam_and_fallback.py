@@ -146,7 +146,7 @@ def test_build_stt_provider_selection():
     assert isinstance(all_three.primary, DeepgramStt)
     assert [type(p) for p in all_three.fallbacks] == [GroqStt, SarvamStt]
 
-    dg_sv = build_stt_provider(SttSettings(deepgram_api_key="dg", sarvam_api_key="sv"))
+    dg_sv = build_stt_provider(SttSettings(deepgram_api_key="dg", groq_api_key="", sarvam_api_key="sv"))
     assert isinstance(dg_sv, FallbackStt)
     assert isinstance(dg_sv.primary, DeepgramStt)
     assert [type(p) for p in dg_sv.fallbacks] == [SarvamStt]
