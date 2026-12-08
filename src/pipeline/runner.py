@@ -81,6 +81,7 @@ def run(appointment_id: str, *, settings: AppSettings | None = None, deps: Deps 
         _report_failure(deps, appointment_id, pipeline.transcript_saved, error,
                         {"type": type(exc).__name__, "message": str(exc), "retryable": False})
     finally:
+        logger.info("completed run for appointment %s with status=%s, error=%s, retryable=%s", appointment_id, status, error, retryable)
         shutil.rmtree(deps.workdir, ignore_errors=True)  # videos / audio / raw temp file never outlive the run
 
     report = final.get("guardrail_report") or {}

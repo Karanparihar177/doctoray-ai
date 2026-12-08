@@ -113,6 +113,13 @@ class GuardrailSettings(_Section):
     on_output_guardrail_failure: Literal["skip", "save"] = "skip"
 
 
+class ServerSettings(_Section):
+    """HTTP server entrypoint (src/cli/server.py)."""
+
+    max_concurrent: int = 2
+    summarizer_api_key: str = ""
+
+
 class AppSettings(_Section):
     log_level: str = "INFO"
     backend: BackendSettings = Field(default_factory=BackendSettings)
@@ -122,6 +129,7 @@ class AppSettings(_Section):
     llm: LlmSettings = Field(default_factory=LlmSettings)
     privacy: PrivacySettings = Field(default_factory=PrivacySettings)
     guardrails: GuardrailSettings = Field(default_factory=GuardrailSettings)
+    server: ServerSettings = Field(default_factory=ServerSettings)
 
     def validate_runtime(self) -> None:
         problems = []

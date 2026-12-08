@@ -1,0 +1,13 @@
+.venv/
+.git/
+.env
+.pytest_cache/
+.import_linter_cache/
+__pycache__/
+*.pyc
+work/
+result/
+tests/
+docs/
+clients/
+data/
