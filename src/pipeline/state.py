@@ -6,6 +6,7 @@ class PipelineState(TypedDict, total=False):
     nothing unmasked flows through the graph into LangSmith traces; only PII-redacted text does."""
 
     appointment_id: str
+    video_urls: list[str]
     video_paths: list
     audio_paths: list
     audio_durations: list

@@ -45,7 +45,14 @@ def _report_failure(deps: Deps, appointment_id: str, transcript_saved: bool, err
         logger.warning("could not report failure to backend: %s", report_exc)
 
 
-def run(appointment_id: str, *, settings: AppSettings | None = None, deps: Deps | None = None, dry_run: bool = False) -> dict:
+def run(
+    appointment_id: str,
+    *,
+    settings: AppSettings | None = None,
+    deps: Deps | None = None,
+    dry_run: bool = False,
+    video_urls: list[str] | None = None,
+) -> dict:
     settings = settings or get_settings()
     appointment_id = str(appointment_id)
     appointment_id_var.set(appointment_id)
@@ -58,8 +65,11 @@ def run(appointment_id: str, *, settings: AppSettings | None = None, deps: Deps 
     final: dict = {}
     status, error, retryable, trace_id = "failed", None, False, None
     try:
+        initial_state: dict = {"appointment_id": appointment_id}
+        if video_urls:
+            initial_state["video_urls"] = list(video_urls)
         with collect_runs() as collector:
-            final = graph.invoke({"appointment_id": appointment_id}, config=config)
+            final = graph.invoke(initial_state, config=config)
         trace_id = str(collector.traced_runs[0].id) if collector.traced_runs else None
         if final.get("blocked"):
             status = "blocked"

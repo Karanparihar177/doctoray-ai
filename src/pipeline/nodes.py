@@ -45,7 +45,12 @@ class Pipeline:
     # ---------------------------------------------------------------- video -> audio -> transcript
     @_stage("fetch_videos")
     def fetch_videos(self, state: PipelineState):
-        refs = self.d.backend.get_video_refs(state["appointment_id"])
+        refs = state.get("video_urls") or self.d.backend.get_video_refs(state["appointment_id"])
+        if isinstance(refs, str):
+            refs = [refs]
+        refs = [str(ref).strip() for ref in refs if str(ref).strip()]
+        if not refs:
+            raise PermanentError(f"appointment {state['appointment_id']} has no video")
         log_event(logger, "videos found", count=len(refs))
         paths = [str(self.d.downloader.download(ref, self.d.workdir, f"video_{i:02d}")) for i, ref in enumerate(refs)]
         return {"video_paths": paths}
