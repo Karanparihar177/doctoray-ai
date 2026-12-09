@@ -10,7 +10,7 @@ from src.core.config import AppSettings
 from src.core.metrics import RunMetrics
 from src.guardrails import InputGuardrails, OutputGuardrails
 from src.privacy import PiiRedactor
-from src.summarization import ClinicalSummary, Summarizer
+from src.summarization import ClinicalSummary, DocumentSummary, Summarizer
 from src.transcription import AudioExtractor, SttProvider
 
 
@@ -33,6 +33,23 @@ class AppointmentApi(Protocol):
         self,
         appointment_id: str,
         summary: ClinicalSummary | None,
+        markdown: str,
+        meta: dict,
+        status: int = 1,
+        error_message: str | None = None,
+        error: dict | None = None,
+    ) -> None: ...
+
+
+class DocumentApi(Protocol):
+    """Source of document references and destination for document summaries."""
+
+    def get_document_refs(self, document_id: str) -> list[str]: ...
+
+    def save_document_summary(
+        self,
+        document_id: str,
+        summary: DocumentSummary | None,
         markdown: str,
         meta: dict,
         status: int = 1,

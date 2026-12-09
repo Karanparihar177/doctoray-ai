@@ -1,11 +1,44 @@
 """Guardrails: input screening (before the LLM) and output verification (before saving)."""
 from src.guardrails.input import (
-    InputClassifier, InputGuardrailResult, InputGuardrails, InputVerdict, LlmInputScreen, detect_injection,
+    DocumentInputClassifier,
+    DocumentInputGuardrails,
+    DocumentInputVerdict,
+    InputClassifier,
+    InputGuardrailResult,
+    InputGuardrails,
+    InputVerdict,
+    LlmDocumentInputScreen,
+    LlmInputScreen,
+    detect_injection,
 )
 from src.guardrails.output import (
-    GroundednessJudge, GuardrailReport, Issue, JudgeVerdict, LlmGroundednessJudge, OutputGuardrails, detect_urgent_flags,
+    DocumentOutputGuardrails,
+    GroundednessJudge,
+    GuardrailReport,
+    Issue,
+    JudgeVerdict,
+    LlmGroundednessJudge,
+    OutputGuardrails,
+    detect_urgent_flags,
 )
 
-__all__ = ["InputClassifier", "InputGuardrailResult", "InputGuardrails", "InputVerdict", "LlmInputScreen",
-           "detect_injection", "GroundednessJudge", "GuardrailReport", "Issue", "JudgeVerdict", "LlmGroundednessJudge",
-           "OutputGuardrails", "detect_urgent_flags"]
+__all__ = [
+    "DocumentInputClassifier",
+    "DocumentInputGuardrails",
+    "DocumentInputVerdict",
+    "DocumentOutputGuardrails",
+    "GroundednessJudge",
+    "GuardrailReport",
+    "InputClassifier",
+    "InputGuardrailResult",
+    "InputGuardrails",
+    "InputVerdict",
+    "Issue",
+    "JudgeVerdict",
+    "LlmDocumentInputScreen",
+    "LlmGroundednessJudge",
+    "LlmInputScreen",
+    "OutputGuardrails",
+    "detect_injection",
+    "detect_urgent_flags",
+]

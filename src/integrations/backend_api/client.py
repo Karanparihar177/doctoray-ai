@@ -16,8 +16,9 @@ from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_ex
 
 from src.core.config import BackendSettings
 from src.core.errors import PermanentError, TransientError
-from src.integrations.backend_api.payloads import build_summary_payload, build_transcript_payload
+from src.integrations.backend_api.payloads import build_document_summary_payload, build_summary_payload, build_transcript_payload
 from src.integrations.backend_api.refs import extract_refs
+from src.summarization.doc_schemas import DocumentSummary
 from src.summarization.schemas import ClinicalSummary
 
 logger = logging.getLogger(__name__)
@@ -37,14 +38,14 @@ class BackendClient:
 
     @retry(retry=retry_if_exception_type(TransientError), stop=stop_after_attempt(3),
            wait=wait_exponential(multiplier=2, max=20), reraise=True)
-    def _send(self, method: str, path: str, appointment_id: str, what: str, json: dict | None = None):
-        url = f"{self.base}{path.format(appointment_id=appointment_id)}"
+    def _send(self, method: str, path: str, entity_id: str, what: str, json: dict | None = None):
+        url = f"{self.base}{path.format(appointment_id=entity_id, document_id=entity_id)}"
         try:
             resp = httpx.request(method, url, headers=self._headers(), json=json, timeout=self.s.timeout_seconds)
         except httpx.HTTPError as exc:
             raise TransientError(f"{what}: backend unreachable: {exc}") from exc
         if resp.status_code == 404:
-            raise PermanentError(f"{what}: appointment {appointment_id} not found (404)")
+            raise PermanentError(f"{what}: {entity_id} not found (404)")
         if resp.status_code in (401, 403):
             raise PermanentError(f"{what}: backend rejected the credentials ({resp.status_code})")
         if resp.status_code in (408, 429) or resp.status_code >= 500:
@@ -59,6 +60,13 @@ class BackendClient:
         refs = extract_refs(resp.json())
         if not refs:
             raise PermanentError(f"appointment {appointment_id} has no video")
+        return refs
+
+    def get_document_refs(self, document_id: str) -> list[str]:
+        resp = self._send("GET", self.s.documents_path, document_id, "fetch documents")
+        refs = extract_refs(resp.json())
+        if not refs:
+            raise PermanentError(f"document {document_id} has no file")
         return refs
 
     # ---- write (the JSON bodies are built in payloads.py)
@@ -92,3 +100,26 @@ class BackendClient:
             return
         self._send(self.s.summary_method, self.s.summary_path, appointment_id, "save summary",
                    build_summary_payload(summary, markdown, meta, status=status, error_message=error_message, error=error))
+
+    def save_document_summary(
+        self,
+        document_id: str,
+        summary: DocumentSummary | None,
+        markdown: str,
+        meta: dict,
+        status: int = 1,
+        error_message: str | None = None,
+        error: dict | None = None,
+    ) -> None:
+        if self.dry_run:
+            logger.info("dry-run: document summary not sent to backend")
+            return
+        self._send(
+            self.s.document_summary_method,
+            self.s.document_summary_path,
+            document_id,
+            "save document summary",
+            build_document_summary_payload(
+                summary, markdown, meta, status=status, error_message=error_message, error=error
+            ),
+        )

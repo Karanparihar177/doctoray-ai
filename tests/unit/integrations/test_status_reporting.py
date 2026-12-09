@@ -3,6 +3,7 @@ import httpx
 from src.core.errors import PermanentError, TransientError
 from src.integrations.backend_api import BackendClient, build_summary_payload, build_transcript_payload
 from src.pipeline.runner import _report_failure
+from src.summarization import DocumentSummary
 from tests.fakes import FakeBackend, good, make_deps
 
 
@@ -54,8 +55,11 @@ def test_backend_client_sends_status_1_and_2(settings, monkeypatch):
     err_obj = {"type": "PermanentError", "message": "boom", "retryable": False}
     client.save_transcript("10", {"segments": []}, "", status=2, error_message="boom", error=err_obj)
     client.save_summary("10", None, "", {"model": "gemini"}, status=2, error_message="boom", error=err_obj)
+    doc_sum = DocumentSummary(document_type="lab_report", overview="Normal CBC.")
+    client.save_document_summary("D-10", doc_sum, "# doc", {"model": "gemini"})
     assert sent[2][1]["status"] == 2 and sent[2][1]["errorMessage"] == "boom" and sent[2][1]["error"] == err_obj
     assert sent[3][1]["status"] == 2 and sent[3][1]["errorMessage"] == "boom" and sent[3][1]["error"] == err_obj
+    assert sent[4][0].endswith("/D-10") and sent[4][1]["status"] == 1 and sent[4][1]["documentType"] == "lab_report"
 
 
 def test_report_failure_routes_to_transcript_or_summary(settings):

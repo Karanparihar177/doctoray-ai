@@ -3,7 +3,7 @@ from pathlib import Path
 
 from src.core.metrics import LlmUsage, RunMetrics
 from src.guardrails import InputGuardrails, InputVerdict, OutputGuardrails
-from src.integrations.backend_api import build_summary_payload, build_transcript_payload
+from src.integrations.backend_api import build_document_summary_payload, build_summary_payload, build_transcript_payload
 from src.integrations.storage import LocalCopy
 from src.pipeline import Deps
 from src.privacy import PiiRedactor
@@ -23,9 +23,14 @@ class FakeBackend:
 
     def __init__(self, refs=("s3://bucket/rec/1.mp4",), error=None):
         self.refs, self.error = list(refs), error
-        self.transcripts, self.summaries = [], []
+        self.transcripts, self.summaries, self.document_summaries = [], [], []
 
     def get_video_refs(self, appointment_id):
+        if self.error:
+            raise self.error
+        return self.refs
+
+    def get_document_refs(self, document_id):
         if self.error:
             raise self.error
         return self.refs
@@ -36,6 +41,10 @@ class FakeBackend:
 
     def save_summary(self, appointment_id, summary, markdown, meta, status=1, error_message=None, error=None):
         self.summaries.append((appointment_id, build_summary_payload(
+            summary, markdown, meta, status=status, error_message=error_message, error=error)))
+
+    def save_document_summary(self, document_id, summary, markdown, meta, status=1, error_message=None, error=None):
+        self.document_summaries.append((document_id, build_document_summary_payload(
             summary, markdown, meta, status=status, error_message=error_message, error=error)))
 
 

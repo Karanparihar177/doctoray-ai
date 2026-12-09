@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
+from src.summarization.doc_schemas import DocumentSummary
 from src.summarization.schemas import ClinicalSummary
 
 
@@ -31,6 +32,34 @@ def build_transcript_payload(
     return payload
 
 
+def build_document_summary_payload(
+    summary: DocumentSummary | None,
+    markdown: str,
+    meta: dict,
+    status: int = 1,
+    error_message: str | None = None,
+    error: dict | None = None,
+) -> dict:
+    payload: dict = {
+        "summary": markdown,
+        "summaryJson": summary.model_dump() if summary is not None else None,
+        "documentType": summary.document_type if summary is not None else meta.get("document_type"),
+        "status": status,  # 1 = success, 2 = failed
+        "metadata": {
+            "generatedAt": datetime.now(timezone.utc).isoformat(),
+            "sourceType": "document",
+            "model": meta.get("model"),
+            "guardrailsPassed": meta.get("guardrails_passed"),
+            "urgentFlags": meta.get("urgent_flags", []),
+            "aiGenerated": True,
+        },
+    }
+    if status == 2 or error_message is not None or error is not None:
+        payload["errorMessage"] = error_message
+        payload["error"] = error
+    return payload
+
+
 def build_summary_payload(
     summary: ClinicalSummary | None,
     markdown: str,
@@ -45,6 +74,34 @@ def build_summary_payload(
         "status": status,  # 1 = success, 2 = failed
         "metadata": {
             "generatedAt": datetime.now(timezone.utc).isoformat(),
+            "model": meta.get("model"),
+            "guardrailsPassed": meta.get("guardrails_passed"),
+            "urgentFlags": meta.get("urgent_flags", []),
+            "aiGenerated": True,
+        },
+    }
+    if status == 2 or error_message is not None or error is not None:
+        payload["errorMessage"] = error_message
+        payload["error"] = error
+    return payload
+
+
+def build_document_summary_payload(
+    summary: DocumentSummary | None,
+    markdown: str,
+    meta: dict,
+    status: int = 1,
+    error_message: str | None = None,
+    error: dict | None = None,
+) -> dict:
+    payload: dict = {
+        "summary": markdown,
+        "summaryJson": summary.model_dump() if summary is not None else None,
+        "documentType": summary.document_type if summary is not None else meta.get("document_type"),
+        "status": status,  # 1 = success, 2 = failed
+        "metadata": {
+            "generatedAt": datetime.now(timezone.utc).isoformat(),
+            "sourceType": "document",
             "model": meta.get("model"),
             "guardrailsPassed": meta.get("guardrails_passed"),
             "urgentFlags": meta.get("urgent_flags", []),

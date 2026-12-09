@@ -1,22 +1,26 @@
-# Appointment summarizer (Doctoray AI)
+# Doctoray AI Summarizer
 
-A small Python job that turns a doctor-patient **video call** into a **transcript** and a **summary**, and saves both
-through your **existing Node.js backend APIs**. No database, no queue, no web server: one command, one appointment id.
+Two LangGraph-powered clinical summarization services that share the same PII masking, guardrails, and LLM (`Gemini -> Groq` via LangChain) pipeline and save results through your **Node.js backend APIs**:
 
-```
-python -m src <appointment_id>
-```
+1. **Appointment Video Summarizer** (`src.cli.main` / `src.cli.server`): fetches appointment video(s) from an HTTPS/S3 URL, extracts audio with `ffmpeg`, transcribes with **Deepgram -> Groq Whisper -> Sarvam Saaras AI** (LangChain `with_fallbacks`), saves the transcript, and generates a structured clinical summary.
+2. **Document Summarizer** (`src.cli.document` / `src.cli.doc_server`): extracts text from **PDF, image, or text files** (local path, HTTPS/S3 URL, or backend ref), masks PII, runs guardrails, and generates & saves the same structured clinical summary.
 
 ```
-Node backend API -> video path(s) -> download from S3 -> ffmpeg (video to mono 16 kHz audio)
-   -> Deepgram Nova (transcript, speaker labels) -> save transcript (backend API + local file)
-   -> INPUT guardrails: PII masking, prompt injection, off-topic / unsafe
-   -> Gemini via LangChain (structured summary)
-   -> OUTPUT guardrails: Pydantic schema, safety policy, groundedness (one automatic retry)
-   -> save summary (backend API + local file)
+Appointment:
+  Backend / HTTPS / S3 video -> ffmpeg -> STT (Deepgram -> Groq -> Sarvam) -> save transcript
+    -> INPUT guardrails (PII en+ar, injection, safety)
+    -> LLM (Gemini -> Groq) -> OUTPUT guardrails (schema, groundedness, safety; 1 retry)
+    -> save appointment summary
+
+Document:
+  Local file / HTTPS / S3 / Backend -> pypdf / Gemini OCR / text -> INPUT guardrails
+    -> LLM (Gemini -> Groq) -> OUTPUT guardrails (1 retry)
+    -> save document summary
 ```
 
-The pipeline is a **LangGraph** graph; **LangSmith** traces every run; a JSON result with latency and cost is printed at the end.
+**LangSmith** traces every run; a JSON result with latency and cost is printed/returned at the end.
+
+---
 
 ## 1. Setup
 
@@ -26,45 +30,121 @@ Requirements: Python 3.12, `ffmpeg` on the PATH (`sudo apt install ffmpeg` or `b
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt                # run every command from the repo root (the package is `src`)
 python -m spacy download en_core_web_sm      # used by Presidio to find names (skip with PII_ENGINE=regex)
-cp .env.example .env                         # then fill it in (section 2)
+cp .env.example .env                         # then fill it in (section 3)
 ```
 
-Try it without writing anything to your backend:
+---
 
+## 2. Running the Services (CLI & HTTP Server)
+
+### A. Appointment Video Summarizer
+
+**CLI:**
 ```bash
+# Dry run (does everything except writing to the backend; writes local files to ./result/<id>/)
 python -m src 12345 --dry-run --pretty
+
+# Production run (saves transcript & summary to backend + local copy)
+python -m src 12345
 ```
 
-Then for real: `python -m src 12345`. Results land in `./output/12345/` too (section 6).
+**HTTP Server (FastAPI):**
+```bash
+uvicorn src.cli.server:app --host 0.0.0.0 --port 8000
+```
 
-## 2. Configuration (`.env`)
+Endpoints:
+- `GET /health` -> `{"status": "ok"}`
+- `POST /summarize`
+  ```bash
+  curl -X POST http://localhost:8000/summarize \
+    -H "Content-Type: application/json" \
+    -H "x-api-key: $SUMMARIZER_API_KEY" \
+    -d '{"appointment_id": "12345", "dry_run": false}'
+  ```
+  *(Omit `x-api-key` if `SUMMARIZER_API_KEY` is empty in `.env`. Concurrency is bounded by `MAX_CONCURRENT`, default `2`.)*
+
+---
+
+### B. Document Summarizer (PDF, Image, TXT)
+
+**CLI:**
+```bash
+# Summarize a local PDF, image, or text file (dry run)
+python -m src.cli.document ./report.pdf --dry-run --pretty
+python -m src.cli.document ./prescription.png --dry-run --pretty
+
+# Summarize with a specific document_id and remote HTTPS URL (or local path)
+python -m src.cli.document D-101 --source https://cdn.example.com/lab-report.pdf --pretty
+
+# Summarize by document_id (fetches file URL from BACKEND_DOCUMENTS_PATH)
+python -m src.cli.document D-101
+```
+
+**HTTP Server (FastAPI, separate service):**
+```bash
+uvicorn src.cli.doc_server:app --host 0.0.0.0 --port 8001
+```
+
+Endpoints:
+- `GET /health` -> `{"status": "ok"}`
+- `POST /summarize-document`
+  ```bash
+  # Using a remote HTTPS URL or local file path
+  curl -X POST http://localhost:8001/summarize-document \
+    -H "Content-Type: application/json" \
+    -H "x-api-key: $SUMMARIZER_API_KEY" \
+    -d '{"document_id": "D-101", "source": "https://cdn.example.com/lab-report.pdf", "dry_run": false}'
+
+  # Or fetching the document URL from your backend via BACKEND_DOCUMENTS_PATH
+  curl -X POST http://localhost:8001/summarize-document \
+    -H "Content-Type: application/json" \
+    -H "x-api-key: $SUMMARIZER_API_KEY" \
+    -d '{"document_id": "D-101", "dry_run": false}'
+  ```
+  `source` accepts a single path/URL string or a list of paths/URLs.
+
+---
+
+## 3. Configuration (`.env`)
 
 | Variable | Purpose |
 |---|---|
 | `BACKEND_BASE_URL`, `BACKEND_API_TOKEN` | Your Node.js API root and token. `BACKEND_AUTH_HEADER` / `BACKEND_AUTH_SCHEME` let you use e.g. `x-api-key` instead of `Authorization: Bearer`. |
-| `BACKEND_VIDEOS_PATH`, `BACKEND_TRANSCRIPT_PATH`, `BACKEND_SUMMARY_PATH` | Endpoint paths; `{appointment_id}` is substituted. |
-| `BACKEND_TRANSCRIPT_METHOD`, `BACKEND_SUMMARY_METHOD` | `POST`, `PUT` or `PATCH`. |
-| `AWS_REGION`, `S3_BUCKET` | S3 access. Credentials use the normal AWS chain (env vars, profile, IAM role). `S3_BUCKET` is only needed when the API returns bare keys. |
-| `DEEPGRAM_API_KEY`, `DEEPGRAM_MODEL`, `STT_LANGUAGE` | Speech-to-text. `auto` detects the language. |
-| `GEMINI_API_KEY`, `GEMINI_MODEL`, `SUMMARY_LANGUAGE` | Summary model. |
+| `BACKEND_VIDEOS_PATH`, `BACKEND_TRANSCRIPT_PATH`, `BACKEND_SUMMARY_PATH` | Appointment endpoints; `{appointment_id}` is substituted. |
+| `BACKEND_DOCUMENTS_PATH`, `BACKEND_DOCUMENT_SUMMARY_PATH` | Document endpoints; `{document_id}` is substituted. |
+| `BACKEND_TRANSCRIPT_METHOD`, `BACKEND_SUMMARY_METHOD`, `BACKEND_DOCUMENT_SUMMARY_METHOD` | `POST`, `PUT` or `PATCH`. |
+| `AWS_REGION`, `S3_BUCKET` | S3 access (only needed for `s3://` or bare keys; plain `https://` URLs download directly without AWS). |
+| `DEEPGRAM_API_KEY`, `DEEPGRAM_MODEL`, `STT_LANGUAGE` | Primary speech-to-text (`auto` detects language). |
+| `GROQ_API_KEY`, `GROQ_MODEL` | First fallback STT (`whisper-large-v3-turbo`); also reused as Groq LLM key if `GROQ_LLM_API_KEY` is unset. |
+| `SARVAM_API_KEY`, `SARVAM_MODEL`, `SARVAM_MODE` | Final fallback STT (`saaras:v4` / `saaras:v3` with diarization). |
+| `GEMINI_API_KEY`, `GEMINI_MODEL`, `SUMMARY_LANGUAGE` | Primary summary LLM & document OCR/vision model. |
+| `GROQ_LLM_API_KEY`, `GROQ_LLM_MODEL` | Fallback summary LLM (reuses `GROQ_API_KEY` if unset). |
+| `PII_ENGINE`, `PII_LANGUAGES`, `PII_SCORE_THRESHOLD` | PII masking (`presidio` or `regex`; default `PII_LANGUAGES=en,ar`). |
+| `MAX_CONCURRENT`, `SUMMARIZER_API_KEY` | HTTP server concurrency limit and optional `x-api-key` auth header. |
 | `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` | Tracing (free tier). |
-| `ON_OUTPUT_GUARDRAIL_FAILURE` | `skip` (default) or `save`, see section 5. |
+| `ON_OUTPUT_GUARDRAIL_FAILURE` | `skip` (default) or `save`, see section 6. |
 | `*_PRICE_*` | Optional prices so the result shows cost (free tiers cost $0). |
 
 Everything else is in `.env.example` with comments.
 
-## 3. What your backend must provide (assumptions, adjust if different)
+---
+
+## 4. What Your Backend Must Provide
 
 | Call | Assumed contract |
 |---|---|
-| `GET {BASE}/appointments/{id}/videos` | Returns the video location(s). Any of these shapes works: `["s3://bucket/key.mp4"]`, `["https://presigned-url"]`, `["recordings/42/call.mp4"]` (needs `S3_BUCKET`), `[{"url": ...}]`, `[{"path": ...}]`, `[{"key": ...}]`, or any of them wrapped in `{"data": ...}` / `{"videos": ...}`. Several videos are joined in order (by `createdAt` if present). |
-| `POST {BASE}/appointments/{id}/transcript` | Body: `{ transcript, segments:[{start,end,speaker,text}], language, durationSeconds, provider, model }` |
-| `POST {BASE}/appointments/{id}/summary` | Body: `{ summary (Markdown text), summaryJson (structured), metadata:{ generatedAt, model, guardrailsPassed, urgentFlags, aiGenerated } }` |
+| `GET {BASE}{BACKEND_VIDEOS_PATH}` | Returns video location(s): `["https://..."]`, `["s3://bucket/key.mp4"]`, `["recordings/42/call.mp4"]` (needs `S3_BUCKET`), `[{"url": ...}]`, or wrapped in `{"data": ...}` / `{"videos": ...}`. |
+| `PATCH/POST {BASE}{BACKEND_TRANSCRIPT_PATH}` | Body: `{ transcript, status (1=success, 2=failed), segments:[{start,end,speaker,text}], language, durationSeconds, provider, model, errorMessage?, error? }` |
+| `PATCH/POST {BASE}{BACKEND_SUMMARY_PATH}` | Body: `{ summary (Markdown), summaryJson (structured or null on failure), status (1=success, 2=failed), metadata:{ generatedAt, model, guardrailsPassed, urgentFlags, aiGenerated }, errorMessage?, error? }` |
+| `GET {BASE}{BACKEND_DOCUMENTS_PATH}` | Returns document file location(s) in the same shapes as videos. |
+| `PATCH/POST {BASE}{BACKEND_DOCUMENT_SUMMARY_PATH}` | Same summary payload shape as appointment summary (`status=1` on success, `status=2` with `errorMessage` & `error` on failure). |
 
-**If your endpoints expect other field names, edit `src/integrations/backend_api/payloads.py`** (one small file). Unsigned S3 URLs are
-fetched with your AWS credentials; pre-signed URLs are fetched over plain HTTP. The backend token is never sent to S3.
+**If your endpoints expect other field names, edit `src/integrations/backend_api/payloads.py`**.
 
-## 4. Run it as a background job from Node.js
+---
+
+## 5. Run as a Background Job from Node.js
 
 Copy `clients/node/summarizer.js` into your Node project (set `SUMMARIZER_DIR` to this folder) and call it when a call ends:
 
@@ -73,103 +153,77 @@ const { summarizeAppointment } = require('./summarizer');
 summarizeAppointment(appointmentId).then((r) => console.log(r.status, r.metrics?.cost_usd));
 ```
 
-It spawns the Python process, limits concurrency (2), retries transient failures with back-off, and parses the result.
-Any queue/cron works the same way. Please make sure the same appointment is not processed twice at the same time,
-and use `BACKEND_SUMMARY_METHOD=PUT` if your summary endpoint is an upsert (re-runs then replace the old summary).
-
 **Contract.** stdout is ONE JSON object; stderr is JSON-lines logs.
 
 | Exit code | `status` | Meaning |
 |---|---|---|
-| 0 | `completed` | Transcript and summary saved |
-| 1 | `failed` | Something broke; `retryable: true` for network/5xx/rate-limit problems, `false` for no video, no audio, bad credentials, no speech |
-| 2 | `blocked` | Input guardrails refused the transcript (reasons in `block_reasons`); the transcript is still saved |
+| 0 | `completed` | Transcript/document and summary saved |
+| 1 | `failed` | Something broke; `retryable: true` for network/5xx/rate-limit problems, `false` for missing media/bad credentials |
+| 2 | `blocked` | Input guardrails refused the text (reasons in `block_reasons`); raw transcript is still saved for appointments |
 | 3 | `rejected` | Summary failed output guardrails and was not saved (details in `guardrail_issues`) |
 | 4 | `config_error` | Missing configuration |
 
-## 5. Guardrails
+---
+
+## 6. Guardrails
 
 | Stage | Check | How | On failure |
 |---|---|---|---|
-| Input | PII | Regex (Aadhaar, PAN, phone, email, card) then Presidio + spaCy for names. Runs first: only masked text goes to Gemini and LangSmith | Masked; counts in the result |
-| Input | Prompt injection | Strict regex patterns plus a Gemini screen | `blocked` (`INJECTION_ACTION=flag` to only record) |
-| Input | Off-topic / unsafe / too short | Word minimum plus Gemini screen (fails closed) | `blocked` |
+| Input | PII | Regex (Aadhaar, PAN, phone, email, card) then Presidio + spaCy (`en,ar`) for names/entities. Runs first: only masked text goes to LLMs and LangSmith | Masked; counts in the result |
+| Input | Prompt injection | Strict regex patterns plus an LLM screen | `blocked` (`INJECTION_ACTION=flag` to only record) |
+| Input | Off-topic / unsafe / too short | Word minimum plus LLM screen (fails closed) | `blocked` |
 | Output | Schema | Pydantic `ClinicalSummary` through LangChain structured output | One retry with the error, then `rejected` |
-| Output | Groundedness | Every item carries a verbatim `evidence_quote`, fuzzy-matched against the transcript; medication names must have been spoken; numbers not in the transcript are warned; optional LLM judge | One retry, then `rejected` |
+| Output | Groundedness | Every item carries a verbatim `evidence_quote`, fuzzy-matched against the source text; medication names must appear in source; optional LLM judge | One retry, then `rejected` |
 | Output | Safety policy | Advice must come from the doctor; no unmasked identifiers in the summary | One retry, then `rejected` |
 
-**No clinician review (your decision):** nobody checks the summary before it is stored. So by default
-(`ON_OUTPUT_GUARDRAIL_FAILURE=skip`) a summary that still fails the output guardrails after the retry is **not** sent to your backend;
-the draft is kept in `output/<id>/summary_rejected.json` and the exit code is 3. Set `save` to store it anyway, flagged with
-`metadata.guardrailsPassed=false`. Summaries are labelled `aiGenerated: true`, and `urgentFlags` (chest pain, suicidal ideation, ...) are included.
+By default (`ON_OUTPUT_GUARDRAIL_FAILURE=skip`), a summary that still fails output guardrails after retry is **not** sent to your backend; the draft is kept in `result/<id>/summary_rejected.json` (exit code 3). Set `save` to store it flagged with `metadata.guardrailsPassed=false`.
 
-## 6. Observability
+---
 
-* **LangSmith**: one trace per appointment with a span per stage, per Gemini call (tokens, latency, model) and the Deepgram call.
-  The trace id is in the result. Only PII-masked text enters traces.
-* **Latency and cost**: the result has `metrics.stage_ms`, `total_ms`, token counts and `cost_usd` (set the `*_PRICE_*` variables).
-* **Local copy** (`OUTPUT_DIR`, disable with `SAVE_LOCAL_COPY=false`): `transcript.json`, `summary.json`, `run_report.json` per appointment. This is the
-  second half of "transcript persistence = both" (backend API + local file). Files are created `0600`, folders `0700`.
-* **Temp files**: videos, audio and the raw transcript in `WORK_DIR` are deleted after every run, even when it fails.
+## 7. Observability & Privacy
 
-## 7. Privacy notes
+* **LangSmith**: one trace per run with spans per stage, STT calls, and LLM calls. Only PII-masked text enters traces.
+* **Latency and cost**: the result has `metrics.stage_ms`, `total_ms`, token counts, and `cost_usd`.
+* **Local copy** (`OUTPUT_DIR`, disable with `SAVE_LOCAL_COPY=false`): `transcript.json` / `document_text.json`, `summary.json`, `run_report.json` per ID.
+* **Temp files**: downloaded videos/documents, audio, and raw temp files in `WORK_DIR` are deleted after every run.
 
-* These files contain patient data: the local copy holds the raw transcript. Protect the folder (or turn it off), and set a retention policy.
-* Free tiers of some providers may use submitted data to improve their products. Check the Gemini and Deepgram terms for your plan before real use.
-* Masking is best-effort (NER can miss names, especially in code-mixed Hindi/Gujarati speech); Presidio's small model can also occasionally mask a drug name:
-  tune `PII_SCORE_THRESHOLD` or use `PII_ENGINE=regex`.
-* The LLM sees the masked transcript, so summaries contain markers like `<PERSON>` instead of names.
+---
 
 ## 8. Tests
 
 ```bash
 pip install -r requirements-dev.txt && python -m pytest -q
-lint-imports        # checks the module boundaries described in section 9
+lint-imports        # checks the module boundaries in .importlinter
 ```
 
-27 tests in `tests/unit/<module>/` and `tests/integration/`: guardrails, full graph runs (happy path, retry, rejection, blocks, failure classification), backend client
-(shapes, S3 parsing, error mapping, retries), Deepgram parsing, the CLI contract, and one integration test that runs a
-local fake backend over real HTTP with a real video, real ffmpeg and real Presidio (skipped if ffmpeg is missing).
+---
 
 ## 9. Layout
 
-One Python package (`src/`, imported as `src`), split into modules that each own one job. A module exposes its
-public API in its `__init__.py`; other modules import only from there.
-
 ```
 src/
-  cli/             command-line entry point (JSON result on stdout, exit codes)
-  pipeline/        orchestration only
-    nodes.py         the stages (fetch videos, extract audio, transcribe, save, guardrails, summarise, save)
-    graph.py         LangGraph wiring between the stages
-    ports.py         interfaces the pipeline depends on (+ the Deps bundle)
-    container.py     the ONE place that picks concrete providers (Deepgram, Gemini, ffmpeg, ...)
-    runner.py        runs one appointment, builds the result
-  integrations/    adapters for external systems, independent of each other
-    backend_api/     Node.js API client, payloads.py (JSON sent to your backend  <- edit me), video ref parsing
-    storage/         S3 / HTTP video download, local output copy
+  cli/
+    main.py          appointment CLI entrypoint (`python -m src <id>`)
+    server.py        appointment FastAPI server (`uvicorn src.cli.server:app`)
+    document.py      document CLI entrypoint (`python -m src.cli.document ...`)
+    doc_server.py    document FastAPI server (`uvicorn src.cli.doc_server:app`)
+  pipeline/
+    nodes.py, graph.py, container.py, runner.py, state.py          appointment pipeline
+    doc_nodes.py, doc_runner.py, doc_state.py                      document pipeline
+    ports.py                                                       shared interfaces
+  integrations/
+    backend_api/     Node.js API client, payloads.py, ref parsing
+    storage/         S3 / HTTP downloader, local output copy
     media/           ffmpeg
-    stt/             Deepgram
-    llm/             Gemini (LangChain)
-  guardrails/      input/ (injection, LLM screen) and output/ (groundedness, safety, urgent flags, LLM judge)
-  summarization/   ClinicalSummary schema, prompt, service, Markdown rendering
-  transcription/   transcript models, provider interfaces, formatting
-  privacy/         PII masking
-  core/            settings (one section per module), errors, logging, metrics, LLM interface
+    document/        PDF (pypdf + Gemini OCR), image (Gemini Vision), and text extractor
+    stt/             Deepgram -> Groq Whisper -> Sarvam Saaras AI (LangChain RunnableWithFallbacks)
+    llm/             Gemini -> Groq LLM (LangChain RunnableWithFallbacks)
+  guardrails/        input and output guardrails
+  summarization/     ClinicalSummary schema, prompt, service, Markdown rendering
+  transcription/     transcript models, provider interfaces, formatting
+  privacy/           PII masking (regex + Presidio en/ar)
+  core/              settings, errors, logging, metrics, LLM interface
 clients/node/summarizer.js   Node.js wrapper
 ```
 
-Dependencies only point downwards: `cli -> pipeline -> integrations -> guardrails -> summarization -> privacy |
-transcription -> core`. Domain modules never import a vendor SDK, so switching Deepgram or Gemini means writing one
-adapter in `integrations/` and changing `pipeline/container.py`. `lint-imports` enforces this (rules in `.importlinter`).
-
-## 10. Troubleshooting
-
-| Symptom | Fix |
-|---|---|
-| `config_error` | Fill the variables it lists in `.env` |
-| `no AWS credentials found` | Set `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY`, a profile, or run with an IAM role that can `s3:GetObject` |
-| `video download refused (HTTP 403)` | The pre-signed URL expired: return a fresh one or an `s3://` path |
-| `Can't find model 'en_core_web_sm'` | `python -m spacy download en_core_web_sm`, or `PII_ENGINE=regex` |
-| `rejected` often | Read `guardrail_issues` in the result; common cause is quotes that do not match the transcript (ASR spelling of drug names) |
-| Gemini model not found / quota | Set `GEMINI_MODEL` to a model your key can use |
+Dependencies only point downwards (`cli -> pipeline -> integrations -> guardrails -> summarization -> privacy | transcription -> core`), enforced by `lint-imports`.

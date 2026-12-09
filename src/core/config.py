@@ -34,6 +34,9 @@ class BackendSettings(_Section):
     transcript_method: Literal["POST", "PUT", "PATCH"] = "PATCH"
     summary_path: str = "/appointments/save-appointment-summary/{appointment_id}"
     summary_method: Literal["POST", "PUT", "PATCH"] = "PATCH"
+    documents_path: str = "/documents/get-document-files/{document_id}"
+    document_summary_path: str = "/documents/save-document-summary/{document_id}"
+    document_summary_method: Literal["POST", "PUT", "PATCH"] = "PATCH"
     timeout_seconds: float = 60.0
 
 
@@ -102,6 +105,7 @@ class PrivacySettings(_Section):
 
 class GuardrailSettings(_Section):
     min_transcript_words: int = 30
+    min_document_words: int = 10
     injection_action: Literal["block", "flag"] = "flag"
     groundedness_threshold: int = 85  # rapidfuzz partial_ratio, 0-100
     max_ungrounded_ratio: float = 0.50
@@ -137,6 +141,15 @@ class AppSettings(_Section):
             problems.append("BACKEND_BASE_URL is required")
         if not self.stt.deepgram_api_key and not self.stt.groq_api_key and not self.stt.sarvam_api_key:
             problems.append("DEEPGRAM_API_KEY, GROQ_API_KEY, or SARVAM_API_KEY is required")
+        if not self.llm.gemini_api_key and not self.llm.groq_llm_api_key:
+            problems.append("GEMINI_API_KEY or GROQ_API_KEY is required")
+        if problems:
+            raise RuntimeError("Invalid configuration:\n - " + "\n - ".join(problems))
+
+    def validate_document_runtime(self, *, require_backend: bool = False) -> None:
+        problems = []
+        if require_backend and not self.backend.base_url:
+            problems.append("BACKEND_BASE_URL is required")
         if not self.llm.gemini_api_key and not self.llm.groq_llm_api_key:
             problems.append("GEMINI_API_KEY or GROQ_API_KEY is required")
         if problems:
