@@ -1,0 +1,25 @@
+services:
+  doctoray-ai:
+    # Pull prebuilt image from Docker Hub (set DOCTORAY_AI_IMAGE=<your-dockerhub-user>/doctoray-ai:<tag> in .env)
+    image: ${DOCKERHUB_USERNAME}/${DOCKER_REPOSITORY}:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    env_file:
+      - .env
+    environment:
+      WORK_DIR: /app/work
+      OUTPUT_DIR: /app/result
+      SAVE_LOCAL_COPY: "true"
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persists transcript.json, summary.json, run_report.json, and document_* files on the host machine
+      - ./result:/app/result
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
