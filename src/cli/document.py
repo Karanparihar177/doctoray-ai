@@ -47,7 +47,9 @@ def main(argv: list[str] | None = None) -> int:
 
     from src.pipeline.doc_runner import run_document
 
-    result = run_document(doc_id, source=source, settings=settings, dry_run=args.dry_run)
+    result = run_document(doc_id, source=source, settings=settings, dry_run=args.dry_run, include_summary=args.pretty)
+    if args.pretty and result.get("summary_markdown"):
+        print("\n--- Final Document Summary ---\n" + result["summary_markdown"] + "\n", file=sys.stderr)
     print(json.dumps(result, indent=2 if args.pretty else None, default=str, ensure_ascii=False))
     return result["exit_code"]
 

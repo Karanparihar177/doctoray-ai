@@ -10,6 +10,7 @@ from src.core.config import AppSettings, get_settings
 from src.core.errors import PermanentError, TransientError
 from src.core.logging import appointment_id_var, log_event
 from src.pipeline.doc_nodes import DocumentDeps, DocumentPipeline, build_default_doc_deps, build_document_graph
+from src.summarization import DocumentSummary, render_document_markdown
 
 logger = logging.getLogger(__name__)
 
@@ -38,6 +39,7 @@ def run_document(
     settings: AppSettings | None = None,
     deps: DocumentDeps | None = None,
     dry_run: bool = False,
+    include_summary: bool = False,
 ) -> dict:
     settings = settings or get_settings()
     document_id = str(document_id)
@@ -102,6 +104,9 @@ def run_document(
         "trace_id": trace_id,
         "metrics": metrics,
     }
+    if include_summary and final.get("summary"):
+        result["summary"] = final["summary"]
+        result["summary_markdown"] = render_document_markdown(DocumentSummary.model_validate(final["summary"]))
     try:
         result["local_report"] = deps.local.write(document_id, "document_run_report.json", result)
     except OSError as exc:

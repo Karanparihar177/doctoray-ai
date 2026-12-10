@@ -13,6 +13,7 @@ from src.pipeline.container import build_default_deps
 from src.pipeline.graph import build_graph
 from src.pipeline.nodes import Pipeline
 from src.pipeline.ports import Deps
+from src.summarization import ClinicalSummary, render_markdown
 
 logger = logging.getLogger(__name__)
 
@@ -52,6 +53,7 @@ def run(
     deps: Deps | None = None,
     dry_run: bool = False,
     video_urls: list[str] | None = None,
+    include_summary: bool = False,
 ) -> dict:
     settings = settings or get_settings()
     appointment_id = str(appointment_id)
@@ -105,6 +107,9 @@ def run(
         "urgent_flags": report.get("urgent_flags", []), "pii_counts": final.get("pii_counts"),
         "trace_id": trace_id, "metrics": metrics,
     }
+    if include_summary and final.get("summary"):
+        result["summary"] = final["summary"]
+        result["summary_markdown"] = render_markdown(ClinicalSummary.model_validate(final["summary"]))
     try:
         result["local_report"] = deps.local.write(appointment_id, "run_report.json", result)
     except OSError as exc:  # never let a local-disk problem hide the real outcome
