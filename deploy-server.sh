@@ -11,7 +11,6 @@ if [ -z "$VERSION" ]; then
 fi
 
 DOCKERHUB_USERNAME="doctorayaipoc"
-DOCKERHUB_PASSWORD=""
 DOCKER_REPOSITORY="doctoray-ai"
 
 echo "→ Logging into DockerHub..."
