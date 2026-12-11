@@ -3,7 +3,9 @@
 The backend token is never sent to S3 or to video URLs."""
 from __future__ import annotations
 
+import logging
 import mimetypes
+import time
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -11,7 +13,10 @@ import httpx
 
 from src.core.config import StorageSettings
 from src.core.errors import PermanentError, TransientError
+from src.core.logging import log_event
 from src.integrations.storage.s3 import S3Downloader, parse_s3_location
+
+logger = logging.getLogger(__name__)
 
 _CONTENT_TYPE_EXTS = {
     "video/mp4": ".mp4",
@@ -33,11 +38,15 @@ class VideoDownloader:
         location = parse_s3_location(ref, self.default_bucket)
         if location:
             s3_dest = dest_dir / f"{stem}{Path(location[1]).suffix or '.mp4'}"
+            log_event(logger, "downloading video via s3", bucket=location[0], key=location[1])
             try:
                 return self.s3.download(*location, s3_dest)
             except PermanentError as exc:
-                # Public S3 HTTPS URLs can still be fetched over HTTP when AWS credentials are absent.
-                if ref.startswith(("http://", "https://")) and "no AWS credentials" in str(exc):
+                # Public S3 HTTPS URLs can still be fetched over HTTP when AWS credentials are absent or lack bucket access.
+                if ref.startswith(("http://", "https://")) and any(
+                    k in str(exc) for k in ("no AWS credentials", ": 403", "AccessDenied")
+                ):
+                    log_event(logger, "s3 access denied; falling back to http download", host=urlparse(ref).hostname)
                     return self._download_http(ref, dest_dir, stem)
                 raise
         return self._download_http(ref, dest_dir, stem)
@@ -52,8 +61,12 @@ class VideoDownloader:
 
     @classmethod
     def _download_http(cls, url: str, dest_dir: Path, stem: str) -> Path:
+        t0 = time.perf_counter()
+        host = urlparse(url).hostname or ""
+        log_event(logger, "downloading video via http", host=host)
+        timeout = httpx.Timeout(connect=15.0, read=60.0, write=30.0, pool=15.0)
         try:
-            with httpx.stream("GET", url, follow_redirects=True, timeout=httpx.Timeout(30, read=300)) as resp:
+            with httpx.stream("GET", url, follow_redirects=True, timeout=timeout) as resp:
                 if resp.status_code in (401, 403, 404):
                     raise PermanentError(f"video download refused (HTTP {resp.status_code}); is the URL expired?")
                 if resp.status_code == 429 or resp.status_code >= 500:
@@ -62,9 +75,12 @@ class VideoDownloader:
                     raise PermanentError(f"video download rejected (HTTP {resp.status_code})")
                 resp.raise_for_status()
                 dest = dest_dir / f"{stem}{cls._resolve_ext(url, resp.headers.get('content-type'))}"
+                total_bytes = 0
                 with dest.open("wb") as fh:
                     for chunk in resp.iter_bytes(1024 * 1024):
                         fh.write(chunk)
+                        total_bytes += len(chunk)
         except httpx.HTTPError as exc:
             raise TransientError(f"video download failed: {exc}") from exc
+        log_event(logger, "video downloaded", host=host, bytes=total_bytes, duration_ms=int((time.perf_counter() - t0) * 1000))
         return dest

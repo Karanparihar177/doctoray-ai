@@ -43,19 +43,28 @@ class S3Downloader:
 
     def download(self, bucket: str, key: str, dest: Path) -> Path:
         import boto3
+        from botocore.config import Config
         from botocore.exceptions import BotoCoreError, ClientError, NoCredentialsError
 
         if self._client is None:
-            self._client = boto3.client("s3", region_name=self.region or None)
+            self._client = boto3.client(
+                "s3",
+                region_name=self.region or None,
+                config=Config(connect_timeout=15, read_timeout=60, retries={"max_attempts": 3, "mode": "standard"}),
+            )
         try:
             self._client.download_file(bucket, key, str(dest))  # multipart + parallel for large recordings
         except NoCredentialsError as exc:
             raise PermanentError("no AWS credentials found (set AWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY or use an IAM role)") from exc
         except ClientError as exc:
-            code = str(exc.response.get("Error", {}).get("Code", ""))
+            err = exc.response.get("Error", {})
+            code = str(err.get("Code", ""))
+            msg = str(err.get("Message", "")).strip()
+            detail = f"{code} ({msg})" if msg and msg != code else code
+            print(exc)
             if code in ("404", "NoSuchKey", "NoSuchBucket", "403", "AccessDenied", "InvalidAccessKeyId", "SignatureDoesNotMatch"):
-                raise PermanentError(f"cannot read s3://{bucket}/{key}: {code}") from exc
-            raise TransientError(f"S3 error for s3://{bucket}/{key}: {code}") from exc
+                raise PermanentError(f"cannot read s3://{bucket}/{key}: {detail}") from exc
+            raise TransientError(f"S3 error for s3://{bucket}/{key}: {detail}") from exc
         except BotoCoreError as exc:
             raise TransientError(f"S3 connection problem: {exc}") from exc
         return dest

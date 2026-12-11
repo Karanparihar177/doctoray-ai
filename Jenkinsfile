@@ -29,6 +29,7 @@ pipeline {
         AWS_REGION = 'eu-west-1'
         ECR_REGISTRY = '040395253263.dkr.ecr.eu-west-1.amazonaws.com'
         DOCKERHUB_USERNAME = 'doctorayaipoc'
+        DOCKERHUB_PASSWORD = ''
         DEV_REPOSITORY = 'doctoray-ai'
         STAG_ECR_REPOSITORY = 'doctoray-staging'
         PROD_ECR_REPOSITORY = 'doctoray-prod'
