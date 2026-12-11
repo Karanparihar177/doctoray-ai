@@ -1,7 +1,7 @@
 FROM python:3.12-slim
 
-ARG APP_UID=1000
-ARG APP_GID=1000
+ARG APP_UID=1106
+ARG APP_GID=1106
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -25,7 +25,8 @@ COPY src/ ./src/
 RUN addgroup --system --gid "${APP_GID}" appgroup \
     && adduser --system --uid "${APP_UID}" --ingroup appgroup appuser \
     && mkdir -p /app/work /app/result \
-    && chown -R appuser:appgroup /app
+    && chown -R appuser:appgroup /app \
+    && chmod 1777 /app/work /app/result
 
 USER appuser
 EXPOSE 8000

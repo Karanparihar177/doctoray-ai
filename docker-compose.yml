@@ -3,11 +3,11 @@ services:
     # Pull prebuilt image from Docker Hub (set DOCTORAY_AI_IMAGE=<your-dockerhub-user>/doctoray-ai:<tag> in .env)
     image: ${DOCKERHUB_USERNAME}/${DOCKER_REPOSITORY}:${IMAGE_TAG:-latest}
     restart: unless-stopped
-    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    user: "${APP_UID:-1106}:${APP_GID:-1106}"
     env_file:
       - .env
     environment:
-      WORK_DIR: /app/work
+      WORK_DIR: /tmp/doctoray-work
       OUTPUT_DIR: /app/result
       SAVE_LOCAL_COPY: "true"
     ports:
