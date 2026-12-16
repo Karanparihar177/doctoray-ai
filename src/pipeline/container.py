@@ -33,6 +33,6 @@ def build_default_deps(settings: AppSettings, appointment_id: str, dry_run: bool
         input_guard=InputGuardrails(settings.guardrails, LlmInputScreen(llm)),
         output_guard=OutputGuardrails(settings.guardrails, LlmGroundednessJudge(llm)),
         metrics=metrics,
-        local=LocalCopy(settings.storage.output_dir, settings.storage.save_local_copy),
+        local=LocalCopy(settings.storage.output_dir, settings.storage.save_local_copy, prefix="apt-"),
         workdir=Path(settings.storage.work_dir) / f"{appointment_id}-{uuid.uuid4().hex[:8]}",
     )

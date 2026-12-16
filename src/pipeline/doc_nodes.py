@@ -66,7 +66,7 @@ def build_default_doc_deps(settings: AppSettings, document_id: str, dry_run: boo
         input_guard=DocumentInputGuardrails(settings.guardrails, LlmDocumentInputScreen(llm)),
         output_guard=DocumentOutputGuardrails(settings.guardrails, LlmGroundednessJudge(llm)),
         metrics=metrics,
-        local=LocalCopy(settings.storage.output_dir, settings.storage.save_local_copy),
+        local=LocalCopy(settings.storage.output_dir, settings.storage.save_local_copy, prefix="doc-"),
         workdir=Path(settings.storage.work_dir) / f"doc-{document_id}-{uuid.uuid4().hex[:8]}",
     )
 

@@ -5,7 +5,7 @@ from src.summarization.schemas import ClinicalSummary
 
 
 def render_markdown(s: ClinicalSummary) -> str:
-    out = ["## Overview", s.overview]
+    out = ["# Overview", s.overview]
     if s.chief_complaint:
         out += ["", "## Chief complaint", s.chief_complaint]
     sections = [("Symptoms and history", s.symptoms_and_history), ("Examination and findings", s.examination_and_findings),
@@ -19,5 +19,5 @@ def render_markdown(s: ClinicalSummary) -> str:
         out += [f"- {m.name}" + (f": {m.instruction}" if m.instruction else "") for m in s.medications]
     if s.unclear_or_missing:
         out += ["", "## Unclear or missing"] + [f"- {u}" for u in s.unclear_or_missing]
-    out += ["", "_AI-generated summary of the consultation transcript._"]
+    # out += ["", "_AI-generated summary of the consultation transcript._"]
     return "\n".join(out)

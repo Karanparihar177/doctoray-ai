@@ -100,7 +100,7 @@ def build_pipeline(settings: AppSettings, name: str) -> tuple[Pipeline, RunMetri
         if (settings.llm.gemini_api_key or settings.llm.groq_llm_api_key)
         else None
     )
-    store = LocalCopy(settings.storage.output_dir, enabled=True)  # always keep files: this is a test run
+    store = LocalCopy(settings.storage.output_dir, enabled=True, prefix="apt-")  # always keep files: this is a test run
     deps = Deps(
         settings=settings, backend=LocalBackend(store), downloader=NoDownloader(), media=FfmpegMedia(settings.media),
         stt=build_stt_provider(settings.stt),

@@ -9,14 +9,15 @@ from pathlib import Path
 
 
 class LocalCopy:
-    def __init__(self, base_dir: str, enabled: bool = True):
+    def __init__(self, base_dir: str, enabled: bool = True, prefix: str = ""):
         self.base = Path(base_dir)
         self.enabled = enabled
+        self.prefix = prefix
 
     def write(self, appointment_id: str, name: str, data: dict) -> str | None:
         if not self.enabled:
             return None
-        folder = self.base / str(appointment_id)
+        folder = self.base / f"{self.prefix}{appointment_id}"
         folder.mkdir(parents=True, exist_ok=True)
         os.chmod(folder, 0o700)
         path = folder / name

@@ -97,7 +97,7 @@ def build_pipeline(settings: AppSettings, appointment_id: str, save_to_backend: 
     metrics = RunMetrics(settings.llm.gemini_price_input_per_m, settings.llm.gemini_price_output_per_m,
                          settings.stt.deepgram_price_per_hour)
     llm = build_llm_provider(settings.llm, usage_sink=metrics.record_llm)
-    store = LocalCopy(settings.storage.output_dir, enabled=True)  # always keep files: this is a verification run
+    store = LocalCopy(settings.storage.output_dir, enabled=True, prefix="apt-")  # always keep files: this is a verification run
     deps = Deps(
         settings=settings,
         backend=RecordingBackend(BackendClient(settings.backend, dry_run=not save_to_backend), store),

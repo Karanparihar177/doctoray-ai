@@ -2,7 +2,7 @@ import httpx
 import pytest
 
 from src.core.errors import PermanentError
-from src.integrations.storage import VideoDownloader, parse_s3_location
+from src.integrations.storage import LocalCopy, VideoDownloader, parse_s3_location
 from src.pipeline.nodes import Pipeline
 from tests.fakes import FakeBackend, good, make_deps
 
@@ -82,3 +82,10 @@ def test_fetch_videos_accepts_direct_remote_urls_without_backend_call(settings):
     assert len(out["video_paths"]) == 2
     assert out["video_paths"][0].endswith("video_00.mp4")
     assert out["video_paths"][1].endswith("video_01.mp4")
+
+
+def test_local_copy_applies_apt_and_doc_prefixes(tmp_path):
+    apt_path = LocalCopy(str(tmp_path), prefix="apt-").write("2138", "summary.json", {"ok": True})
+    doc_path = LocalCopy(str(tmp_path), prefix="doc-").write("2138", "document_summary.json", {"ok": True})
+    assert apt_path == str(tmp_path / "apt-2138" / "summary.json")
+    assert doc_path == str(tmp_path / "doc-2138" / "document_summary.json")
