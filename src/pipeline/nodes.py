@@ -21,6 +21,10 @@ from src.transcription import Segment, format_transcript
 logger = logging.getLogger(__name__)
 
 
+def _strip_self(inputs: dict) -> dict:
+    return {k: v for k, v in inputs.items() if k != "self"}
+
+
 def _stage(name: str):
     def decorator(fn):
         @functools.wraps(fn)
@@ -43,6 +47,7 @@ class Pipeline:
         self.transcript_saved = False  # read by the runner, so a failure after this point is reported accurately
 
     # ---------------------------------------------------------------- video -> audio -> transcript
+    @ls.traceable(name="fetch_videos", run_type="chain", process_inputs=_strip_self)
     @_stage("fetch_videos")
     def fetch_videos(self, state: PipelineState):
         refs = state.get("video_urls") or self.d.backend.get_video_refs(state["appointment_id"])
@@ -55,6 +60,7 @@ class Pipeline:
         paths = [str(self.d.downloader.download(ref, self.d.workdir, f"video_{i:02d}")) for i, ref in enumerate(refs)]
         return {"video_paths": paths}
 
+    @ls.traceable(name="extract_audio", run_type="chain", process_inputs=_strip_self)
     @_stage("extract_audio")
     def extract_audio(self, state: PipelineState):
         audio_paths, durations = [], []
@@ -68,6 +74,7 @@ class Pipeline:
             raise PermanentError("the video contains no usable audio")
         return {"audio_paths": audio_paths, "audio_durations": durations, "audio_seconds": total}
 
+    @ls.traceable(name="transcribe", run_type="chain", process_inputs=_strip_self)
     @_stage("transcribe")
     def transcribe(self, state: PipelineState):
         language = None if self.s.stt.stt_language.lower() in ("", "auto") else self.s.stt.stt_language
@@ -103,6 +110,7 @@ class Pipeline:
             "cost_usd": round(state["audio_seconds"] / 3600 * price_per_hour, 6)}
         return {"raw_transcript_path": str(raw_path), "stt_language": detected}
 
+    @ls.traceable(name="save_transcript", run_type="chain", process_inputs=_strip_self)
     @_stage("save_transcript")
     def save_transcript(self, state: PipelineState):
         """Persist the RAW transcript right away (backend API + local copy), before any guardrail or LLM step."""
@@ -114,6 +122,7 @@ class Pipeline:
         return {"transcript_saved": True}
 
     # ------------------------------------------------------------------------------- summary
+    @ls.traceable(name="input_guardrails", run_type="chain", process_inputs=_strip_self)
     @_stage("input_guardrails")
     def input_guardrails(self, state: PipelineState):
         raw = json.loads(Path(state["raw_transcript_path"]).read_text(encoding="utf-8"))
@@ -133,12 +142,14 @@ class Pipeline:
     def route_after_input(self, state: PipelineState) -> str:
         return "blocked" if state.get("blocked") else "summarise"
 
+    @ls.traceable(name="summarise", run_type="chain", process_inputs=_strip_self)
     @_stage("summarise")
     def summarise(self, state: PipelineState):
         result = self.d.llm.summarise(state["transcript_redacted"], feedback=state.get("feedback"))
         return {"summary": result.summary.model_dump() if result.summary else None, "parse_error": result.parse_error,
                 "attempt": state.get("attempt", 0) + 1}
 
+    @ls.traceable(name="output_guardrails", run_type="chain", process_inputs=_strip_self)
     @_stage("output_guardrails")
     def output_guardrails(self, state: PipelineState):
         summary = ClinicalSummary.model_validate(state["summary"]) if state.get("summary") else None
@@ -155,6 +166,7 @@ class Pipeline:
             return "save"
         return "retry"
 
+    @ls.traceable(name="save_summary", run_type="chain", process_inputs=_strip_self)
     @_stage("save_summary")
     def save_summary(self, state: PipelineState):
         appointment_id, report, passed = state["appointment_id"], state["guardrail_report"], state.get("output_passed", False)
