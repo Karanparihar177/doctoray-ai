@@ -36,3 +36,5 @@ data/recordings/
 # "appointment" names stay ignored.
 data/audio/appointment*
 data/transcripts/appointment*
+
+# mockups/

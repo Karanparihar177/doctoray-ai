@@ -1,0 +1,322 @@
+{
+  "consultation_id": "mock_consultation_cough_sore_throat",
+  "type": "synthetic mock, not a real transcript",
+  "dialogue": [
+    {
+      "turn": 1,
+      "doctor": "Good afternoon, please come in and sit down. What brings you in today?"
+    },
+    {
+      "turn": 2,
+      "patient": "Hi doctor. I've had a cough and a sore throat for about five days, and it's not getting any better."
+    },
+    {
+      "turn": 3,
+      "doctor": "I'm sorry to hear that. Can you tell me how the cough started?"
+    },
+    {
+      "turn": 4,
+      "patient": "It started as a tickle in my throat, and now it's a constant dry cough, especially at night."
+    },
+    {
+      "turn": 5,
+      "doctor": "Is it a dry cough, or are you bringing anything up?"
+    },
+    {
+      "turn": 6,
+      "patient": "Mostly dry, but this morning I coughed up a little yellowish phlegm."
+    },
+    {
+      "turn": 7,
+      "doctor": "Have you noticed any blood in the phlegm?"
+    },
+    {
+      "turn": 8,
+      "patient": "No, no blood at all."
+    },
+    {
+      "turn": 9,
+      "doctor": "Okay. And how would you describe the sore throat? Is it painful when you swallow?"
+    },
+    {
+      "turn": 10,
+      "patient": "Yes, it hurts when I swallow, especially on the left side, and my voice has gone a bit croaky."
+    },
+    {
+      "turn": 11,
+      "doctor": "Have you had a fever or felt hot and shivery?"
+    },
+    {
+      "turn": 12,
+      "patient": "I had a temperature last night, around thirty-eight, and I felt achy all over."
+    },
+    {
+      "turn": 13,
+      "doctor": "Did you take anything for the temperature?"
+    },
+    {
+      "turn": 14,
+      "patient": "Yes, I took paracetamol, and it came down a bit."
+    },
+    {
+      "turn": 15,
+      "doctor": "Good. Have you had any problems with your breathing?"
+    },
+    {
+      "turn": 16,
+      "patient": "I feel slightly breathless when I climb the stairs, but I can still talk in full sentences."
+    },
+    {
+      "turn": 17,
+      "doctor": "Any wheezing, or a tight feeling in your chest?"
+    },
+    {
+      "turn": 18,
+      "patient": "A little wheeze sometimes at night, but it goes away when I cough."
+    },
+    {
+      "turn": 19,
+      "doctor": "Do you have asthma or any other chest conditions?"
+    },
+    {
+      "turn": 20,
+      "patient": "No asthma, but I had a chest infection about two years ago."
+    },
+    {
+      "turn": 21,
+      "doctor": "Thank you. Have you had a runny or blocked nose as well?"
+    },
+    {
+      "turn": 22,
+      "patient": "Yes, my nose is blocked and I have a runny nose during the day."
+    },
+    {
+      "turn": 23,
+      "doctor": "Any sneezing, itchy eyes, or ear pain?"
+    },
+    {
+      "turn": 24,
+      "patient": "I've been sneezing a lot, but no ear pain."
+    },
+    {
+      "turn": 25,
+      "doctor": "Have you been around anyone who was unwell recently, like a cold or flu?"
+    },
+    {
+      "turn": 26,
+      "patient": "My son had a bad cold last week, and my colleague at work has been off sick."
+    },
+    {
+      "turn": 27,
+      "doctor": "Okay. Have you been able to eat and drink normally?"
+    },
+    {
+      "turn": 28,
+      "patient": "I'm drinking fine, but the throat makes eating a bit uncomfortable."
+    },
+    {
+      "turn": 29,
+      "doctor": "Have you lost your sense of taste or smell at all?"
+    },
+    {
+      "turn": 30,
+      "patient": "Taste is a bit off, but I can still smell things."
+    },
+    {
+      "turn": 31,
+      "doctor": "Are you taking any medicines at the moment?"
+    },
+    {
+      "turn": 32,
+      "patient": "Only paracetamol and a cough syrup from the pharmacy."
+    },
+    {
+      "turn": 33,
+      "doctor": "Do you have any allergies to medicines or foods?"
+    },
+    {
+      "turn": 34,
+      "patient": "No known allergies."
+    },
+    {
+      "turn": 35,
+      "doctor": "Do you smoke, or are you around people who smoke?"
+    },
+    {
+      "turn": 36,
+      "patient": "I don't smoke, but my flatmate does, so I'm around it at home."
+    },
+    {
+      "turn": 37,
+      "doctor": "That can make a cough worse. Do you drink alcohol?"
+    },
+    {
+      "turn": 38,
+      "patient": "Just a glass of wine on a Friday."
+    },
+    {
+      "turn": 39,
+      "doctor": "Are you working at the moment?"
+    },
+    {
+      "turn": 40,
+      "patient": "I work in an office, and I'm trying to work from home this week."
+    },
+    {
+      "turn": 41,
+      "doctor": "That's sensible. Let me take a quick look at your throat and listen to your chest. Is that all right?"
+    },
+    {
+      "turn": 42,
+      "patient": "Yes, go ahead."
+    },
+    {
+      "turn": 43,
+      "doctor": "Please say ah for me. Your throat is red and a little swollen at the back, but I can't see any white patches on the tonsils."
+    },
+    {
+      "turn": 44,
+      "patient": "Okay, that's a relief to hear."
+    },
+    {
+      "turn": 45,
+      "doctor": "Let me listen to your chest. Breathe in deeply through your mouth for me."
+    },
+    {
+      "turn": 46,
+      "patient": "Okay."
+    },
+    {
+      "turn": 47,
+      "doctor": "Your chest sounds mostly clear. There is a small amount of crackling at the base of the right lung, which is common with a chest infection or a lingering cough."
+    },
+    {
+      "turn": 48,
+      "patient": "Does that mean I've got a chest infection?"
+    },
+    {
+      "turn": 49,
+      "doctor": "It's possible, but I don't think it's serious at this point. Your oxygen levels are normal, and your heart rate and blood pressure are fine."
+    },
+    {
+      "turn": 50,
+      "patient": "That's good. So what's causing all this?"
+    },
+    {
+      "turn": 51,
+      "doctor": "Most likely a viral upper respiratory infection, which is a common cold or flu. These usually improve within about a week to ten days."
+    },
+    {
+      "turn": 52,
+      "patient": "So no antibiotics for now?"
+    },
+    {
+      "turn": 53,
+      "doctor": "Not at this stage. Antibiotics don't help with viral infections, and they can cause side effects like diarrhoea and rashes."
+    },
+    {
+      "turn": 54,
+      "patient": "Okay. What can I do to feel better, then?"
+    },
+    {
+      "turn": 55,
+      "doctor": "Rest, drink plenty of fluids, and take paracetamol or ibuprofen for the sore throat and temperature."
+    },
+    {
+      "turn": 56,
+      "patient": "Can I have honey or lemon with hot water?"
+    },
+    {
+      "turn": 57,
+      "doctor": "Yes, warm drinks with honey can soothe the throat. Avoid giving honey to young children under one year old, though, as it's not safe for them."
+    },
+    {
+      "turn": 58,
+      "patient": "I don't have any children that young, so that's fine."
+    },
+    {
+      "turn": 59,
+      "doctor": "Good. Gargling with warm salty water a few times a day can also help the throat feel better."
+    },
+    {
+      "turn": 60,
+      "patient": "I can do that. What about the cough?"
+    },
+    {
+      "turn": 61,
+      "doctor": "For a dry, tickly cough, a simple lozenge or a cough syrup can help. Avoid cough medicines that contain codeine if you're driving or working with machinery."
+    },
+    {
+      "turn": 62,
+      "patient": "Okay. I'll be careful with that."
+    },
+    {
+      "turn": 63,
+      "doctor": "Try to sleep with your head slightly raised on a pillow, and keep the air in the bedroom from getting too dry."
+    },
+    {
+      "turn": 64,
+      "patient": "I'll try that. Is there anything I should avoid doing?"
+    },
+    {
+      "turn": 65,
+      "doctor": "Try to avoid smoky rooms, and don't go back to work until you're fever-free for at least twenty-four hours without taking paracetamol."
+    },
+    {
+      "turn": 66,
+      "patient": "Got it. That's clear."
+    },
+    {
+      "turn": 67,
+      "doctor": "Now, here are the warning signs that mean you should come back or seek urgent help: coughing up blood, shortness of breath when resting, chest pain, a high fever that won't come down, or the symptoms getting worse after a week."
+    },
+    {
+      "turn": 68,
+      "patient": "Right, I'll watch for those."
+    },
+    {
+      "turn": 69,
+      "doctor": "If the cough is still there after three weeks, please come back to see me so we can look at it again."
+    },
+    {
+      "turn": 70,
+      "patient": "Okay. Would you need to see me again if it's still not better after a week?"
+    },
+    {
+      "turn": 71,
+      "doctor": "Yes, if you're not improving in about a week, please book a follow-up, and we can check your chest again."
+    },
+    {
+      "turn": 72,
+      "patient": "Alright. Do I need any tests today?"
+    },
+    {
+      "turn": 73,
+      "doctor": "Not today. I'd only consider a chest X-ray or blood tests if things don't settle or if you develop new symptoms."
+    },
+    {
+      "turn": 74,
+      "patient": "That's reassuring. I was worried it might be something serious."
+    },
+    {
+      "turn": 75,
+      "doctor": "I understand. Most coughs like this are caused by a virus, and they do pass. Do you have any questions for me?"
+    },
+    {
+      "turn": 76,
+      "patient": "No, I think that's everything. Thank you for taking the time to explain it."
+    },
+    {
+      "turn": 77,
+      "doctor": "You're welcome. Take care, and rest up well."
+    },
+    {
+      "turn": 78,
+      "patient": "Thanks, doctor. I'll rest and come back if it doesn't get better."
+    },
+    {
+      "turn": 79,
+      "doctor": "Good. Take care, and bye for now."
+    }
+  ]
+}

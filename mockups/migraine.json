@@ -1,0 +1,322 @@
+{
+  "consultation_id": "mock_consultation_migraine",
+  "type": "synthetic mock, not a real transcript",
+  "dialogue": [
+    {
+      "turn": 1,
+      "doctor": "Good morning, please take a seat. What can I help you with today?"
+    },
+    {
+      "turn": 2,
+      "patient": "Morning. I've been getting really bad headaches for about two weeks, and they're making my life miserable."
+    },
+    {
+      "turn": 3,
+      "doctor": "I'm sorry to hear that. Can you describe the headache for me?"
+    },
+    {
+      "turn": 4,
+      "patient": "It's a throbbing pain, mostly on the left side of my head, and sometimes it spreads behind my eye."
+    },
+    {
+      "turn": 5,
+      "doctor": "How long does each headache last?"
+    },
+    {
+      "turn": 6,
+      "patient": "Usually between six and twelve hours if I don't take anything."
+    },
+    {
+      "turn": 7,
+      "doctor": "How often are they happening?"
+    },
+    {
+      "turn": 8,
+      "patient": "About three or four times a week now. It used to be once a month."
+    },
+    {
+      "turn": 9,
+      "doctor": "Does anything happen before the headache starts, like flashing lights or blurred vision?"
+    },
+    {
+      "turn": 10,
+      "patient": "Yes, I sometimes see zigzag lines in my vision about twenty minutes before the pain starts."
+    },
+    {
+      "turn": 11,
+      "doctor": "That sounds like an aura. Do you have any numbness or tingling in your face, arms or legs with it?"
+    },
+    {
+      "turn": 12,
+      "patient": "No numbness, just the visual thing."
+    },
+    {
+      "turn": 13,
+      "doctor": "When the headache is bad, how else do you feel?"
+    },
+    {
+      "turn": 14,
+      "patient": "I feel sick to my stomach, and bright light and loud noise make it much worse."
+    },
+    {
+      "turn": 15,
+      "doctor": "Have you vomited with the headaches?"
+    },
+    {
+      "turn": 16,
+      "patient": "Once or twice, yes, when it was really bad."
+    },
+    {
+      "turn": 17,
+      "doctor": "Does the pain get worse with physical activity, like climbing stairs?"
+    },
+    {
+      "turn": 18,
+      "patient": "Yes, moving around makes it throb more, so I usually lie down in a dark room."
+    },
+    {
+      "turn": 19,
+      "doctor": "Did anything in particular start this? Any change in routine, stress or sleep?"
+    },
+    {
+      "turn": 20,
+      "patient": "I started a new job two months ago, and I've been sleeping badly and drinking more coffee."
+    },
+    {
+      "turn": 21,
+      "doctor": "How many cups of coffee a day, roughly?"
+    },
+    {
+      "turn": 22,
+      "patient": "Four or five, sometimes more on work days."
+    },
+    {
+      "turn": 23,
+      "doctor": "Have you noticed any triggers, like certain foods, alcohol or missed meals?"
+    },
+    {
+      "turn": 24,
+      "patient": "Red wine seems to set it off, and skipping lunch definitely makes it worse."
+    },
+    {
+      "turn": 25,
+      "doctor": "Are there any headaches like this in your family?"
+    },
+    {
+      "turn": 26,
+      "patient": "My mother had migraines for years, so I think it runs in the family."
+    },
+    {
+      "turn": 27,
+      "doctor": "Have you taken anything for the headaches?"
+    },
+    {
+      "turn": 28,
+      "patient": "Ibuprofen usually helps a bit if I take it early, but not once it's really bad."
+    },
+    {
+      "turn": 29,
+      "doctor": "How often are you taking painkillers in a week?"
+    },
+    {
+      "turn": 30,
+      "patient": "Probably three or four days a week, sometimes more than I should."
+    },
+    {
+      "turn": 31,
+      "doctor": "That's important to know, because taking painkillers too often can cause rebound headaches. Are you taking any other medicines?"
+    },
+    {
+      "turn": 32,
+      "patient": "No, I'm not on anything else regularly."
+    },
+    {
+      "turn": 33,
+      "doctor": "Any allergies I should know about?"
+    },
+    {
+      "turn": 34,
+      "patient": "No known allergies."
+    },
+    {
+      "turn": 35,
+      "doctor": "Do you have any other medical conditions?"
+    },
+    {
+      "turn": 36,
+      "patient": "No, I'm generally healthy."
+    },
+    {
+      "turn": 37,
+      "doctor": "Do you smoke, or drink alcohol?"
+    },
+    {
+      "turn": 38,
+      "patient": "I don't smoke. I have a glass of wine two or three times a week."
+    },
+    {
+      "turn": 39,
+      "doctor": "Have you had any head injuries recently?"
+    },
+    {
+      "turn": 40,
+      "patient": "No head injuries, nothing like that."
+    },
+    {
+      "turn": 41,
+      "doctor": "During a headache, have you had any weakness, confusion or trouble speaking?"
+    },
+    {
+      "turn": 42,
+      "patient": "No, nothing like that. My speech and movement are fine."
+    },
+    {
+      "turn": 43,
+      "doctor": "Good. I'd like to examine you now, check your blood pressure and do a quick neurological check. Is that all right?"
+    },
+    {
+      "turn": 44,
+      "patient": "Yes, go ahead."
+    },
+    {
+      "turn": 45,
+      "doctor": "Your blood pressure is normal. I'm checking your eye movements, your strength and your reflexes, and they all look normal."
+    },
+    {
+      "turn": 46,
+      "patient": "That's reassuring."
+    },
+    {
+      "turn": 47,
+      "doctor": "Let me check your eyes with a light. Your pupils are equal and react normally, and there's no swelling at the back of the eye, which is good."
+    },
+    {
+      "turn": 48,
+      "patient": "Okay."
+    },
+    {
+      "turn": 49,
+      "doctor": "Based on what you've told me, this sounds like migraine, probably with aura. The pattern and the triggers fit well."
+    },
+    {
+      "turn": 50,
+      "patient": "So it's a migraine, not something more serious?"
+    },
+    {
+      "turn": 51,
+      "doctor": "From the history and the examination, nothing suggests a more serious cause. However, because the pattern has changed recently, I want to be careful and keep an eye on it."
+    },
+    {
+      "turn": 52,
+      "patient": "What should I do about it?"
+    },
+    {
+      "turn": 53,
+      "doctor": "First, let's look at triggers. Try to keep regular meals, sleep at a consistent time, and cut back on caffeine slowly so you don't get withdrawal headaches."
+    },
+    {
+      "turn": 54,
+      "patient": "I can do that. What about the painkillers?"
+    },
+    {
+      "turn": 55,
+      "doctor": "Try to limit painkillers to no more than two days a week, because overuse can make the headaches more frequent."
+    },
+    {
+      "turn": 56,
+      "patient": "Okay, that's a good point."
+    },
+    {
+      "turn": 57,
+      "doctor": "For an attack, take ibuprofen or paracetamol early when the pain starts, with an anti-sickness tablet if you feel sick. Lying down in a dark, quiet room also helps."
+    },
+    {
+      "turn": 58,
+      "patient": "I've got some anti-sickness tablets at home already."
+    },
+    {
+      "turn": 59,
+      "doctor": "Good. For prevention, we can discuss a daily preventive medicine if the headaches stay frequent."
+    },
+    {
+      "turn": 60,
+      "patient": "What kind of medicine?"
+    },
+    {
+      "turn": 61,
+      "doctor": "There are a few options, such as a low dose of a blood pressure tablet or an anti-epileptic, and we'd talk through the pros and cons before starting anything."
+    },
+    {
+      "turn": 62,
+      "patient": "Okay, I'd like to think about that."
+    },
+    {
+      "turn": 63,
+      "doctor": "That's fine. Keeping a headache diary would be very useful. Note the date, the time, what you ate, your sleep, and how bad the headache was."
+    },
+    {
+      "turn": 64,
+      "patient": "I can start that today on my phone."
+    },
+    {
+      "turn": 65,
+      "doctor": "Excellent. These are the warning signs that mean you need urgent care: a sudden severe headache that's the worst you've ever had, weakness on one side, confusion, trouble speaking, a fever with a stiff neck, or a headache after a head injury."
+    },
+    {
+      "turn": 66,
+      "patient": "Right, I'll get seen straight away if any of that happens."
+    },
+    {
+      "turn": 67,
+      "doctor": "Good. If the headaches get more frequent, or the medicines are not helping after four weeks, please book a follow-up."
+    },
+    {
+      "turn": 68,
+      "patient": "Okay. Would I need any tests, like a scan?"
+    },
+    {
+      "turn": 69,
+      "doctor": "Not right now. I'd only consider a scan if the pattern changes or if you develop any of those warning signs."
+    },
+    {
+      "turn": 70,
+      "patient": "That's a relief. I was worried it could be something like a brain tumour."
+    },
+    {
+      "turn": 71,
+      "doctor": "I understand why you'd worry. Migraine is very common, and most people can manage it well with the right approach."
+    },
+    {
+      "turn": 72,
+      "patient": "That's good to hear. Do I need to take time off work?"
+    },
+    {
+      "turn": 73,
+      "doctor": "I'd suggest you don't push through a bad attack. If the pain is severe, rest is better, and I can give you a fit note if you need one."
+    },
+    {
+      "turn": 74,
+      "patient": "Thanks, I might need one for a day or two."
+    },
+    {
+      "turn": 75,
+      "doctor": "Do you have any questions before we finish?"
+    },
+    {
+      "turn": 76,
+      "patient": "No, that covers it. Thank you for explaining everything so clearly."
+    },
+    {
+      "turn": 77,
+      "doctor": "You're welcome. Take care, and book in if things change."
+    },
+    {
+      "turn": 78,
+      "patient": "Thanks, doctor. Bye for now."
+    },
+    {
+      "turn": 79,
+      "doctor": "Bye, take care."
+    }
+  ]
+}

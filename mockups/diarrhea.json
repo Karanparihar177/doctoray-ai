@@ -1,0 +1,345 @@
+{
+  "consultation_id": "day1_consultation01",
+  "dialogue": [
+    {
+      "turn": 1,
+      "doctor": "Hello? Hi. Um, should we start? Yeah, okay. Hello how um. Good morning sir, how can I help you this morning?"
+    },
+    {
+      "turn": 2,
+      "patient": "Hello, how are you? Oh hey, um, I've just had some diarrhea for the last three days, um, and it's been affecting me I need to stay close to the toilet. And, um, yeah, it's been affecting my day-to-day activities."
+    },
+    {
+      "turn": 3,
+      "doctor": "Sorry to hear that. Um, and and when you say diarrhea, what'd you mean by diarrhea? Do you mean you're going to the toilet more often? Or are your stools more loose?"
+    },
+    {
+      "turn": 4,
+      "patient": "Yeah, so it's like loose and watery stool, going to the toilet quite often, uh and like some pain in my, like, lower stomach?"
+    },
+    {
+      "turn": 5,
+      "doctor": "Okay. And how many times a day are you going, let's say, in the last couple of days?"
+    },
+    {
+      "turn": 6,
+      "patient": "Um, probably like six or seven times a day? Yeah."
+    },
+    {
+      "turn": 7,
+      "doctor": "Six, seven times a day. And you mention it's mainly watery. Have you noticed any other things, like blood in your stools?"
+    },
+    {
+      "turn": 8,
+      "patient": "No, no blood, yeah, just watery and loose stool."
+    },
+    {
+      "turn": 9,
+      "doctor": "Okay. And you mentioned you've had some pain in your tummy as well. Whereabouts is the pain, exactly?"
+    },
+    {
+      "turn": 10,
+      "patient": "Yep. So in my lower abdomen, so, uh, like, um...yeah, just to one side."
+    },
+    {
+      "turn": 11,
+      "doctor": "One side. And what side is that?"
+    },
+    {
+      "turn": 12,
+      "patient": "Uh, on the left side."
+    },
+    {
+      "turn": 13,
+      "doctor": "Left side. Okay, and can you describe the pain to me?"
+    },
+    {
+      "turn": 14,
+      "patient": "Yeah, it feels, um, like a cramp, like a muscular cramp, and, um, yeah i feel a bit uh weak and shaky."
+    },
+    {
+      "turn": 15,
+      "doctor": "Okay. And is the pain, is that, is it there all the time, or does it come and go?"
+    },
+    {
+      "turn": 16,
+      "patient": "Uh, it comes and goes."
+    },
+    {
+      "turn": 17,
+      "doctor": "Come and go. Does the pain move anywhere else, for example towards your back?"
+    },
+    {
+      "turn": 18,
+      "patient": "Uh...no, just maybe my stomach."
+    },
+    {
+      "turn": 19,
+      "doctor": "Okay, fine. And you mentioned you've been feeling quite weak and shaky as well. What do you mean by shaky? Do you mean you've been having, uh have you been feeling feverish, for example?"
+    },
+    {
+      "turn": 20,
+      "patient": "Yeah. Um, yeah, it doesn't feel like -- yeah, it just makes me feel weak. I haven't had a fever, um, at the moment, but I did notice um a temperature when the symptoms started, so, um, yeah around about three or four days ago."
+    },
+    {
+      "turn": 21,
+      "doctor": "You measure your temperature then?"
+    },
+    {
+      "turn": 22,
+      "patient": "Yeah, I uh I didn't mention my temperature, no, but I felt, um, just a bit hot. And, y'know."
+    },
+    {
+      "turn": 23,
+      "doctor": "Okay. Okay. Any other symptoms like sweating, or um, night sweats? No? And, uh, any vomiting at all?"
+    },
+    {
+      "turn": 24,
+      "patient": "Uh, no. Yeah, so um, I vomited at the start of the symptoms but now um I've stopped vomiting."
+    },
+    {
+      "turn": 25,
+      "doctor": "You stopped vomiting, okay. And was your vomit, I know it's not a nice thing to talk about, but was it just normal food colour Yeah. And there was no blood in your vomit, is that right?"
+    },
+    {
+      "turn": 26,
+      "patient": "Yeah, yeah, just normal vomit, yeah. No no blood, no. Yeah."
+    },
+    {
+      "turn": 27,
+      "doctor": "No, okay. Um, and um, any any other symptoms at all? So you mentioned tummy pain, you mentioned diarrhea, you mentioned your vomiting, uh, anything else that comes to mind?"
+    },
+    {
+      "turn": 28,
+      "patient": "Yep. Um, I had a loss of appetite, um, so I haven't been eating as much, but I've been able to hold down fluids."
+    },
+    {
+      "turn": 29,
+      "doctor": "Okay. Okay, so you're drinking fluids. Um, what kind of foods have you managed to eat, if anything?"
+    },
+    {
+      "turn": 30,
+      "patient": "Yep. Um, just soups, and, uh, yeah, light foods. Like smoothies and, yeah, liquid foods mainly."
+    },
+    {
+      "turn": 31,
+      "doctor": "Okay. Fine. Um, and sir these started three days ago the symptoms. Are you aware of any triggers which may have caused the symptoms uh to kick on. So for example, think like takeaway foods or eating out or being around other people with similar symptoms."
+    },
+    {
+      "turn": 32,
+      "patient": "Yeah, so I had takeaway about four days ago, um, uh, but other than that I've, yeah, been, uh, eating normally. Nothing unusual here."
+    },
+    {
+      "turn": 33,
+      "doctor": "Okay. Do you remember where you ate?"
+    },
+    {
+      "turn": 34,
+      "patient": "Um, yeah, I ate at a Chinese restaurant with friends. Yeah."
+    },
+    {
+      "turn": 35,
+      "doctor": "Okay. Anyone else unwell with similar symptoms?"
+    },
+    {
+      "turn": 36,
+      "patient": "Um, so no one else in the family, so a wife and two kids and one, um, child was vomiting, but they haven't got diarrhea. There's no one with the same symptoms."
+    },
+    {
+      "turn": 37,
+      "doctor": "Okay, okay. Fine. Um, alright. And uh, in terms of your, your overall health, are you normally fit and well? Or, uh"
+    },
+    {
+      "turn": 38,
+      "patient": "Um, yeah, I mean, other than um athsma, um I use an inhaler, everything uh else is fine."
+    },
+    {
+      "turn": 39,
+      "doctor": "Okay. And, is your asthma well-controlled?"
+    },
+    {
+      "turn": 40,
+      "patient": "Uh, yeah, that's fine. I just, yeah, use an inhaler, and uh that's under control."
+    },
+    {
+      "turn": 41,
+      "doctor": "Fine. And you don't have any other tummy problem, bowel problems I should be aware of?"
+    },
+    {
+      "turn": 42,
+      "patient": "No."
+    },
+    {
+      "turn": 43,
+      "doctor": "No, okay. Um, and apart from the inhalers, do you take any other medications?"
+    },
+    {
+      "turn": 44,
+      "patient": "Uh, no, no other medications."
+    },
+    {
+      "turn": 45,
+      "doctor": "Okay, fine. And in terms of just your day to day life, you said it's been affecting your life, um, in what way has it been affecting your life?"
+    },
+    {
+      "turn": 46,
+      "patient": "Yeah. Uh, so, I need to stay close to the toilet 'cause I go quite frequently during the these past three days. Um, yeah, other than that, it's uh, yeah, the main concern."
+    },
+    {
+      "turn": 47,
+      "doctor": "Okay. Yeah. And have you, are you currently working at the moment?"
+    },
+    {
+      "turn": 48,
+      "patient": "Uh, yes, yeah. I I work, er. Um, I'm an accountant."
+    },
+    {
+      "turn": 49,
+      "doctor": "Would, would work. Okay. Have you been going into work the last three days, or have you been at home?"
+    },
+    {
+      "turn": 50,
+      "patient": "Uh, yeah, I've been going to work. Yeah. Yeah, it's been quite difficult."
+    },
+    {
+      "turn": 51,
+      "doctor": "okay. That must be difficult for you then. fine. And you said, you mentioned you live with your wife and two children, is that right?"
+    },
+    {
+      "turn": 52,
+      "patient": "Yes, yeah."
+    },
+    {
+      "turn": 53,
+      "doctor": "Right, alright. Um, just a couple of other question we need to ask, sir. Um, do you smoke at all?"
+    },
+    {
+      "turn": 54,
+      "patient": "Uh, no, I don't smoke."
+    },
+    {
+      "turn": 55,
+      "doctor": "And do you drink much in the way of alcohol?"
+    },
+    {
+      "turn": 56,
+      "patient": "Uh, no, I I don't drink alcohol, no."
+    },
+    {
+      "turn": 57,
+      "doctor": "Okay. so um, er normally at this stage I like to um, examine you if that's okay, but um, um, but but having listened to your story, sir, I think uh, um, just to recap for the last three days you've been having loose stool, diarrhea, a bit of tummy pain uh mainly on the left-hand side, um and vomiting and fever and you're quite weak and lethargic um, you mentioned you had this Chinese takeaway as little as three days ago and I wondered whether that might be the cause of your problems."
+    },
+    {
+      "turn": 58,
+      "patient": "Yeah. Okay."
+    },
+    {
+      "turn": 59,
+      "doctor": "Um, it seems like you may have something, uh, called gastroenteritis, which essentially just a tummy bug or infection of your uh of your tummy. Uh, mainly caused by viruses but there can be a possibility of bacteria uh causing its symptoms. Um."
+    },
+    {
+      "turn": 60,
+      "patient": "Yeah. Yeah."
+    },
+    {
+      "turn": 61,
+      "doctor": "At this stage, uh, what, what we'd recommend is just what we say conservative management. So, um, I don't think you need anything like antibiotics. It's really just, um, making sure you're well hydrated, so drinking fluids."
+    },
+    {
+      "turn": 62,
+      "patient": "Mm-hmm."
+    },
+    {
+      "turn": 63,
+      "doctor": "Um, there are things like Dioralyte you can get from the pharmacy, which uh it's um it helps helps replenish your minerals and vitamins."
+    },
+    {
+      "turn": 64,
+      "patient": "Okay."
+    },
+    {
+      "turn": 65,
+      "doctor": "Um, and if you are having vomiting diarrhea I would say recommend that in the first, you know, first couple of days."
+    },
+    {
+      "turn": 66,
+      "patient": "Yep."
+    },
+    {
+      "turn": 67,
+      "doctor": "If you are feeling feverish and weak, eh taking some paracetamol, uh, two tablets up to four times a day for the first few days can also help."
+    },
+    {
+      "turn": 68,
+      "patient": "Yep."
+    },
+    {
+      "turn": 69,
+      "doctor": "I will certainly advise you to take some time off work, actually I know you're quite keen to work but I would say the next two, two to three days as the infection clears from your system to take some time off and rest."
+    },
+    {
+      "turn": 70,
+      "patient": "Okay. Yeah."
+    },
+    {
+      "turn": 71,
+      "doctor": "Um, I'll admit if your symptoms haven't got better, you know, in in three to four days, I'd like to come and see you again."
+    },
+    {
+      "turn": 72,
+      "patient": "Okay, sure."
+    },
+    {
+      "turn": 73,
+      "doctor": "Because if it is ongoing then we have to wonder whether something else caused your symptoms."
+    },
+    {
+      "turn": 74,
+      "patient": "Yep."
+    },
+    {
+      "turn": 75,
+      "doctor": "Uh, and we may need to do further tests like um taking a sample of your stool so we can test that. Um, etcetera etcetera."
+    },
+    {
+      "turn": 76,
+      "patient": "Yep, sure, yep."
+    },
+    {
+      "turn": 77,
+      "doctor": "How's that sound?"
+    },
+    {
+      "turn": 78,
+      "patient": "That sounds great, yeah. Yeah."
+    },
+    {
+      "turn": 79,
+      "doctor": "Do you have any questions for me?"
+    },
+    {
+      "turn": 80,
+      "patient": "Um, no, no further questions, no."
+    },
+    {
+      "turn": 81,
+      "doctor": "Okay, and is uh is the treatment plan clear?"
+    },
+    {
+      "turn": 82,
+      "patient": "Uh, yes, yeah, that's that's very clear. Thank you."
+    },
+    {
+      "turn": 83,
+      "doctor": "Great. Well, I wish you all the best."
+    },
+    {
+      "turn": 84,
+      "patient": "Okay, thank you. Bye."
+    },
+    {
+      "turn": 85,
+      "doctor": "Thank you. Bye bye."
+    }
+  ]
+}

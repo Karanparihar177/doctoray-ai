@@ -1,0 +1,322 @@
+{
+  "consultation_id": "mock_consultation_dust_allergy",
+  "type": "synthetic mock, not a real transcript",
+  "dialogue": [
+    {
+      "turn": 1,
+      "doctor": "Hello, come on in. What brings you here today?"
+    },
+    {
+      "turn": 2,
+      "patient": "Hi doctor. I've been sneezing a lot, and my eyes are itchy and watery, especially in the mornings. I think it's a dust allergy."
+    },
+    {
+      "turn": 3,
+      "doctor": "Okay. How long has this been going on?"
+    },
+    {
+      "turn": 4,
+      "patient": "For about three months, and it's worse in the winter and when I clean the house."
+    },
+    {
+      "turn": 5,
+      "doctor": "Have you had this before, or is it new?"
+    },
+    {
+      "turn": 6,
+      "patient": "I've had hay fever before, but this feels worse and it's lasting longer."
+    },
+    {
+      "turn": 7,
+      "doctor": "Tell me about the symptoms. What's the main problem?"
+    },
+    {
+      "turn": 8,
+      "patient": "Sneezing in bursts, a runny nose, itchy eyes, and sometimes a dry cough at night."
+    },
+    {
+      "turn": 9,
+      "doctor": "Do you get any wheeze or tightness in your chest?"
+    },
+    {
+      "turn": 10,
+      "patient": "Occasionally, mostly at night, and it eases when I take my inhaler."
+    },
+    {
+      "turn": 11,
+      "doctor": "Do you have asthma?"
+    },
+    {
+      "turn": 12,
+      "patient": "Yes, I was diagnosed with asthma as a child, and I use a blue reliever inhaler when needed."
+    },
+    {
+      "turn": 13,
+      "doctor": "How often are you using the reliever?"
+    },
+    {
+      "turn": 14,
+      "patient": "Maybe two or three times a week, and more during flare-ups."
+    },
+    {
+      "turn": 15,
+      "doctor": "Is there anything that makes the symptoms worse?"
+    },
+    {
+      "turn": 16,
+      "patient": "Dusting, vacuuming, making the bed, and being in rooms with old carpets or curtains."
+    },
+    {
+      "turn": 17,
+      "doctor": "And what about when you're outside?"
+    },
+    {
+      "turn": 18,
+      "patient": "Outside is usually fine, unless it's very windy or there's a lot of pollen."
+    },
+    {
+      "turn": 19,
+      "doctor": "Do your symptoms improve when you're away from home?"
+    },
+    {
+      "turn": 20,
+      "patient": "Yes, when I stay with my sister in the countryside, they often settle down."
+    },
+    {
+      "turn": 21,
+      "doctor": "Do you have any pets at home?"
+    },
+    {
+      "turn": 22,
+      "patient": "We have a cat, but she's mostly kept outside, and she doesn't sleep on my bed."
+    },
+    {
+      "turn": 23,
+      "doctor": "Have you noticed any skin rashes, itchy skin or hives?"
+    },
+    {
+      "turn": 24,
+      "patient": "I've had some itchy skin on my hands now and then, but no hives."
+    },
+    {
+      "turn": 25,
+      "doctor": "Does anyone else in your family have allergies or asthma?"
+    },
+    {
+      "turn": 26,
+      "patient": "My brother has eczema, and my mother has hay fever."
+    },
+    {
+      "turn": 27,
+      "doctor": "What medicines are you using at the moment?"
+    },
+    {
+      "turn": 28,
+      "patient": "Just the blue reliever inhaler, and an antihistamine tablet from the pharmacy."
+    },
+    {
+      "turn": 29,
+      "doctor": "Do you remember which antihistamine it is?"
+    },
+    {
+      "turn": 30,
+      "patient": "Cetirizine, I think. I take one each night, and it helps the sneezing a bit."
+    },
+    {
+      "turn": 31,
+      "doctor": "Any side effects from it, like drowsiness?"
+    },
+    {
+      "turn": 32,
+      "patient": "A bit of drowsiness in the afternoons, yes."
+    },
+    {
+      "turn": 33,
+      "doctor": "Do you have any other medical conditions?"
+    },
+    {
+      "turn": 34,
+      "patient": "No, nothing else that I'm aware of."
+    },
+    {
+      "turn": 35,
+      "doctor": "Any known allergies to medicines?"
+    },
+    {
+      "turn": 36,
+      "patient": "No known drug allergies."
+    },
+    {
+      "turn": 37,
+      "doctor": "Do you smoke, or are you exposed to smoke at home or at work?"
+    },
+    {
+      "turn": 38,
+      "patient": "I don't smoke, and nobody smokes in the house."
+    },
+    {
+      "turn": 39,
+      "doctor": "Are you working at the moment?"
+    },
+    {
+      "turn": 40,
+      "patient": "I'm a librarian, so I'm around old books and dust all day."
+    },
+    {
+      "turn": 41,
+      "doctor": "That's a useful clue. Do you wear a mask at work?"
+    },
+    {
+      "turn": 42,
+      "patient": "Sometimes, but not always."
+    },
+    {
+      "turn": 43,
+      "doctor": "Let me listen to your chest and look at your nose and eyes. Is that all right?"
+    },
+    {
+      "turn": 44,
+      "patient": "Yes, please."
+    },
+    {
+      "turn": 45,
+      "doctor": "Your nose looks swollen and pale, with some clear discharge. Your eyes are a little red and watery, but there's no sign of infection."
+    },
+    {
+      "turn": 46,
+      "patient": "Okay."
+    },
+    {
+      "turn": 47,
+      "doctor": "Your chest sounds mostly clear, with no wheeze at the moment, and your lungs are working well."
+    },
+    {
+      "turn": 48,
+      "patient": "That's good news."
+    },
+    {
+      "turn": 49,
+      "doctor": "This fits allergic rhinitis, which is hay fever triggered by dust, and it may be linked to your asthma. House dust mites are the most likely cause."
+    },
+    {
+      "turn": 50,
+      "patient": "So dust mites are causing it, not the books themselves?"
+    },
+    {
+      "turn": 51,
+      "doctor": "Dust mites live in dust, bedding, carpets and soft furnishings, and their droppings are the main allergen. Old books and fabrics can collect dust too, so they can make it worse."
+    },
+    {
+      "turn": 52,
+      "patient": "What can I do to reduce it?"
+    },
+    {
+      "turn": 53,
+      "doctor": "Wash your bedding weekly in hot water, use allergen-proof covers for your mattress and pillows, and keep the bedroom as dust-free as possible."
+    },
+    {
+      "turn": 54,
+      "patient": "I can do that. What about the rest of the house?"
+    },
+    {
+      "turn": 55,
+      "doctor": "Vacuum with a machine that has a HEPA filter, dust with a damp cloth rather than a dry duster, and reduce soft furnishings where you can."
+    },
+    {
+      "turn": 56,
+      "patient": "The curtains and carpets are probably the main problem."
+    },
+    {
+      "turn": 57,
+      "doctor": "Yes. Wash the curtains often, or replace them with washable blinds, and consider hard flooring in the bedroom if you can."
+    },
+    {
+      "turn": 58,
+      "patient": "That's helpful. And at work?"
+    },
+    {
+      "turn": 59,
+      "doctor": "Wear a well-fitted mask when handling old books or dusting shelves, and wash your hands and face after work."
+    },
+    {
+      "turn": 60,
+      "patient": "Okay, I'll start doing that."
+    },
+    {
+      "turn": 61,
+      "doctor": "For your symptoms, you can carry on with the antihistamine. If you want something that causes less drowsiness, you could switch to loratadine during the day."
+    },
+    {
+      "turn": 62,
+      "patient": "I'd like to try that, thanks."
+    },
+    {
+      "turn": 63,
+      "doctor": "A nasal steroid spray can also help the blocked nose and sneezing. It's used every day, and it works best when you start it regularly rather than only during flare-ups."
+    },
+    {
+      "turn": 64,
+      "patient": "I've never used one. Is it safe to use long term?"
+    },
+    {
+      "turn": 65,
+      "doctor": "Yes, at the recommended dose, nasal steroid sprays are safe for long-term use. Some people get a dry nose or a small nosebleed at first, so tell me if that happens."
+    },
+    {
+      "turn": 66,
+      "patient": "Okay, I'll ask at the pharmacy for that."
+    },
+    {
+      "turn": 67,
+      "doctor": "Please keep using your inhaler as prescribed, and carry your reliever with you. If you find yourself needing it more than twice a week, come back so we can review your asthma."
+    },
+    {
+      "turn": 68,
+      "patient": "I will. What about the eye drops?"
+    },
+    {
+      "turn": 69,
+      "doctor": "Antihistamine eye drops can help with itchy, watery eyes, and you can use them as needed."
+    },
+    {
+      "turn": 70,
+      "patient": "Great, I'll get some."
+    },
+    {
+      "turn": 71,
+      "doctor": "These are the warning signs that mean you need urgent help: a severe wheeze, breathlessness that doesn't ease with your inhaler, difficulty speaking, swelling of the lips or face, or fast breathing."
+    },
+    {
+      "turn": 72,
+      "patient": "Right, I'll call 999 straight away if any of that happens."
+    },
+    {
+      "turn": 73,
+      "doctor": "Yes. If the symptoms stay bad for more than four weeks despite these changes, we should consider allergy testing and a referral."
+    },
+    {
+      "turn": 74,
+      "patient": "Would that be a skin test or a blood test?"
+    },
+    {
+      "turn": 75,
+      "doctor": "It could be either, and we'd decide together depending on your history."
+    },
+    {
+      "turn": 76,
+      "patient": "Okay. Thanks for explaining it so clearly."
+    },
+    {
+      "turn": 77,
+      "doctor": "You're welcome. Do you have any questions for me before you go?"
+    },
+    {
+      "turn": 78,
+      "patient": "No, I think that's everything."
+    },
+    {
+      "turn": 79,
+      "doctor": "Bye for now, take care."
+    }
+  ]
+}

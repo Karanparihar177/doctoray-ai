@@ -1,0 +1,314 @@
+{
+  "consultation_id": "mock_consultation_diarrhoea",
+  "type": "synthetic mock, not a real transcript",
+  "dialogue": [
+    {
+      "turn": 1,
+      "doctor": "Good morning, come in and take a seat. How can I help you today?"
+    },
+    {
+      "turn": 2,
+      "patient": "Morning doctor. I've had diarrhoea for about three days now and it's really getting me down."
+    },
+    {
+      "turn": 3,
+      "doctor": "I'm sorry to hear that. Can you tell me more about what's been happening?"
+    },
+    {
+      "turn": 4,
+      "patient": "I'm going to the toilet a lot, maybe every hour or so, and the stools are loose and watery."
+    },
+    {
+      "turn": 5,
+      "doctor": "How many times a day would you say?"
+    },
+    {
+      "turn": 6,
+      "patient": "Around eight or nine times a day, and it's worse in the mornings."
+    },
+    {
+      "turn": 7,
+      "doctor": "Have you noticed any blood or mucus in your stools?"
+    },
+    {
+      "turn": 8,
+      "patient": "No blood, I'd have panicked if I had. Just watery."
+    },
+    {
+      "turn": 9,
+      "doctor": "Any pain in your tummy?"
+    },
+    {
+      "turn": 10,
+      "patient": "Yes, a cramping pain low down in my belly, mostly on the right side."
+    },
+    {
+      "turn": 11,
+      "doctor": "Does the pain come and go, or is it constant?"
+    },
+    {
+      "turn": 12,
+      "patient": "It comes in waves. It's worse just before I go to the toilet, then it eases."
+    },
+    {
+      "turn": 13,
+      "doctor": "Have you been sick at all, any vomiting?"
+    },
+    {
+      "turn": 14,
+      "patient": "I was sick once on the first day, but not since."
+    },
+    {
+      "turn": 15,
+      "doctor": "Any fever, or feeling hot and cold?"
+    },
+    {
+      "turn": 16,
+      "patient": "I felt a bit warm last night and I've had some chills, but I haven't measured my temperature."
+    },
+    {
+      "turn": 17,
+      "doctor": "Do you have a thermometer at home? It would help to check."
+    },
+    {
+      "turn": 18,
+      "patient": "Yes, I'll check it later."
+    },
+    {
+      "turn": 19,
+      "doctor": "Good. Have you been able to keep fluids down?"
+    },
+    {
+      "turn": 20,
+      "patient": "Yes, mostly. I'm sipping water and oral rehydration salts, and I'm managing that fine."
+    },
+    {
+      "turn": 21,
+      "doctor": "And what about food, have you been eating?"
+    },
+    {
+      "turn": 22,
+      "patient": "Not much. Toast, rice, and some soup. My appetite's gone a bit."
+    },
+    {
+      "turn": 23,
+      "doctor": "Have you noticed any changes in your urine, like passing much less than normal?"
+    },
+    {
+      "turn": 24,
+      "patient": "No, I'm still passing urine as usual. It's a bit dark, maybe, but not much less."
+    },
+    {
+      "turn": 25,
+      "doctor": "Okay. Let's think about what might have caused this. Have you eaten anything unusual recently?"
+    },
+    {
+      "turn": 26,
+      "patient": "I had a takeaway curry three days ago, and I ate some salad at a barbecue the weekend before."
+    },
+    {
+      "turn": 27,
+      "doctor": "Did anyone else who was at the barbecue or shared the meal get unwell?"
+    },
+    {
+      "turn": 28,
+      "patient": "My partner had a bit of an upset stomach too, but hers settled after a day."
+    },
+    {
+      "turn": 29,
+      "doctor": "Have you been abroad recently, or taken any antibiotics in the last few months?"
+    },
+    {
+      "turn": 30,
+      "patient": "No travel, and no antibiotics for over a year."
+    },
+    {
+      "turn": 31,
+      "doctor": "Thanks. Do you have any long-term medical conditions I should know about?"
+    },
+    {
+      "turn": 32,
+      "patient": "I have high blood pressure, and I take a tablet for it every morning."
+    },
+    {
+      "turn": 33,
+      "doctor": "Do you know the name of the tablet?"
+    },
+    {
+      "turn": 34,
+      "patient": "Amlodipine, I think. I take it once a day."
+    },
+    {
+      "turn": 35,
+      "doctor": "Any allergies to medicines?"
+    },
+    {
+      "turn": 36,
+      "patient": "Penicillin, I had a rash years ago."
+    },
+    {
+      "turn": 37,
+      "doctor": "Thank you, that's important to note. Do you smoke or drink alcohol?"
+    },
+    {
+      "turn": 38,
+      "patient": "I don't smoke. I have a couple of glasses of wine at the weekend, that's it."
+    },
+    {
+      "turn": 39,
+      "doctor": "Okay. Are you working at the moment?"
+    },
+    {
+      "turn": 40,
+      "patient": "I'm a teacher, so I've been trying to go in, but I've had to stay close to the bathroom."
+    },
+    {
+      "turn": 41,
+      "doctor": "That sounds really difficult. Let me examine your tummy now, if that's all right with you."
+    },
+    {
+      "turn": 42,
+      "patient": "Yes, of course."
+    },
+    {
+      "turn": 43,
+      "doctor": "I'm pressing gently on your lower abdomen. Does this hurt?"
+    },
+    {
+      "turn": 44,
+      "patient": "A little, on the right side, yes."
+    },
+    {
+      "turn": 45,
+      "doctor": "Okay. Your abdomen is soft, with some tenderness in the lower right. There's no sign of a hernia or swelling. Your heart and chest sound normal."
+    },
+    {
+      "turn": 46,
+      "patient": "That's a relief."
+    },
+    {
+      "turn": 47,
+      "doctor": "Based on what you've told me and the examination, this looks like gastroenteritis, which is an infection of the stomach and intestines."
+    },
+    {
+      "turn": 48,
+      "patient": "Is it serious?"
+    },
+    {
+      "turn": 49,
+      "doctor": "In most cases it's a viral infection, and it settles within a few days on its own."
+    },
+    {
+      "turn": 50,
+      "patient": "So I don't need antibiotics?"
+    },
+    {
+      "turn": 51,
+      "doctor": "Not at this stage. Antibiotics don't help viral infections, and they can cause side effects."
+    },
+    {
+      "turn": 52,
+      "patient": "Okay. What should I do then?"
+    },
+    {
+      "turn": 53,
+      "doctor": "The main thing is to keep fluids up. Sip water and oral rehydration solution, and take clear soups, little and often."
+    },
+    {
+      "turn": 54,
+      "patient": "And food?"
+    },
+    {
+      "turn": 55,
+      "doctor": "Start with light foods like toast, rice, bananas, and plain yoghurt. Avoid very greasy, spicy, or sugary foods for now."
+    },
+    {
+      "turn": 56,
+      "patient": "What about coffee and alcohol?"
+    },
+    {
+      "turn": 57,
+      "doctor": "Please avoid alcohol until you're feeling better, and limit caffeine, since it can make diarrhoea worse."
+    },
+    {
+      "turn": 58,
+      "patient": "Got it. Can I take something to stop the diarrhoea?"
+    },
+    {
+      "turn": 59,
+      "doctor": "You can take loperamide from the pharmacy for short-term relief, but don't take it if you have blood in your stools or a high fever."
+    },
+    {
+      "turn": 60,
+      "patient": "Okay. And for the cramps?"
+    },
+    {
+      "turn": 61,
+      "doctor": "Paracetamol is fine for pain and temperature. Avoid ibuprofen for now, because it can irritate the stomach when you're dehydrated."
+    },
+    {
+      "turn": 62,
+      "patient": "Got it, no ibuprofen."
+    },
+    {
+      "turn": 63,
+      "doctor": "Yes. And keep taking your blood pressure tablet as normal, unless you feel very dizzy or faint."
+    },
+    {
+      "turn": 64,
+      "patient": "Okay, I will."
+    },
+    {
+      "turn": 65,
+      "doctor": "These are the warning signs that mean you should come back or seek urgent care: blood in your stools, a temperature above thirty-eight and a half, severe belly pain, being unable to keep fluids down, or signs of dehydration like dizziness or very little urine."
+    },
+    {
+      "turn": 66,
+      "patient": "Right, I'll keep an eye on those."
+    },
+    {
+      "turn": 67,
+      "doctor": "If your symptoms haven't improved in three to four days, please book a follow-up. We might then need to send a stool sample to check for bacteria or parasites."
+    },
+    {
+      "turn": 68,
+      "patient": "Okay. Would that be a test at the surgery?"
+    },
+    {
+      "turn": 69,
+      "doctor": "Yes, we'd give you a sample pot and a form, and the results come back in a few days."
+    },
+    {
+      "turn": 70,
+      "patient": "Alright. Should I take time off work?"
+    },
+    {
+      "turn": 71,
+      "doctor": "Yes, I'd suggest at least two to three days off, so you can rest and stay near home while you recover."
+    },
+    {
+      "turn": 72,
+      "patient": "I can ask for cover at school. That's a good idea."
+    },
+    {
+      "turn": 73,
+      "doctor": "Good. Do you have any questions for me before we finish?"
+    },
+    {
+      "turn": 74,
+      "patient": "No, I think that covers everything. Thanks for explaining it so clearly."
+    },
+    {
+      "turn": 75,
+      "doctor": "You're welcome. Take care of yourself, and get in touch if anything changes."
+    },
+    {
+      "turn": 76,
+      "patient": "Thank you, doctor. I'll come back if I'm not better."
+    },
+    {
+      "turn": 77,
+      "doctor": "Take care. Bye for now."
+    }
+  ]
+}

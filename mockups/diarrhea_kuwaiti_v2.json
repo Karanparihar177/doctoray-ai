@@ -1,0 +1,345 @@
+{
+  "consultation_id": "day1_consultation01",
+  "dialogue": [
+    {
+      "turn": 1,
+      "doctor": "Hello? Hala. Emm, nibda? Eeh, tamam. Sabah il-khair ya akhoy, kaif agdar asa'dak hal-sabah?"
+    },
+    {
+      "turn": 2,
+      "patient": "Hello, shlonak? Oh, hey, emm, 'indi ishaal min thalath ayyam, emm, wa sar yaathir 'alayya, lazim abgha gariib min il-hammam. Wa emm, eeh, sar yaathir 'ala nashatati il-yawmiyya."
+    },
+    {
+      "turn": 3,
+      "doctor": "Asif, asma' hal kalam. Emm, wa min tgul ishaal, shtgsid bil-ishaal? Ya'ni truh il-hammam aktar? Walla il-baraz yakoon aktar layyin?"
+    },
+    {
+      "turn": 4,
+      "patient": "Eeh, ya'ni il-baraz yakoon layyin wa maayy, wa aruh il-hammam wayed, wa awja'ni shwayy bil-bitan il-tahtani, ha?"
+    },
+    {
+      "turn": 5,
+      "doctor": "Tamam. Wa kam marra truh il-hammam bil-yom, ya'ni khilal hal-ayyam il-akhira?"
+    },
+    {
+      "turn": 6,
+      "patient": "Emm, yimkin sit aw sab' marraat bil-yom. Eeh."
+    },
+    {
+      "turn": 7,
+      "doctor": "Sit, sab' marraat bil-yom. W-tgul innoh maayy aghlab il-waqt. Hal lahhazt ay shay thani, mithil dam bil-baraz?"
+    },
+    {
+      "turn": 8,
+      "patient": "La, ma fee dam. Eeh, bas maayy wa baraz layyin."
+    },
+    {
+      "turn": 9,
+      "doctor": "Tamam. W-thakart inak 'indak wija' bil-bitan ayydan. Wein bil-thabat il-wija'?"
+    },
+    {
+      "turn": 10,
+      "patient": "Yep. Ya'ni bi-asfal bitni, ya'ni, emm, eeh, bajinib wahid."
+    },
+    {
+      "turn": 11,
+      "doctor": "Janib wahid. Wa ay janib hatha?"
+    },
+    {
+      "turn": 12,
+      "patient": "Uh, ala janib il-aysar."
+    },
+    {
+      "turn": 13,
+      "doctor": "Il-janib il-aysar. Tamam, wa tigdar tsif li il-wija'?"
+    },
+    {
+      "turn": 14,
+      "patient": "Eeh, yihiss mithil tashannoj, mithil tashannoj 'adali, wa emm, awhs bi-dha'f wa irtijaf shwayy."
+    },
+    {
+      "turn": 15,
+      "doctor": "Tamam. Wal-wija', hal hu mawjood tool il-waqt, walla yija wa yirooh?"
+    },
+    {
+      "turn": 16,
+      "patient": "Uh, yija wa yirooh."
+    },
+    {
+      "turn": 17,
+      "doctor": "Yija wa yirooh. Hal il-wija' yitnaqqal lil-makan thani, mithlan lidhahrak?"
+    },
+    {
+      "turn": 18,
+      "patient": "Uh... La, bas yimkin batni bas."
+    },
+    {
+      "turn": 19,
+      "doctor": "Tamam, zain. W-thakart inak tihiss bi dha'f wa irtijaf. Shtgsid bil-irtijaf? Tgsid innak hass bi-hararah, mithlan hararah 'aalya?"
+    },
+    {
+      "turn": 20,
+      "patient": "Eeh. Emm, eeh, ya'ni ma yihiss mithil... Eeh, bas yikhallini ahiss bi dha'f. Ma 'indi hararah hal-hin, bas lahhazt hararah min bidat il-a'raad, ya'ni taqriban gabal thalath aw arba' ayyam."
+    },
+    {
+      "turn": 21,
+      "doctor": "Qistt haraartak wagtha?"
+    },
+    {
+      "turn": 22,
+      "patient": "Eeh, ma qist il-hararah, la, bas hasseet shwayy bil-har. Wa khalas."
+    },
+    {
+      "turn": 23,
+      "doctor": "Tamam. Tamam. Ay a'raad thania mithil ta'arrug, aw layl ta'arrug? La? Wa ay qay' abad?"
+    },
+    {
+      "turn": 24,
+      "patient": "Uh, la. Eeh, ya'ni emm, tqayya't bidayat il-a'raad, bas hal-hin emm, tawaqqaft 'an il-qay'."
+    },
+    {
+      "turn": 25,
+      "doctor": "Tawaqqaft 'an il-qay', tamam. Wa kan il-qay', a'rif innoh mu shay hilu nahki 'anh, bas kan lawnoh tabee'i? Eeh. Wa ma kan fee dam bil-qay', sah?"
+    },
+    {
+      "turn": 26,
+      "patient": "Eeh, eeh, qay' tabee'i, eeh. La la, dam la. Eeh."
+    },
+    {
+      "turn": 27,
+      "doctor": "La, tamam. Emm, wa ay a'raad thania? Thakarta wija' il-bitan, wa thakarta il-ishaal, wa thakarta il-qay'. Ay shay thani yiji bi-balak?"
+    },
+    {
+      "turn": 28,
+      "patient": "Yep. Emm, 'indi fuqdan shahiyya, ya'ni ma sirt akal wayed, bas gadir ashrab is-sawaa'il wa amsikha."
+    },
+    {
+      "turn": 29,
+      "doctor": "Tamam. Tamam, ya'ni tishrab sawaa'il. Shno il-akl illi gadartaakalah, iza akalt shay?"
+    },
+    {
+      "turn": 30,
+      "patient": "Yep. Emm, bas shorbat, wa eeh, akl khafeef. Mithil smoothies, wa eeh, akl sa'il bil-daraja il-oola."
+    },
+    {
+      "turn": 31,
+      "doctor": "Tamam, zain. Emm, wa inta, hal-a'raad bidat gabal thalath ayyam. Hal ta'rif ay shay mumkin yakoon sabab il-a'raad? Mithlan akl safri, aw il-akl barra il-bayt, aw il-ihtikak bi-ahad 'indoh nafs il-a'raad."
+    },
+    {
+      "turn": 32,
+      "patient": "Eeh, akalt safri gabal arba' ayyam taqriban, emm, ah, ghair hatha akalt 'aadi, eeh, ma fee shay gharib."
+    },
+    {
+      "turn": 33,
+      "doctor": "Tamam. Titthakkar wein akalt?"
+    },
+    {
+      "turn": 34,
+      "patient": "Emm, eeh, akalt bi-mat'am sini ma' asdiqa'. Eeh."
+    },
+    {
+      "turn": 35,
+      "doctor": "Tamam. Ahad thani mareed 'indoh nafs il-a'raad?"
+    },
+    {
+      "turn": 36,
+      "patient": "Emm, la, ma fee ahad bil-'eela, ya'ni 'indi zawja wa waladeen, wa wahid minhum, emm, kan 'indoh qay', bas ma 'indoh ishaal. Ma fee ahad 'indoh nafs il-a'raad."
+    },
+    {
+      "turn": 37,
+      "doctor": "Tamam, tamam. Zain. Emm, tayyib. W-bil-nisba li-sihhatak il-'aamma, 'aadatan tkoon bi-khair? Walla..."
+    },
+    {
+      "turn": 38,
+      "patient": "Emm, eeh, ya'ni ghair il-rabu, emm, ana astakhdim bakhkhakh, wa baqi kull shay zain."
+    },
+    {
+      "turn": 39,
+      "doctor": "Tamam. W-ar-rabu, taht il-sitara?"
+    },
+    {
+      "turn": 40,
+      "patient": "Ah, eeh, zain. Bas astakhdim il-bakhkhakh, wa howa taht il-sitara."
+    },
+    {
+      "turn": 41,
+      "doctor": "Zain. Wa ma 'indak ay mushkila thania bil-bitan aw il-am'aa' lazim a'rifha?"
+    },
+    {
+      "turn": 42,
+      "patient": "La."
+    },
+    {
+      "turn": 43,
+      "doctor": "La, tamam. Emm, ghair il-bakhkhakh, taakhudh ay adwiya thania?"
+    },
+    {
+      "turn": 44,
+      "patient": "Ah, la, ma fee adwiya thania."
+    },
+    {
+      "turn": 45,
+      "doctor": "Tamam, zain. W-bil-nisba li-hayatak il-yawmiyya, qilt inn il-ishaal athar 'alayha. Kayf athar 'alayha?"
+    },
+    {
+      "turn": 46,
+      "patient": "Eeh. Ah, ya'ni, lazim abgha gariib min il-hammam li-annani aruh katheer hal-ayyam il-thalatha il-madhiyya. Emm, eeh, ghair hatha, ah, hatha howa ash-shay il-muhimm 'indi."
+    },
+    {
+      "turn": 47,
+      "doctor": "Tamam. Eeh. W-inta, tishtighil halhin?"
+    },
+    {
+      "turn": 48,
+      "patient": "Ah, eeh, ashtighil. Emm, ana muhasib."
+    },
+    {
+      "turn": 49,
+      "doctor": "Yishtighil... tamam. Hal kunt truh ash-shughl akhir thalath ayyam, walla kunt bil-bayt?"
+    },
+    {
+      "turn": 50,
+      "patient": "Ah, eeh, kunt aruh ash-shughl. Eeh. Eeh, kan sa'b shwayy."
+    },
+    {
+      "turn": 51,
+      "doctor": "Tamam. Laabud yakoon sa'b 'alayk. Zain. W-gilt inak t'ish ma' zawjatak wa waladeen, sah?"
+    },
+    {
+      "turn": 52,
+      "patient": "Eeh, eeh."
+    },
+    {
+      "turn": 53,
+      "doctor": "Sah, tamam. Emm, bas baqi kam su'aal lazim nisalak, ya akhoy. Emm, tdakhkhin shay?"
+    },
+    {
+      "turn": 54,
+      "patient": "Ah, la, ma adakhkhin."
+    },
+    {
+      "turn": 55,
+      "doctor": "W-tishrab katheer kohol?"
+    },
+    {
+      "turn": 56,
+      "patient": "Ah, la, ma ashrab kohol, la."
+    },
+    {
+      "turn": 57,
+      "doctor": "Tamam. Emm, 'aadatan fi hal-marhala abi afahsak, iza muwafiq, bas emm, bas ba'd ma sim'at qissatak, ya akhoy, adhunn, emm, bas 'ashan arjif atakkad: akhir thalath ayyam te'ani min baraz layyin, wa ishaal, wa wija' bil-bitan aghlabah bil-jiha il-yisra, wa qay', wa hararah, wa ta'ab wa khumool. Wa thakart innak akalt wajbat sini gabal thalath ayyam, wa adhunn mumkin tkoon hiyya sabab mushkilatak."
+    },
+    {
+      "turn": 58,
+      "patient": "Eeh. Zain."
+    },
+    {
+      "turn": 59,
+      "doctor": "Emm, yibdu innak 'indak shay yisammoon iltihab il-ma'da wal-am'a, wa hatha bil-asas mujarrad 'adwa aw iltihab bi-bitnak. Emm. Ghaaliban yakoon bi-sabab fayrusaat, bas mumkin yakoon fee bakteria tsabbib il-a'raad."
+    },
+    {
+      "turn": 60,
+      "patient": "Eeh. Eeh."
+    },
+    {
+      "turn": 61,
+      "doctor": "Bi-hal-marhala, illi nanshahak feeh howa il-'ilaj il-mutahaffidh. Emm, ma adhunn innak tiheej mudaadat hayawiyya. Il-muhimm innak tkoon murattib kwaiyyis, ya'ni tishrab sawaa'il."
+    },
+    {
+      "turn": 62,
+      "patient": "Emm."
+    },
+    {
+      "turn": 63,
+      "doctor": "Emm, fee ashya mithil Dioralyte, tigdar taakhdhah min as-saydaliyya, wa howa yisa'id ye'awwid al-ma'aadin wal-fitaminaat."
+    },
+    {
+      "turn": 64,
+      "patient": "Tamam."
+    },
+    {
+      "turn": 65,
+      "doctor": "Emm, wa iza 'indak qay' wa ishaal, anshahak... bil-awwal, ya'ni awwal yoomayn."
+    },
+    {
+      "turn": 66,
+      "patient": "Eeh."
+    },
+    {
+      "turn": 67,
+      "doctor": "Iza tihiss bi-hararah wa dha'f, ah, khudh barasitamol, ya'ni hubtayn, lahad arba' marraat bil-yom lil-awwal kam yoom, mumkin yisa'id."
+    },
+    {
+      "turn": 68,
+      "patient": "Eeh."
+    },
+    {
+      "turn": 69,
+      "doctor": "Akeed ansahak takhudh ijaaza min ash-shughl, bas a'rif innak mutahammis lil-shughl, bas agullak khudh yoomayn lil-thalatha ayyam, lain yinteh il-iltihab min jismak. Khudh raaha wa irtaah."
+    },
+    {
+      "turn": 70,
+      "patient": "Tamam. Eeh."
+    },
+    {
+      "turn": 71,
+      "doctor": "Emm, iza al-a'raad ma tahassanat ba'd thalath lil-arba' ayyam, abeek tirja' tshufni marra thaniya."
+    },
+    {
+      "turn": 72,
+      "patient": "Tamam, akeed."
+    },
+    {
+      "turn": 73,
+      "doctor": "La-annoh iza kanat mustamirra, lazim nfakkir iza fee shay thani yisabbib al-a'raad."
+    },
+    {
+      "turn": 74,
+      "patient": "Eeh."
+    },
+    {
+      "turn": 75,
+      "doctor": "Emm, wa mumkin nihtaaj fahusat thania, mithil akhdh 'eena min al-baraz 'ashan nfahasha. Emm, ilakh ilakh."
+    },
+    {
+      "turn": 76,
+      "patient": "Eeh, akeed, eeh."
+    },
+    {
+      "turn": 77,
+      "doctor": "Kayf tshoof hal-khutta?"
+    },
+    {
+      "turn": 78,
+      "patient": "Tamam, zain, eeh."
+    },
+    {
+      "turn": 79,
+      "doctor": "Indak ay as'ila lii?"
+    },
+    {
+      "turn": 80,
+      "patient": "Emm, la, ma 'indi as'ila thania."
+    },
+    {
+      "turn": 81,
+      "doctor": "Tamam, wa al-khutta al-'ilajiyya wadiha?"
+    },
+    {
+      "turn": 82,
+      "patient": "Ah, eeh, wadiha katheer. Shukran."
+    },
+    {
+      "turn": 83,
+      "doctor": "Mumtaaz. Wa atmanna lak kull il-tawfeeq."
+    },
+    {
+      "turn": 84,
+      "patient": "Tamam, shukran. Ma' as-salaama."
+    },
+    {
+      "turn": 85,
+      "doctor": "Shukran. Ma' as-salaama."
+    }
+  ]
+}
