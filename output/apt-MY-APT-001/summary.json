@@ -1,0 +1,119 @@
+{
+  "markdown": "# Overview\nA patient presented with a three-day history of loose and watery diarrhea, lower left-sided abdominal cramps, initial vomiting, and feeling weak and shaky after eating a Chinese takeaway. The doctor assessed the condition as likely gastroenteritis, recommended conservative management including hydration, rest, and time off work, and advised follow-up if symptoms persist.\n\n## Chief complaint\nDiarrhea for the last three days\n\n## Symptoms and history\n- Diarrhea for the last three days affecting day-to-day activities.\n- Loose and watery stool going to the toilet six to seven times a day.\n- Pain in the lower left stomach described as a muscular cramp that comes and goes.\n- Feeling a bit weak and shaky.\n- Felt hot with a temperature when symptoms started three or four days ago.\n- Vomited at the start of symptoms with normal vomit and no blood, but has since stopped.\n- Loss of appetite, eating soups, smoothies, and liquid foods, but able to hold down fluids.\n- Ate at a Chinese restaurant with friends four days ago.\n- History of asthma managed with an inhaler.\n\n## Assessment discussed\n- Possible gastroenteritis or a tummy bug/infection.\n\n## Advice and instructions\n- Focus on conservative management by making sure you are well hydrated and drinking fluids.\n- Consider getting diolite from the pharmacy to help replenish minerals and vitamins.\n- Take paracetamol (two tablets up to four times a day for the first few days) if feeling feverish and weak.\n- Take some time off work for the next two to three days to rest and clear the illness from your system.\n\n## Follow-up\n- Come back and see the doctor again if symptoms have not gotten better in three to four days for further tests such as a stool sample.",
+  "summary": {
+    "overview": "A patient presented with a three-day history of loose and watery diarrhea, lower left-sided abdominal cramps, initial vomiting, and feeling weak and shaky after eating a Chinese takeaway. The doctor assessed the condition as likely gastroenteritis, recommended conservative management including hydration, rest, and time off work, and advised follow-up if symptoms persist.",
+    "chief_complaint": "Diarrhea for the last three days",
+    "symptoms_and_history": [
+      {
+        "text": "Diarrhea for the last three days affecting day-to-day activities.",
+        "speaker": "patient",
+        "evidence_quote": "I've just had some diarrhea for the last three days, and it's been affecting me. I need to stay close to the toilet. And, yeah, it's been affecting my day to day activities.",
+        "verified": true
+      },
+      {
+        "text": "Loose and watery stool going to the toilet six to seven times a day.",
+        "speaker": "patient",
+        "evidence_quote": "it's like loose and watery stool, going to the toilet quite often",
+        "verified": true
+      },
+      {
+        "text": "Pain in the lower left stomach described as a muscular cramp that comes and goes.",
+        "speaker": "patient",
+        "evidence_quote": "feels like a cramp, like a muscular cramp.",
+        "verified": true
+      },
+      {
+        "text": "Feeling a bit weak and shaky.",
+        "speaker": "patient",
+        "evidence_quote": "I feel a bit weak and shaky.",
+        "verified": true
+      },
+      {
+        "text": "Felt hot with a temperature when symptoms started three or four days ago.",
+        "speaker": "patient",
+        "evidence_quote": "I didn't measure my temperature. No. But I felt just a bit hot.",
+        "verified": true
+      },
+      {
+        "text": "Vomited at the start of symptoms with normal vomit and no blood, but has since stopped.",
+        "speaker": "patient",
+        "evidence_quote": "I vomited at the start of symptoms, but now I've stopped vomiting.",
+        "verified": true
+      },
+      {
+        "text": "Loss of appetite, eating soups, smoothies, and liquid foods, but able to hold down fluids.",
+        "speaker": "patient",
+        "evidence_quote": "I had a loss of appetite. So I haven't been eating as much. But I've been able to hold down fluids.",
+        "verified": true
+      },
+      {
+        "text": "Ate at a Chinese restaurant with friends four days ago.",
+        "speaker": "patient",
+        "evidence_quote": "I ate at a Chinese restaurant with friends.",
+        "verified": true
+      },
+      {
+        "text": "History of asthma managed with an inhaler.",
+        "speaker": "patient",
+        "evidence_quote": "other than asthma, I use an inhaler. Everything else is fine.",
+        "verified": true
+      }
+    ],
+    "examination_and_findings": [],
+    "assessment_discussed": [
+      {
+        "text": "Possible gastroenteritis or a tummy bug/infection.",
+        "speaker": "doctor",
+        "evidence_quote": "It seems like you may have something called gastroenteritis.",
+        "verified": true
+      }
+    ],
+    "medications": [],
+    "advice_and_instructions": [
+      {
+        "text": "Focus on conservative management by making sure you are well hydrated and drinking fluids.",
+        "speaker": "doctor",
+        "evidence_quote": "At this stage, what what we'd recommend is just what we say conservative management. So I don't think you need anything like antibiotics. It's really just making sure you're well hydrated, so drinking fluids.",
+        "verified": true
+      },
+      {
+        "text": "Consider getting diolite from the pharmacy to help replenish minerals and vitamins.",
+        "speaker": "doctor",
+        "evidence_quote": "There are things like diolite you can get from the pharmacy, which it's... It helps replenish some of your minerals and vitamins.",
+        "verified": true
+      },
+      {
+        "text": "Take paracetamol (two tablets up to four times a day for the first few days) if feeling feverish and weak.",
+        "speaker": "doctor",
+        "evidence_quote": "If you are feeling feverish and weak, taking some paracetamol. Yep. Two tablets up to four times a day for the first few days can also help.",
+        "verified": true
+      },
+      {
+        "text": "Take some time off work for the next two to three days to rest and clear the illness from your system.",
+        "speaker": "doctor",
+        "evidence_quote": "I'll certainly advise you to take some time off work. Actually, I know you're quite keen to work. I would say next two two to three days Yeah. Clears from your system. Just take some time off and rest.",
+        "verified": true
+      }
+    ],
+    "follow_up": [
+      {
+        "text": "Come back and see the doctor again if symptoms have not gotten better in three to four days for further tests such as a stool sample.",
+        "speaker": "doctor",
+        "evidence_quote": "if your symptoms haven't got better, you know, in in three to four days, I'd like to come back and see you again. Okay. Sure. Because if it is ongoing, then we have to wonder whether there's something else causing symptoms. Yep. And we may need to do further tests, like taking a sample of your stool so we can test that",
+        "verified": true
+      }
+    ],
+    "unclear_or_missing": [],
+    "language": "English"
+  },
+  "guardrail_report": {
+    "passed": true,
+    "schema_ok": true,
+    "safety_ok": true,
+    "grounded_ok": true,
+    "ungrounded_ratio": 0.0,
+    "items_checked": 15,
+    "urgent_flags": [],
+    "issues": []
+  }
+}
