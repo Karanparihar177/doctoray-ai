@@ -19,6 +19,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("appointment_id")
     parser.add_argument("--dry-run", action="store_true", help="do everything except sending data to the backend")
     parser.add_argument("--pretty", action="store_true", help="indent the JSON result")
+    parser.add_argument("--video-url", dest="video_urls", metavar="URL", action="append",
+                        help="video/audio URL or local file path; can be repeated for multiple files")
     args = parser.parse_args(argv)
 
     settings = get_settings()
@@ -32,7 +34,8 @@ def main(argv: list[str] | None = None) -> int:
 
     from src.pipeline.runner import run  # imported late so a config error is reported without loading heavy libraries
 
-    result = run(args.appointment_id, settings=settings, dry_run=args.dry_run, include_summary=args.pretty)
+    result = run(args.appointment_id, settings=settings, dry_run=args.dry_run,
+                 include_summary=args.pretty, video_urls=args.video_urls or None)
     if args.pretty and result.get("summary_markdown"):
         print("\n--- Final Summary ---\n" + result["summary_markdown"] + "\n", file=sys.stderr)
     print(json.dumps(result, indent=2 if args.pretty else None, default=str, ensure_ascii=False))

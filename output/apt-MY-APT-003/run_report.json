@@ -1,0 +1,71 @@
+{
+  "appointment_id": "MY-APT-003",
+  "status": "completed",
+  "exit_code": 0,
+  "retryable": false,
+  "error": null,
+  "dry_run": false,
+  "transcript_saved": true,
+  "summary_saved": true,
+  "block_reasons": null,
+  "guardrails_passed": true,
+  "guardrail_issues": [
+    {
+      "check": "groundedness",
+      "severity": "warning",
+      "message": "evidence quote not found in transcript for 'Pain in the lower left abdomen described as a muscular cramp that comes and goes'",
+      "path": "symptoms_and_history[1]"
+    }
+  ],
+  "urgent_flags": [],
+  "pii_counts": {
+    "PERSON": 1
+  },
+  "trace_id": "01a2a25e-b62f-76e4-970f-e0b910aa1852",
+  "metrics": {
+    "total_ms": 27230,
+    "stage_ms": {
+      "fetch_videos": 6,
+      "extract_audio": 6167,
+      "transcribe": 5607,
+      "save_transcript": 2,
+      "input_guardrails": 11152,
+      "summarise": 3943,
+      "output_guardrails": 8,
+      "save_summary": 1
+    },
+    "llm_calls": [
+      {
+        "purpose": "input_screen",
+        "model": "gemini-3.5-flash-lite",
+        "input_tokens": 2828,
+        "output_tokens": 54,
+        "latency_ms": 8755,
+        "cost_usd": 0.001617
+      },
+      {
+        "purpose": "summary",
+        "model": "gemini-3.5-flash-lite",
+        "input_tokens": 3266,
+        "output_tokens": 1350,
+        "latency_ms": 3938,
+        "cost_usd": 0.006696
+      }
+    ],
+    "llm_tokens": {
+      "input": 6094,
+      "output": 1404
+    },
+    "stt": {
+      "provider": "deepgram",
+      "model": "nova-3",
+      "audio_seconds": 457.9,
+      "cost_usd": 0.032818
+    },
+    "cost_usd": {
+      "stt": 0.032818,
+      "llm": 0.008313,
+      "total": 0.041131
+    }
+  }
+}

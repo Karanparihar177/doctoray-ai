@@ -35,6 +35,14 @@ class VideoDownloader:
 
     def download(self, ref: str, dest_dir: Path, stem: str) -> Path:
         dest_dir.mkdir(parents=True, exist_ok=True)
+        # Local file path (absolute or relative) — copy directly, no network needed.
+        local = Path(ref)
+        if local.exists():
+            import shutil
+            dest = dest_dir / f"{stem}{local.suffix}"
+            shutil.copy2(local, dest)
+            log_event(logger, "copied local file", src=str(local), dest=str(dest))
+            return dest
         location = parse_s3_location(ref, self.default_bucket)
         if location:
             s3_dest = dest_dir / f"{stem}{Path(location[1]).suffix or '.mp4'}"

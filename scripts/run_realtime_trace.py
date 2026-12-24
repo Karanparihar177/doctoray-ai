@@ -56,14 +56,24 @@ class PrintBackend:
         return []  # never called — video_urls is passed directly
 
     def save_transcript(self, appointment_id, transcript, text, status=1, error_message=None, error=None):
-        print(f"\n[backend] save_transcript  segments={len(transcript.get('segments', []))}  "
-              f"language={transcript.get('language')}  status={status}")
+        from src.integrations.backend_api.payloads import build_transcript_payload
+        payload = build_transcript_payload(transcript, text, status=status, error_message=error_message, error=error)
+        # Truncate segments for readability — show first 2 only
+        display = {**payload, "segments": payload["segments"][:2]}
+        if len(payload["segments"]) > 2:
+            display["segments"].append(f"... {len(payload['segments']) - 2} more segments")
+        print(f"\n{'='*60}")
+        print(f"TRANSCRIPT PAYLOAD  (appointment_id={appointment_id})")
+        print(f"{'='*60}")
+        print(json.dumps(display, indent=2, ensure_ascii=False))
 
     def save_summary(self, appointment_id, summary, markdown, meta, status=1, error_message=None, error=None):
-        print(f"\n[backend] save_summary  model={meta.get('model')}  "
-              f"guardrails_passed={meta.get('guardrails_passed')}  status={status}")
-        if summary:
-            print(f"          overview: {summary.overview[:120]}...")
+        from src.integrations.backend_api.payloads import build_summary_payload
+        payload = build_summary_payload(summary, markdown, meta, status=status, error_message=error_message, error=error)
+        print(f"\n{'='*60}")
+        print(f"SUMMARY PAYLOAD  (appointment_id={appointment_id})")
+        print(f"{'='*60}")
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
 
 
 # ---------------------------------------------------------------------------
