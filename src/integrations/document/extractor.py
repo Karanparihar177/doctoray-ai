@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import base64
+import logging
 import mimetypes
+import re
 from pathlib import Path
 
 from langchain_core.messages import HumanMessage
@@ -10,14 +12,32 @@ from langchain_core.messages import HumanMessage
 from src.core.config import LlmSettings
 from src.core.errors import PermanentError, TransientError
 
+logger = logging.getLogger(__name__)
+
 TEXT_EXTENSIONS = {".txt", ".md", ".csv", ".json", ".log", ".text"}
+
+# Minimum distinct medical keyword hits for a page to be considered clinical.
+_MIN_CLINICAL_HITS = 2
+_CLINICAL_RE = re.compile(
+    r"\b(?:patient|diagnosis|diagnos\w+|medication|prescription|dosage|dose|mg|mcg|mmol|g/dL|g/L|"
+    r"blood|glucose|haemoglobin|hemoglobin|cholesterol|triglyceride|creatinine|sodium|potassium|"
+    r"test\s+result|lab(?:oratory)?|hospital|clinic|doctor|physician|nurse|consultant|"
+    r"symptom|treatment|therapy|surgical|surgery|discharge|referral|"
+    r"report|examination|imaging|scan|X-ray|MRI|CT|ECG|EKG|CBC|HbA1c|"
+    r"blood\s+pressure|BMI|pulse|temperature|oxygen|saturation|"
+    r"impression|findings?|assessment|plan|follow[- ]?up)\b",
+    re.IGNORECASE,
+)
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tiff", ".tif"}
 PDF_EXTENSIONS = {".pdf"}
 
 _OCR_PROMPT = (
     "Extract all text from this clinical document verbatim. "
-    "Preserve headings, bullet points, numbers, dosages, and tables as plain text. "
-    "Do not summarize or add commentary."
+    "Preserve headings, bullet points, tables, and all numerical values exactly as written — "
+    "including decimal places, units (mg, mcg, mmol/L, g/dL, etc.), and reference ranges in brackets. "
+    "Preserve handwritten annotations and stamps as written. "
+    "Where text is illegible or obscured, write [illegible] in place of the unreadable content. "
+    "Do not summarize, interpret, correct, or add any commentary."
 )
 
 
@@ -73,12 +93,30 @@ class DocumentExtractor:
         return str(content).strip()
 
     @staticmethod
+    def _is_clinical_page(text: str) -> bool:
+        """Heuristic: page is clinical if it contains at least 2 distinct medical keyword matches."""
+        hits = {m.group(0).lower() for m in _CLINICAL_RE.finditer(text)}
+        return len(hits) >= _MIN_CLINICAL_HITS
+
+    @staticmethod
     def _extract_pdf_text(path: Path) -> str:
         from pypdf import PdfReader
 
         reader = PdfReader(str(path))
-        pages = [(page.extract_text() or "").strip() for page in reader.pages]
-        return "\n\n".join(p for p in pages if p).strip()
+        pages = [(i + 1, (page.extract_text() or "").strip()) for i, page in enumerate(reader.pages)]
+        non_empty = [(num, text) for num, text in pages if text]
+
+        clinical = [(num, text) for num, text in non_empty if DocumentExtractor._is_clinical_page(text)]
+        if clinical:
+            dropped = [num for num, _ in non_empty if num not in {n for n, _ in clinical}]
+            if dropped:
+                logger.info("filtered %d non-clinical page(s) from PDF: pages %s", len(dropped), dropped)
+            return "\n\n".join(text for _, text in clinical).strip()
+
+        # No page passed the clinical filter — fall back to all pages so we don't silently drop content.
+        # The input guardrail's LLM classifier will make the final call on the full text.
+        logger.info("no pages matched clinical filter in %s — using all %d pages", path.name, len(non_empty))
+        return "\n\n".join(text for _, text in non_empty).strip()
 
     def extract(self, path: Path) -> str:
         if not path.is_file():

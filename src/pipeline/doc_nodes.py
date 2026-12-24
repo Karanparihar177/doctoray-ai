@@ -9,6 +9,7 @@ import uuid
 from dataclasses import dataclass
 from pathlib import Path
 
+import langsmith as ls
 from langgraph.graph import END, START, StateGraph
 
 from src.core.config import AppSettings
@@ -54,7 +55,11 @@ class DocumentDeps:
 
 
 def build_default_doc_deps(settings: AppSettings, document_id: str, dry_run: bool = False) -> DocumentDeps:
-    metrics = RunMetrics(settings.llm.gemini_price_input_per_m, settings.llm.gemini_price_output_per_m)
+    if settings.llm.gemini_api_key:
+        llm_price_in, llm_price_out = settings.llm.gemini_price_input_per_m, settings.llm.gemini_price_output_per_m
+    else:
+        llm_price_in, llm_price_out = settings.llm.groq_llm_price_input_per_m, settings.llm.groq_llm_price_output_per_m
+    metrics = RunMetrics(llm_price_in, llm_price_out)
     llm = build_llm_provider(settings.llm, usage_sink=metrics.record_llm)
     return DocumentDeps(
         settings=settings,
@@ -76,12 +81,18 @@ def _stage(name: str):
         @functools.wraps(fn)
         def wrapper(self: "DocumentPipeline", state: DocumentPipelineState):
             t0 = time.perf_counter()
-            try:
-                return fn(self, state)
-            finally:
-                ms = int((time.perf_counter() - t0) * 1000)
-                self.d.metrics.add_stage_time(name, ms)
-                log_event(logger, f"stage {name} finished", stage=name, duration_ms=ms)
+            with ls.trace(name=name, run_type="chain", inputs=dict(state)) as rt:
+                try:
+                    result = fn(self, state)
+                    rt.end(outputs=result or {})
+                    return result
+                except Exception as exc:
+                    rt.end(error=str(exc))
+                    raise
+                finally:
+                    ms = int((time.perf_counter() - t0) * 1000)
+                    self.d.metrics.add_stage_time(name, ms)
+                    log_event(logger, f"stage {name} finished", stage=name, duration_ms=ms)
         return wrapper
     return decorator
 
@@ -178,14 +189,30 @@ class DocumentPipeline:
                                {"summary": state.get("summary"), "guardrail_report": report})
             return {"summary_saved": False}
         markdown = render_document_markdown(summary)
+        m = self.d.metrics.to_dict()
         self.d.backend.save_document_summary(document_id, summary, markdown, {
             "model": self.d.llm.model_name,
             "document_type": summary.document_type,
             "guardrails_passed": passed,
             "urgent_flags": report.get("urgent_flags", []),
+            "metrics": m,
         })
         self.d.local.write(document_id, "document_summary.json",
                            {"markdown": markdown, "summary": summary.model_dump(), "guardrail_report": report})
+        # Emit aggregated cost spans so they appear as named children in LangSmith.
+        with ls.trace(name="cost_summary", run_type="chain", inputs={"document_id": document_id}) as rt:
+            rt.end(outputs={
+                "llm_summary": {
+                    "total_input_tokens": m["llm_tokens"]["input"],
+                    "total_output_tokens": m["llm_tokens"]["output"],
+                    "cost_usd": m["cost_usd"]["llm"],
+                    "calls": m["llm_calls"],
+                },
+                "cost_metric": {
+                    "llm_usd": m["cost_usd"]["llm"],
+                    "total_usd": m["cost_usd"]["total"],
+                },
+            })
         return {"summary_saved": True}
 
 

@@ -60,7 +60,9 @@ def test_prompt_injection_blocked_but_transcript_kept(settings):
     result = run("A-4", settings=settings, deps=deps)
     assert result["status"] == "blocked" and result["exit_code"] == 2 and llm.calls == 0
     assert "prompt_injection_heuristic" in result["block_reasons"]
-    assert len(backend.transcripts) == 1 and backend.summaries == []
+    # transcript is kept; a status=2 failure report is now sent to backend so it knows the run was blocked
+    assert len(backend.transcripts) == 1
+    assert len(backend.summaries) == 1 and backend.summaries[0][1]["status"] == 2
 
 
 def test_off_topic_and_too_short_are_blocked(settings):

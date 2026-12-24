@@ -18,4 +18,7 @@ class StructuredLlm(Protocol):
 
 def wrap_untrusted(text: str) -> str:
     """Put a transcript inside <transcript> tags, so prompts can treat it as data. Prevents tag break-out."""
-    return "<transcript>\n" + text.replace("</transcript", "</ transcript") + "\n</transcript>"
+    import re
+    # Case-insensitive escape of any closing </transcript...> variant so attackers cannot break out of the data tag.
+    sanitised = re.sub(r"</\s*transcript", "</ transcript", text, flags=re.IGNORECASE)
+    return "<transcript>\n" + sanitised + "\n</transcript>"

@@ -77,6 +77,10 @@ def run(
         trace_id = str(collector.traced_runs[0].id) if collector.traced_runs else None
         if final.get("blocked"):
             status = "blocked"
+            block_reasons = final.get("block_reasons") or []
+            error_message = "; ".join(block_reasons) if block_reasons else "blocked by input guardrails"
+            _report_failure(deps, appointment_id, pipeline.transcript_saved, error_message,
+                            {"type": "blocked", "reasons": block_reasons, "retryable": False})
         elif final.get("summary_saved"):
             status = "completed"
         else:
