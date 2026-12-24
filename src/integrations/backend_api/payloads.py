@@ -79,6 +79,7 @@ def build_summary_payload(
             "urgentFlags": meta.get("urgent_flags", []),
             "aiGenerated": True,
         },
+        "metrics": meta.get("metrics"),
     }
     if status == 2 or error_message is not None or error is not None:
         payload["errorMessage"] = error_message

@@ -172,7 +172,7 @@ class Pipeline:
             return {"summary_saved": False}
         markdown = render_markdown(summary)
         self.d.backend.save_summary(appointment_id, summary, markdown, {
-            "model": self.d.llm.model_name, "guardrails_passed": passed, "urgent_flags": report.get("urgent_flags", [])})
+            "model": self.d.llm.model_name, "guardrails_passed": passed, "urgent_flags": report.get("urgent_flags", []), "metrics": self.d.metrics.to_dict()})
         self.d.local.write(appointment_id, "summary.json", {"markdown": markdown, "summary": summary.model_dump(),
                                                             "guardrail_report": report})
         return {"summary_saved": True}
