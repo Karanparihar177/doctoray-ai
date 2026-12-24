@@ -1,8 +1,19 @@
 """PII detection and masking. Runs BEFORE any text is sent to an external LLM or to LangSmith.
 
-Layer 1 (always): regex for structured identifiers (Aadhaar, PAN, phone, email, card numbers).
-Layer 2 (PII_ENGINE=presidio): Microsoft Presidio + spaCy NER for names and other entities across configured languages.
+Layer 1 (always): regex for structured identifiers applicable across countries and regions — passports,
+national IDs, driving licenses, phone numbers, email addresses, and payment card numbers.
+Layer 2 (PII_ENGINE=presidio): Microsoft Presidio + spaCy NER for names and other entities across
+configured languages.
 Masking is best-effort: NER can miss names in code-mixed speech. Reviewers see the redacted text.
+
+Regex coverage:
+  PASSPORT_NUMBER  — ICAO-standard MRZ alpha-numeric (e.g. A12345678); matches most national passports.
+  NATIONAL_ID      — Country-specific civil/national ID formats for GCC and MENA countries, anchored to
+                     known lengths and prefixes to avoid matching medical numbers or dosages.
+  DRIVING_LICENSE  — Alphanumeric driving license codes (letters + digits, 6–16 chars).
+  PHONE_NUMBER     — International E.164 and common regional formats (+971 50 123 4567, 05x, 03x …).
+  EMAIL_ADDRESS    — Standard email pattern.
+  CREDIT_CARD      — 15–16 digit payment card numbers (Visa, MC, Amex, etc.).
 """
 from __future__ import annotations
 
@@ -11,14 +22,56 @@ from collections import Counter
 from collections.abc import Sequence
 
 REGEX_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
-    ("IN_AADHAAR", re.compile(r"(?<!\d)[2-9]\d{3}[\s-]?\d{4}[\s-]?\d{4}(?!\d)")),
-    ("IN_PAN", re.compile(r"\b[A-Z]{5}\d{4}[A-Z]\b")),
+    # ICAO Machine-Readable Zone passport number: one or two letters followed by 6-9 digits/letters.
+    # Covers most national passports (UAE, Saudi, UK, US, EU, GCC …).
+    ("PASSPORT_NUMBER", re.compile(
+        r"\b[A-Z]{1,2}\d{6,9}\b"
+    )),
+    # Country-specific national / civil ID numbers — anchored to known formats to avoid
+    # false positives on medical measurements, dosages, or record numbers.
+    #   UAE Emirates ID: starts with 784, 15 digits total (784-XXXX-XXXXXXX-X)
+    #   Saudi national ID: exactly 10 digits starting with 1 or 2
+    #   Qatari QID: exactly 11 digits starting with 2 or 3
+    #   Egyptian national ID: exactly 14 digits starting with 2 or 3
+    #   UK NHS number: exactly 10 digits (nnn-nnn-nnnn or nnn nnn nnnn)
+    #   Generic GCC civil number: exactly 12 digits
+    ("NATIONAL_ID", re.compile(
+        r"(?:"
+        r"784[\s-]?\d{4}[\s-]?\d{7}[\s-]?\d"      # UAE Emirates ID
+        r"|[12]\d{9}(?!\d)"                          # Saudi (10 digits, starts 1 or 2)
+        r"|[23]\d{10}(?!\d)"                         # Qatar QID (11 digits, starts 2 or 3)
+        r"|[23]\d{13}(?!\d)"                         # Egyptian national ID (14 digits)
+        r"|\d{3}[\s-]\d{3}[\s-]\d{4}(?!\d)"         # UK NHS number
+        r"|\d{12}(?!\d)"                             # Generic 12-digit GCC civil number
+        r")"
+    )),
+    # Driving license: 2–4 leading letters + 4–12 digits (UK, UAE, Saudi, most EU formats).
+    ("DRIVING_LICENSE", re.compile(
+        r"\b[A-Z]{2,4}[\s-]?\d{4,12}\b"
+    )),
+    # Phone numbers: international (+country code) and common Gulf/MENA regional formats.
+    ("PHONE_NUMBER", re.compile(
+        r"(?<!\d)(?:\+\d{1,3}[\s-]?)?\(?\d{2,4}\)?[\s.-]?\d{3,4}[\s.-]?\d{3,5}(?!\d)"
+    )),
     ("EMAIL_ADDRESS", re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")),
-    ("PHONE_NUMBER", re.compile(r"(?<!\d)(?:\+?\d{1,3}[\s-]?)?(?:[6-9]\d{4}[\s-]?\d{5}|\d{3}[\s-]\d{3}[\s-]\d{4})(?!\d)")),
+    # Payment cards: 15–16 digit sequences (with optional spaces or dashes between groups).
     ("CREDIT_CARD", re.compile(r"(?<!\d)(?:\d[ -]?){15}\d(?!\d)")),
 ]
-PRESIDIO_ENTITIES = ["PERSON", "PHONE_NUMBER", "EMAIL_ADDRESS", "CREDIT_CARD", "IP_ADDRESS", "URL",
-                     "IN_AADHAAR", "IN_PAN", "IN_PASSPORT", "IN_VOTER", "IN_VEHICLE_REGISTRATION", "MEDICAL_LICENSE"]
+
+# Presidio built-in entities — provider-neutral and language-independent.
+# IN_* recognisers are excluded; country-specific structured IDs are handled by REGEX_PATTERNS above.
+PRESIDIO_ENTITIES = [
+    "PERSON",
+    "PHONE_NUMBER",
+    "EMAIL_ADDRESS",
+    "CREDIT_CARD",
+    "IP_ADDRESS",
+    "URL",
+    "PASSPORT",          # Presidio built-in: ICAO passport numbers
+    "MEDICAL_LICENSE",
+    "DATE_TIME",         # dates of birth or appointment dates that could re-identify a patient
+    "LOCATION",          # home address fragments
+]
 DEFAULT_SPACY_MODELS: dict[str, str] = {"en": "en_core_web_sm", "ar": "en_core_web_sm"}
 
 

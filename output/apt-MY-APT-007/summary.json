@@ -1,0 +1,151 @@
+{
+  "markdown": "# Overview\nThe patient presented with a few days of frequent loose, watery stools, lower left abdominal cramps, vomiting, feverishness, and weakness, following a Chinese takeaway meal. The doctor suspected gastroenteritis and recommended conservative management, including hydration, electrolyte replenishment, paracetamol, and time off work, with a follow-up if symptoms persist.\n\n## Chief complaint\nDiarrhea\n\n## Symptoms and history\n- Frequent loose and watery stools affecting day-to-day activities.\n- Lower left abdominal pain described as a muscular cramp.\n- Going to the toilet six to seven times a day.\n- Feeling weak and shaky.\n- Felt a bit hot with a temperature when symptoms started three or four days ago.\n- Vomited at the start of symptoms with normal food color and no blood, but has stopped vomiting now.\n- Loss of appetite but able to hold down fluids, soups, smoothies, and liquid foods.\n- Ate at a Chinese restaurant with friends before symptoms started.\n- One child at home was vomiting, but has no diarrhea.\n- History of asthma, well controlled with an inhaler.\n\n## Assessment discussed\n- Gastroenteritis, which is a tummy bug or infection of the tummy.\n\n## Advice and instructions\n- Focus on conservative management, ensuring good hydration by drinking fluids.\n- Take diolite from the pharmacy to help replenish minerals and vitamins.\n- Take paracetamol, two tablets up to four times a day, if feeling feverish and weak.\n- Take time off work to rest and allow the bug to clear from your system.\n\n## Follow-up\n- Return to see the doctor again if symptoms have not improved in a few days for potential further tests such as a stool sample.\n\n## Medications discussed\n- inhaler\n- diolite\n- paracetamol: Two tablets up to four times a day",
+  "summary": {
+    "overview": "The patient presented with a few days of frequent loose, watery stools, lower left abdominal cramps, vomiting, feverishness, and weakness, following a Chinese takeaway meal. The doctor suspected gastroenteritis and recommended conservative management, including hydration, electrolyte replenishment, paracetamol, and time off work, with a follow-up if symptoms persist.",
+    "chief_complaint": "Diarrhea",
+    "symptoms_and_history": [
+      {
+        "text": "Frequent loose and watery stools affecting day-to-day activities.",
+        "speaker": "patient",
+        "evidence_quote": "I've just had some diarrhea for <DATE_TIME>, and it's been affecting me. I need to stay close to the toilet. And, yeah, it's been affecting my day to day activities.",
+        "verified": true
+      },
+      {
+        "text": "Lower left abdominal pain described as a muscular cramp.",
+        "speaker": "patient",
+        "evidence_quote": "So it's, like, in my lower abdomen. So, yeah, just to one side. On the left side. It feels like a cramp, like a muscular cramp.",
+        "verified": false
+      },
+      {
+        "text": "Going to the toilet six to seven times a day.",
+        "speaker": "patient",
+        "evidence_quote": "Probably, like, six, seven times a day.",
+        "verified": true
+      },
+      {
+        "text": "Feeling weak and shaky.",
+        "speaker": "patient",
+        "evidence_quote": "I feel a bit weak and shaky.",
+        "verified": true
+      },
+      {
+        "text": "Felt a bit hot with a temperature when symptoms started three or four days ago.",
+        "speaker": "patient",
+        "evidence_quote": "I haven't had a fever at the moment, but I did notice a temperature when the symptoms started. So, yeah, around about three or four days ago.",
+        "verified": true
+      },
+      {
+        "text": "Vomited at the start of symptoms with normal food color and no blood, but has stopped vomiting now.",
+        "speaker": "patient",
+        "evidence_quote": "I vomited at the start of the symptoms, but now I've stopped vomiting.",
+        "verified": true
+      },
+      {
+        "text": "Loss of appetite but able to hold down fluids, soups, smoothies, and liquid foods.",
+        "speaker": "patient",
+        "evidence_quote": "I had a loss of appetite. So I haven't been eating as much. Okay. But I've been able to hold down fluids.",
+        "verified": true
+      },
+      {
+        "text": "Ate at a Chinese restaurant with friends before symptoms started.",
+        "speaker": "patient",
+        "evidence_quote": "I ate at a Chinese restaurant with friends.",
+        "verified": true
+      },
+      {
+        "text": "One child at home was vomiting, but has no diarrhea.",
+        "speaker": "patient",
+        "evidence_quote": "I have a wife and two kids, and one child was vomiting, but they haven't got diarrhea.",
+        "verified": true
+      },
+      {
+        "text": "History of asthma, well controlled with an inhaler.",
+        "speaker": "patient",
+        "evidence_quote": "other than asthma, I use an inhaler. Everything else is fine.",
+        "verified": true
+      }
+    ],
+    "examination_and_findings": [],
+    "assessment_discussed": [
+      {
+        "text": "Gastroenteritis, which is a tummy bug or infection of the tummy.",
+        "speaker": "doctor",
+        "evidence_quote": "It seems like you may have something called gastroenteritis. Which is essentially just a tummy bug or infection of your of your tummy.",
+        "verified": true
+      }
+    ],
+    "medications": [
+      {
+        "name": "inhaler",
+        "instruction": null,
+        "evidence_quote": "other than asthma, I use an inhaler.",
+        "verified": true
+      },
+      {
+        "name": "diolite",
+        "instruction": null,
+        "evidence_quote": "there are things like diolite you can get from the pharmacy, which it's... It helps replenish some of your minerals and vitamins.",
+        "verified": true
+      },
+      {
+        "name": "paracetamol",
+        "instruction": "Two tablets up to four times a day",
+        "evidence_quote": "taking some paracetamol. Yeah. Two tablets up to four times a day for <DATE_TIME> can also help.",
+        "verified": true
+      }
+    ],
+    "advice_and_instructions": [
+      {
+        "text": "Focus on conservative management, ensuring good hydration by drinking fluids.",
+        "speaker": "doctor",
+        "evidence_quote": "At this stage, what what we'd recommend is just what we say conservative management. So I don't think you need anything like antibiotics. It's really just making sure you're well hydrated, so drinking <PERSON>. Fluids.",
+        "verified": true
+      },
+      {
+        "text": "Take diolite from the pharmacy to help replenish minerals and vitamins.",
+        "speaker": "doctor",
+        "evidence_quote": "there are things like diolite you can get from the pharmacy, which it's... It helps replenish some of your minerals and vitamins.",
+        "verified": true
+      },
+      {
+        "text": "Take paracetamol, two tablets up to four times a day, if feeling feverish and weak.",
+        "speaker": "doctor",
+        "evidence_quote": "If you are feeling feverish and weak, taking some paracetamol. Yeah. Two tablets up to four times a day for <DATE_TIME> can also help.",
+        "verified": true
+      },
+      {
+        "text": "Take time off work to rest and allow the bug to clear from your system.",
+        "speaker": "doctor",
+        "evidence_quote": "I'll certainly advise you to take some time off work. Actually, I know you're quite keen to work. I would say <DATE_TIME> Yeah. Clears from your system. Just take some time off and rest.",
+        "verified": true
+      }
+    ],
+    "follow_up": [
+      {
+        "text": "Return to see the doctor again if symptoms have not improved in a few days for potential further tests such as a stool sample.",
+        "speaker": "doctor",
+        "evidence_quote": "if your symptoms haven't got better, you know, in in <DATE_TIME>, I'd like you to come back and see you again. Okay. Sure. Because if it is ongoing, then we have to wonder whether there's something else causing symptoms. Yep. And we may need to do further tests, like taking a sample of your stool so we can test that",
+        "verified": true
+      }
+    ],
+    "unclear_or_missing": [],
+    "language": "English"
+  },
+  "guardrail_report": {
+    "passed": true,
+    "schema_ok": true,
+    "safety_ok": true,
+    "grounded_ok": true,
+    "ungrounded_ratio": 0.053,
+    "items_checked": 19,
+    "urgent_flags": [],
+    "issues": [
+      {
+        "check": "groundedness",
+        "severity": "warning",
+        "message": "evidence quote not found in transcript for 'Lower left abdominal pain described as a muscular cramp.'",
+        "path": "symptoms_and_history[1]"
+      }
+    ]
+  }
+}

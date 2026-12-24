@@ -19,8 +19,21 @@ from src.summarization import SummarizationService
 
 
 def build_default_deps(settings: AppSettings, appointment_id: str, dry_run: bool = False) -> Deps:
-    metrics = RunMetrics(settings.llm.gemini_price_input_per_m, settings.llm.gemini_price_output_per_m,
-                         settings.stt.deepgram_price_per_hour)
+    # Pick LLM prices for whichever provider will actually run (Gemini primary, Groq fallback).
+    if settings.llm.gemini_api_key:
+        llm_price_in = settings.llm.gemini_price_input_per_m
+        llm_price_out = settings.llm.gemini_price_output_per_m
+    else:
+        llm_price_in = settings.llm.groq_llm_price_input_per_m
+        llm_price_out = settings.llm.groq_llm_price_output_per_m
+    # Pick STT price for whichever provider will actually run (Deepgram > Groq > Sarvam).
+    if settings.stt.deepgram_api_key:
+        stt_price = settings.stt.deepgram_price_per_hour
+    elif settings.stt.groq_api_key:
+        stt_price = settings.stt.groq_price_per_hour
+    else:
+        stt_price = settings.stt.sarvam_price_per_hour
+    metrics = RunMetrics(llm_price_in, llm_price_out, stt_price)
     llm = build_llm_provider(settings.llm, usage_sink=metrics.record_llm)
     return Deps(
         settings=settings,

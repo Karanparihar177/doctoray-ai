@@ -1,0 +1,639 @@
+{
+  "provider": "deepgram",
+  "model": "nova-3",
+  "language": "en",
+  "duration_seconds": 457.9,
+  "segments": [
+    {
+      "start": 2.72,
+      "end": 3.5199997,
+      "speaker": "SPEAKER_0",
+      "text": "Hello?"
+    },
+    {
+      "start": 3.84,
+      "end": 5.52,
+      "speaker": "SPEAKER_0",
+      "text": "Hello. How are you? Hi."
+    },
+    {
+      "start": 6.72,
+      "end": 9.599999,
+      "speaker": "SPEAKER_1",
+      "text": "Should we stop? Yeah. Okay. Hello. Good"
+    },
+    {
+      "start": 10.48,
+      "end": 11.92,
+      "speaker": "SPEAKER_1",
+      "text": "morning. So how can I help you this morning?"
+    },
+    {
+      "start": 12.495,
+      "end": 14.8949995,
+      "speaker": "SPEAKER_0",
+      "text": "Hi. I've just had some"
+    },
+    {
+      "start": 15.375,
+      "end": 17.695,
+      "speaker": "SPEAKER_0",
+      "text": "diarrhea for the last three days,"
+    },
+    {
+      "start": 18.895,
+      "end": 25.294998,
+      "speaker": "SPEAKER_0",
+      "text": "and it's been affecting me. I need to stay close to the toilet. And, yeah, it's been affecting my day to day activities."
+    },
+    {
+      "start": 25.89,
+      "end": 27.57,
+      "speaker": "SPEAKER_1",
+      "text": "Yeah. I'm sorry to hear that."
+    },
+    {
+      "start": 28.05,
+      "end": 34.21,
+      "speaker": "SPEAKER_1",
+      "text": "And and when you say diarrhea, what do you mean by diarrhea? Do you mean you're going to the toilet more often, or are your stools more loose?"
+    },
+    {
+      "start": 34.69,
+      "end": 38.93,
+      "speaker": "SPEAKER_0",
+      "text": "Yeah. So it's like loose and watery stool, going to the toilet quite often,"
+    },
+    {
+      "start": 39.535,
+      "end": 43.855,
+      "speaker": "SPEAKER_0",
+      "text": "and, like, some pain in my, like, lower stomach."
+    },
+    {
+      "start": 43.935,
+      "end": 56.41,
+      "speaker": "SPEAKER_1",
+      "text": "Okay. And how many times a day are you going, let's say, over the last couple of days? Probably, like, six, seven times a day. Six, seven times a day. And you mentioned it's mainly watery. Have you noticed any other things like blood in your stools?"
+    },
+    {
+      "start": 56.57,
+      "end": 67.774994,
+      "speaker": "SPEAKER_1",
+      "text": "No. No blood. Yeah. Just watery and loose stool. Okay. And you mentioned you've had some pain in your tummy as well. Yep. Whereabouts is the pain exactly? So it's, like, in my lower abdomen. So,"
+    },
+    {
+      "start": 68.015,
+      "end": 68.494995,
+      "speaker": "SPEAKER_0",
+      "text": "like,"
+    },
+    {
+      "start": 69.534996,
+      "end": 72.975,
+      "speaker": "SPEAKER_1",
+      "text": "yeah, just to one side. One side. And what side is that?"
+    },
+    {
+      "start": 73.454994,
+      "end": 80.03,
+      "speaker": "SPEAKER_1",
+      "text": "On the left side. Left side. Okay. And can you describe the pain to me? Yeah. It feels like"
+    },
+    {
+      "start": 80.03,
+      "end": 81.07,
+      "speaker": "SPEAKER_0",
+      "text": "a cramp,"
+    },
+    {
+      "start": 81.63,
+      "end": 83.47,
+      "speaker": "SPEAKER_0",
+      "text": "like a muscular cramp. And,"
+    },
+    {
+      "start": 84.43,
+      "end": 95.725,
+      "speaker": "SPEAKER_1",
+      "text": "yeah, I feel a bit weak and shaky. Okay. And does the pain... Is that... Is it there all the time, or does it come and go? It comes and goes. Come and go. Does the pain move anywhere else? For example, towards your back?"
+    },
+    {
+      "start": 96.445,
+      "end": 104.445,
+      "speaker": "SPEAKER_1",
+      "text": "No. Just mainly in my stomach. Okay. Fine. And you mentioned you've been feeling quite weak and shaky as well. What do mean by shaky? Do you mean you've been having..."
+    },
+    {
+      "start": 105.06,
+      "end": 106.9,
+      "speaker": "SPEAKER_1",
+      "text": "Have you been feeling feverish, for example?"
+    },
+    {
+      "start": 107.7,
+      "end": 115.38,
+      "speaker": "SPEAKER_0",
+      "text": "Yeah. It doesn't feel like... Yeah. I just been for a week. I haven't had a fever at the moment, but I did notice a temperature"
+    },
+    {
+      "start": 115.62,
+      "end": 117.22,
+      "speaker": "SPEAKER_0",
+      "text": "when the symptoms started."
+    },
+    {
+      "start": 118.145,
+      "end": 122.545,
+      "speaker": "SPEAKER_0",
+      "text": "So, So, yeah, around about three or four days ago. You measure your temperature then?"
+    },
+    {
+      "start": 122.865,
+      "end": 131.345,
+      "speaker": "SPEAKER_0",
+      "text": "Yeah. I I didn't measure my temperature. No. But I felt just a bit hot. Okay. Okay. Yeah. Any other symptoms like sweating or"
+    },
+    {
+      "start": 131.70001,
+      "end": 132.90001,
+      "speaker": "SPEAKER_1",
+      "text": "night? No."
+    },
+    {
+      "start": 132.90001,
+      "end": 133.54001,
+      "speaker": "SPEAKER_1",
+      "text": "No."
+    },
+    {
+      "start": 133.70001,
+      "end": 136.90001,
+      "speaker": "SPEAKER_1",
+      "text": "And any vomiting at all? Yeah. So"
+    },
+    {
+      "start": 137.38,
+      "end": 140.74002,
+      "speaker": "SPEAKER_0",
+      "text": "I vomited at the start of the symptoms, but now"
+    },
+    {
+      "start": 141.06001,
+      "end": 142.50002,
+      "speaker": "SPEAKER_0",
+      "text": "I've stopped vomiting."
+    },
+    {
+      "start": 142.82,
+      "end": 147.505,
+      "speaker": "SPEAKER_1",
+      "text": "You stopped vomiting. Okay. And was your vomit... I know it's not nice to talk about, but was just normal"
+    },
+    {
+      "start": 147.905,
+      "end": 149.02501,
+      "speaker": "SPEAKER_1",
+      "text": "food color?"
+    },
+    {
+      "start": 149.665,
+      "end": 155.66501,
+      "speaker": "SPEAKER_1",
+      "text": "Yeah. Yeah. Just normal vomit. Yeah. And there was no blood in your vomit. Is that right? No blood. No. No? Okay."
+    },
+    {
+      "start": 155.905,
+      "end": 157.26501,
+      "speaker": "SPEAKER_1",
+      "text": "Yeah. And"
+    },
+    {
+      "start": 157.505,
+      "end": 161.745,
+      "speaker": "SPEAKER_1",
+      "text": "any other symptoms at all? So you mentioned tummy pain. You mentioned diarrhea. You mentioned your vomiting."
+    },
+    {
+      "start": 162.31,
+      "end": 164.31,
+      "speaker": "SPEAKER_1",
+      "text": "Yep. Anything else that comes to mind?"
+    },
+    {
+      "start": 165.03,
+      "end": 167.11,
+      "speaker": "SPEAKER_0",
+      "text": "I had a loss of appetite."
+    },
+    {
+      "start": 167.26999,
+      "end": 172.63,
+      "speaker": "SPEAKER_0",
+      "text": "So I haven't been eating as much. Okay. But I've been able to hold down fluids."
+    },
+    {
+      "start": 173.34999,
+      "end": 178.365,
+      "speaker": "SPEAKER_1",
+      "text": "Okay. So you're drinking fluids. Yeah. What kind of foods have you managed to eat and anything?"
+    },
+    {
+      "start": 179.405,
+      "end": 181.32501,
+      "speaker": "SPEAKER_0",
+      "text": "Just soups and,"
+    },
+    {
+      "start": 181.805,
+      "end": 183.24501,
+      "speaker": "SPEAKER_0",
+      "text": "yeah, light foods,"
+    },
+    {
+      "start": 183.325,
+      "end": 184.845,
+      "speaker": "SPEAKER_0",
+      "text": "like smoothies and,"
+    },
+    {
+      "start": 185.165,
+      "end": 188.38,
+      "speaker": "SPEAKER_0",
+      "text": "yeah, liquid foods mainly. Okay. Fine."
+    },
+    {
+      "start": 189.34,
+      "end": 190.22,
+      "speaker": "SPEAKER_1",
+      "text": "And so"
+    },
+    {
+      "start": 190.62,
+      "end": 196.54001,
+      "speaker": "SPEAKER_1",
+      "text": "you started three days ago with symptoms. Are you aware of any triggers which may have caused the symptoms to to kick on? So for example,"
+    },
+    {
+      "start": 196.78,
+      "end": 201.66,
+      "speaker": "SPEAKER_1",
+      "text": "things like takeaway foods or eating out or being around other people who would similar symptoms."
+    },
+    {
+      "start": 202.205,
+      "end": 205.24501,
+      "speaker": "SPEAKER_0",
+      "text": "Yeah. So I had takeaway about four days ago."
+    },
+    {
+      "start": 206.765,
+      "end": 209.88501,
+      "speaker": "SPEAKER_0",
+      "text": "But other than that, I've, yeah, been"
+    },
+    {
+      "start": 210.365,
+      "end": 211.485,
+      "speaker": "SPEAKER_0",
+      "text": "eating normally."
+    },
+    {
+      "start": 211.725,
+      "end": 213.485,
+      "speaker": "SPEAKER_0",
+      "text": "I think in unusual."
+    },
+    {
+      "start": 213.485,
+      "end": 214.845,
+      "speaker": "SPEAKER_1",
+      "text": "Yeah. Do you remember what you ate?"
+    },
+    {
+      "start": 216.18001,
+      "end": 219.46,
+      "speaker": "SPEAKER_0",
+      "text": "Yeah. I I ate at a Chinese restaurant with friends."
+    },
+    {
+      "start": 219.62001,
+      "end": 223.14001,
+      "speaker": "SPEAKER_1",
+      "text": "Okay. Anyone else unwell with similar symptoms?"
+    },
+    {
+      "start": 223.78,
+      "end": 227.46,
+      "speaker": "SPEAKER_0",
+      "text": "So no one else in the family. So I have a wife and two kids, and one"
+    },
+    {
+      "start": 228.515,
+      "end": 233.795,
+      "speaker": "SPEAKER_0",
+      "text": "child was vomiting, but they haven't got diarrhea. It's no one with the same symptoms."
+    },
+    {
+      "start": 234.035,
+      "end": 235.875,
+      "speaker": "SPEAKER_1",
+      "text": "Okay. Okay. Fine."
+    },
+    {
+      "start": 237.235,
+      "end": 242.83499,
+      "speaker": "SPEAKER_1",
+      "text": "Right. And in terms of your your overall health, are you normally feeling well? Or"
+    },
+    {
+      "start": 243.89,
+      "end": 246.45,
+      "speaker": "SPEAKER_0",
+      "text": "Yeah. I mean, other than asthma,"
+    },
+    {
+      "start": 246.53,
+      "end": 250.21,
+      "speaker": "SPEAKER_0",
+      "text": "I use an inhaler. Everything else is fine."
+    },
+    {
+      "start": 250.76999,
+      "end": 253.17,
+      "speaker": "SPEAKER_1",
+      "text": "Okay. And is your asthma well controlled?"
+    },
+    {
+      "start": 253.81,
+      "end": 254.61,
+      "speaker": "SPEAKER_0",
+      "text": "Yeah."
+    },
+    {
+      "start": 254.61,
+      "end": 265.015,
+      "speaker": "SPEAKER_1",
+      "text": "That's fine. I just, yeah, use an inhaler, and that's under control. Fine. And you don't have any other tummy problem, bowel problem I should be aware of? No. No. Okay."
+    },
+    {
+      "start": 265.575,
+      "end": 268.37503,
+      "speaker": "SPEAKER_1",
+      "text": "And apart from the inhalers, do you take any other medications?"
+    },
+    {
+      "start": 269.495,
+      "end": 271.33502,
+      "speaker": "SPEAKER_0",
+      "text": "No. No other medications."
+    },
+    {
+      "start": 271.495,
+      "end": 275.97003,
+      "speaker": "SPEAKER_1",
+      "text": "Okay. Fine. And in terms of just your your day to day life, you said it's been affecting your life."
+    },
+    {
+      "start": 276.37003,
+      "end": 278.85004,
+      "speaker": "SPEAKER_1",
+      "text": "Yeah. In what way has it been affecting your life?"
+    },
+    {
+      "start": 279.49002,
+      "end": 285.57,
+      "speaker": "SPEAKER_0",
+      "text": "So I need to stay close to the toilet because I go quite frequently during the... These past three days. Okay."
+    },
+    {
+      "start": 286.455,
+      "end": 288.215,
+      "speaker": "SPEAKER_0",
+      "text": "Yeah. Other than that, it's"
+    },
+    {
+      "start": 288.775,
+      "end": 292.615,
+      "speaker": "SPEAKER_1",
+      "text": "Yeah. Yeah. The main concern. And have you... Are you currently working at the moment?"
+    },
+    {
+      "start": 293.095,
+      "end": 297.41498,
+      "speaker": "SPEAKER_0",
+      "text": "Yes. Yeah. I I work. You work? I'm"
+    },
+    {
+      "start": 297.41498,
+      "end": 298.29498,
+      "speaker": "SPEAKER_0",
+      "text": "an accountant."
+    },
+    {
+      "start": 298.375,
+      "end": 301.01498,
+      "speaker": "SPEAKER_1",
+      "text": "Okay. Have you been going to work the last three days, or you've been at home?"
+    },
+    {
+      "start": 301.77002,
+      "end": 313.05002,
+      "speaker": "SPEAKER_1",
+      "text": "Yeah. I've been going to work. Okay. That must be difficult for you then. Yeah. It's been quite difficult. Right. And you said you mentioned you live with a wife and two children. Is that right? Yes. Yep. Alright."
+    },
+    {
+      "start": 313.37,
+      "end": 316.17,
+      "speaker": "SPEAKER_1",
+      "text": "Just a couple of other question we need to ask, sir. Do you smoke at all?"
+    },
+    {
+      "start": 316.905,
+      "end": 320.02502,
+      "speaker": "SPEAKER_1",
+      "text": "No. I don't smoke. And do you drink much in a way of alcohol?"
+    },
+    {
+      "start": 320.58502,
+      "end": 323.385,
+      "speaker": "SPEAKER_0",
+      "text": "No. I I don't drink alcohol. No. Okay."
+    },
+    {
+      "start": 323.545,
+      "end": 324.665,
+      "speaker": "SPEAKER_1",
+      "text": "Yeah. So,"
+    },
+    {
+      "start": 326.105,
+      "end": 327.545,
+      "speaker": "SPEAKER_1",
+      "text": "normally, at this stage, I like to"
+    },
+    {
+      "start": 328.265,
+      "end": 329.545,
+      "speaker": "SPEAKER_1",
+      "text": "examine you if that's okay. But"
+    },
+    {
+      "start": 330.345,
+      "end": 333.40002,
+      "speaker": "SPEAKER_1",
+      "text": "Yeah. But but having listened to your stories, I think you..."
+    },
+    {
+      "start": 334.12,
+      "end": 342.92,
+      "speaker": "SPEAKER_1",
+      "text": "Just to recap, the... For the last three days, you've been having loose stool, diarrhea, a bit of tummy pain, mainly on the left hand side, and vomiting and being generally quite weak and lethargic."
+    },
+    {
+      "start": 343.24,
+      "end": 351.015,
+      "speaker": "SPEAKER_1",
+      "text": "Yeah. You mentioned you're having this Chinese takeaway as well three days ago, and I wonder whether that might be the cause of your problems. Okay. It seems like you may have something"
+    },
+    {
+      "start": 351.655,
+      "end": 353.255,
+      "speaker": "SPEAKER_1",
+      "text": "called gastroenteritis."
+    },
+    {
+      "start": 353.415,
+      "end": 353.975,
+      "speaker": "SPEAKER_1",
+      "text": "Okay."
+    },
+    {
+      "start": 354.375,
+      "end": 358.375,
+      "speaker": "SPEAKER_1",
+      "text": "Which is essentially just a tummy bug or infection of your of your tummy."
+    },
+    {
+      "start": 358.91998,
+      "end": 359.56,
+      "speaker": "SPEAKER_1",
+      "text": "Yeah."
+    },
+    {
+      "start": 360.36,
+      "end": 364.76,
+      "speaker": "SPEAKER_1",
+      "text": "Mainly caused by viruses, but they can be a possibility of bacteria"
+    },
+    {
+      "start": 365.56,
+      "end": 367.4,
+      "speaker": "SPEAKER_1",
+      "text": "causing your symptoms. Yeah."
+    },
+    {
+      "start": 369.0,
+      "end": 373.615,
+      "speaker": "SPEAKER_1",
+      "text": "At this stage, what what we'd recommend is just what we say conservative management."
+    },
+    {
+      "start": 373.695,
+      "end": 376.255,
+      "speaker": "SPEAKER_1",
+      "text": "So I don't think you need anything like antibiotics."
+    },
+    {
+      "start": 376.255,
+      "end": 379.135,
+      "speaker": "SPEAKER_1",
+      "text": "It's really just making sure you're well hydrated,"
+    },
+    {
+      "start": 379.375,
+      "end": 380.815,
+      "speaker": "SPEAKER_1",
+      "text": "so drinking Mhmm. Fluids."
+    },
+    {
+      "start": 383.29498,
+      "end": 385.455,
+      "speaker": "SPEAKER_1",
+      "text": "There there are things like"
+    },
+    {
+      "start": 385.1,
+      "end": 388.30002,
+      "speaker": "SPEAKER_1",
+      "text": "diolite you can get from the pharmacy, which it's..."
+    },
+    {
+      "start": 388.54,
+      "end": 391.82,
+      "speaker": "SPEAKER_1",
+      "text": "It helps replenish some of your minerals and vitamins."
+    },
+    {
+      "start": 391.98,
+      "end": 402.18503,
+      "speaker": "SPEAKER_1",
+      "text": "Okay. And if you are having vomiting and diarrhea, would say recommend that at first, you know, first couple of days. Yeah. If you are feeling feverish and weak, taking some paracetamol."
+    },
+    {
+      "start": 402.665,
+      "end": 412.665,
+      "speaker": "SPEAKER_1",
+      "text": "Yeah. Two tablets up to four times a day for the first few days can also help. I'll certainly advise you to take some time off work. Actually, I know you're quite keen to work. I would say next two two to three days"
+    },
+    {
+      "start": 413.97998,
+      "end": 417.66,
+      "speaker": "SPEAKER_1",
+      "text": "Yeah. Clears from your system. Just take some time off and rest."
+    },
+    {
+      "start": 418.86,
+      "end": 429.185,
+      "speaker": "SPEAKER_1",
+      "text": "Yeah. You know, if your symptoms haven't got better, you know, in in three to four days, I'd like you to come back and see you again. Okay. Sure. Because if it is ongoing, then we have to wonder whether there's something else causing symptoms."
+    },
+    {
+      "start": 429.505,
+      "end": 435.42502,
+      "speaker": "SPEAKER_1",
+      "text": "Yep. And we may need to do further tests, like taking a sample of your stool so we can test that,"
+    },
+    {
+      "start": 436.625,
+      "end": 437.74503,
+      "speaker": "SPEAKER_1",
+      "text": "etcetera, etcetera."
+    },
+    {
+      "start": 438.065,
+      "end": 443.44,
+      "speaker": "SPEAKER_0",
+      "text": "Yep. Sure. Yeah. How's that sound? That sounds great. Yeah. Yeah. Do you have any questions for me?"
+    },
+    {
+      "start": 444.16,
+      "end": 444.72,
+      "speaker": "SPEAKER_0",
+      "text": "No."
+    },
+    {
+      "start": 445.04,
+      "end": 448.72,
+      "speaker": "SPEAKER_1",
+      "text": "No further questions. No. Okay. Is is the treatment plan clear?"
+    },
+    {
+      "start": 449.79498,
+      "end": 456.435,
+      "speaker": "SPEAKER_1",
+      "text": "Yeah. Yeah. That's that's very clear. Thank you. Great. Well, I wish you all the best. Okay. Thank you. Thank you. Bye. Bye bye."
+    }
+  ],
+  "text": "[00:02] SPEAKER_0: Hello?\n[00:03] SPEAKER_0: Hello. How are you? Hi.\n[00:06] SPEAKER_1: Should we stop? Yeah. Okay. Hello. Good\n[00:10] SPEAKER_1: morning. So how can I help you this morning?\n[00:12] SPEAKER_0: Hi. I've just had some\n[00:15] SPEAKER_0: diarrhea for the last three days,\n[00:18] SPEAKER_0: and it's been affecting me. I need to stay close to the toilet. And, yeah, it's been affecting my day to day activities.\n[00:25] SPEAKER_1: Yeah. I'm sorry to hear that.\n[00:28] SPEAKER_1: And and when you say diarrhea, what do you mean by diarrhea? Do you mean you're going to the toilet more often, or are your stools more loose?\n[00:34] SPEAKER_0: Yeah. So it's like loose and watery stool, going to the toilet quite often,\n[00:39] SPEAKER_0: and, like, some pain in my, like, lower stomach.\n[00:43] SPEAKER_1: Okay. And how many times a day are you going, let's say, over the last couple of days? Probably, like, six, seven times a day. Six, seven times a day. And you mentioned it's mainly watery. Have you noticed any other things like blood in your stools?\n[00:56] SPEAKER_1: No. No blood. Yeah. Just watery and loose stool. Okay. And you mentioned you've had some pain in your tummy as well. Yep. Whereabouts is the pain exactly? So it's, like, in my lower abdomen. So,\n[01:08] SPEAKER_0: like,\n[01:09] SPEAKER_1: yeah, just to one side. One side. And what side is that?\n[01:13] SPEAKER_1: On the left side. Left side. Okay. And can you describe the pain to me? Yeah. It feels like\n[01:20] SPEAKER_0: a cramp,\n[01:21] SPEAKER_0: like a muscular cramp. And,\n[01:24] SPEAKER_1: yeah, I feel a bit weak and shaky. Okay. And does the pain... Is that... Is it there all the time, or does it come and go? It comes and goes. Come and go. Does the pain move anywhere else? For example, towards your back?\n[01:36] SPEAKER_1: No. Just mainly in my stomach. Okay. Fine. And you mentioned you've been feeling quite weak and shaky as well. What do mean by shaky? Do you mean you've been having...\n[01:45] SPEAKER_1: Have you been feeling feverish, for example?\n[01:47] SPEAKER_0: Yeah. It doesn't feel like... Yeah. I just been for a week. I haven't had a fever at the moment, but I did notice a temperature\n[01:55] SPEAKER_0: when the symptoms started.\n[01:58] SPEAKER_0: So, So, yeah, around about three or four days ago. You measure your temperature then?\n[02:02] SPEAKER_0: Yeah. I I didn't measure my temperature. No. But I felt just a bit hot. Okay. Okay. Yeah. Any other symptoms like sweating or\n[02:11] SPEAKER_1: night? No.\n[02:12] SPEAKER_1: No.\n[02:13] SPEAKER_1: And any vomiting at all? Yeah. So\n[02:17] SPEAKER_0: I vomited at the start of the symptoms, but now\n[02:21] SPEAKER_0: I've stopped vomiting.\n[02:22] SPEAKER_1: You stopped vomiting. Okay. And was your vomit... I know it's not nice to talk about, but was just normal\n[02:27] SPEAKER_1: food color?\n[02:29] SPEAKER_1: Yeah. Yeah. Just normal vomit. Yeah. And there was no blood in your vomit. Is that right? No blood. No. No? Okay.\n[02:35] SPEAKER_1: Yeah. And\n[02:37] SPEAKER_1: any other symptoms at all? So you mentioned tummy pain. You mentioned diarrhea. You mentioned your vomiting.\n[02:42] SPEAKER_1: Yep. Anything else that comes to mind?\n[02:45] SPEAKER_0: I had a loss of appetite.\n[02:47] SPEAKER_0: So I haven't been eating as much. Okay. But I've been able to hold down fluids.\n[02:53] SPEAKER_1: Okay. So you're drinking fluids. Yeah. What kind of foods have you managed to eat and anything?\n[02:59] SPEAKER_0: Just soups and,\n[03:01] SPEAKER_0: yeah, light foods,\n[03:03] SPEAKER_0: like smoothies and,\n[03:05] SPEAKER_0: yeah, liquid foods mainly. Okay. Fine.\n[03:09] SPEAKER_1: And so\n[03:10] SPEAKER_1: you started three days ago with symptoms. Are you aware of any triggers which may have caused the symptoms to to kick on? So for example,\n[03:16] SPEAKER_1: things like takeaway foods or eating out or being around other people who would similar symptoms.\n[03:22] SPEAKER_0: Yeah. So I had takeaway about four days ago.\n[03:26] SPEAKER_0: But other than that, I've, yeah, been\n[03:30] SPEAKER_0: eating normally.\n[03:31] SPEAKER_0: I think in unusual.\n[03:33] SPEAKER_1: Yeah. Do you remember what you ate?\n[03:36] SPEAKER_0: Yeah. I I ate at a Chinese restaurant with friends.\n[03:39] SPEAKER_1: Okay. Anyone else unwell with similar symptoms?\n[03:43] SPEAKER_0: So no one else in the family. So I have a wife and two kids, and one\n[03:48] SPEAKER_0: child was vomiting, but they haven't got diarrhea. It's no one with the same symptoms.\n[03:54] SPEAKER_1: Okay. Okay. Fine.\n[03:57] SPEAKER_1: Right. And in terms of your your overall health, are you normally feeling well? Or\n[04:03] SPEAKER_0: Yeah. I mean, other than asthma,\n[04:06] SPEAKER_0: I use an inhaler. Everything else is fine.\n[04:10] SPEAKER_1: Okay. And is your asthma well controlled?\n[04:13] SPEAKER_0: Yeah.\n[04:14] SPEAKER_1: That's fine. I just, yeah, use an inhaler, and that's under control. Fine. And you don't have any other tummy problem, bowel problem I should be aware of? No. No. Okay.\n[04:25] SPEAKER_1: And apart from the inhalers, do you take any other medications?\n[04:29] SPEAKER_0: No. No other medications.\n[04:31] SPEAKER_1: Okay. Fine. And in terms of just your your day to day life, you said it's been affecting your life.\n[04:36] SPEAKER_1: Yeah. In what way has it been affecting your life?\n[04:39] SPEAKER_0: So I need to stay close to the toilet because I go quite frequently during the... These past three days. Okay.\n[04:46] SPEAKER_0: Yeah. Other than that, it's\n[04:48] SPEAKER_1: Yeah. Yeah. The main concern. And have you... Are you currently working at the moment?\n[04:53] SPEAKER_0: Yes. Yeah. I I work. You work? I'm\n[04:57] SPEAKER_0: an accountant.\n[04:58] SPEAKER_1: Okay. Have you been going to work the last three days, or you've been at home?\n[05:01] SPEAKER_1: Yeah. I've been going to work. Okay. That must be difficult for you then. Yeah. It's been quite difficult. Right. And you said you mentioned you live with a wife and two children. Is that right? Yes. Yep. Alright.\n[05:13] SPEAKER_1: Just a couple of other question we need to ask, sir. Do you smoke at all?\n[05:16] SPEAKER_1: No. I don't smoke. And do you drink much in a way of alcohol?\n[05:20] SPEAKER_0: No. I I don't drink alcohol. No. Okay.\n[05:23] SPEAKER_1: Yeah. So,\n[05:26] SPEAKER_1: normally, at this stage, I like to\n[05:28] SPEAKER_1: examine you if that's okay. But\n[05:30] SPEAKER_1: Yeah. But but having listened to your stories, I think you...\n[05:34] SPEAKER_1: Just to recap, the... For the last three days, you've been having loose stool, diarrhea, a bit of tummy pain, mainly on the left hand side, and vomiting and being generally quite weak and lethargic.\n[05:43] SPEAKER_1: Yeah. You mentioned you're having this Chinese takeaway as well three days ago, and I wonder whether that might be the cause of your problems. Okay. It seems like you may have something\n[05:51] SPEAKER_1: called gastroenteritis.\n[05:53] SPEAKER_1: Okay.\n[05:54] SPEAKER_1: Which is essentially just a tummy bug or infection of your of your tummy.\n[05:58] SPEAKER_1: Yeah.\n[06:00] SPEAKER_1: Mainly caused by viruses, but they can be a possibility of bacteria\n[06:05] SPEAKER_1: causing your symptoms. Yeah.\n[06:09] SPEAKER_1: At this stage, what what we'd recommend is just what we say conservative management.\n[06:13] SPEAKER_1: So I don't think you need anything like antibiotics.\n[06:16] SPEAKER_1: It's really just making sure you're well hydrated,\n[06:19] SPEAKER_1: so drinking Mhmm. Fluids.\n[06:23] SPEAKER_1: There there are things like\n[06:25] SPEAKER_1: diolite you can get from the pharmacy, which it's...\n[06:28] SPEAKER_1: It helps replenish some of your minerals and vitamins.\n[06:31] SPEAKER_1: Okay. And if you are having vomiting and diarrhea, would say recommend that at first, you know, first couple of days. Yeah. If you are feeling feverish and weak, taking some paracetamol.\n[06:42] SPEAKER_1: Yeah. Two tablets up to four times a day for the first few days can also help. I'll certainly advise you to take some time off work. Actually, I know you're quite keen to work. I would say next two two to three days\n[06:53] SPEAKER_1: Yeah. Clears from your system. Just take some time off and rest.\n[06:58] SPEAKER_1: Yeah. You know, if your symptoms haven't got better, you know, in in three to four days, I'd like you to come back and see you again. Okay. Sure. Because if it is ongoing, then we have to wonder whether there's something else causing symptoms.\n[07:09] SPEAKER_1: Yep. And we may need to do further tests, like taking a sample of your stool so we can test that,\n[07:16] SPEAKER_1: etcetera, etcetera.\n[07:18] SPEAKER_0: Yep. Sure. Yeah. How's that sound? That sounds great. Yeah. Yeah. Do you have any questions for me?\n[07:24] SPEAKER_0: No.\n[07:25] SPEAKER_1: No further questions. No. Okay. Is is the treatment plan clear?\n[07:29] SPEAKER_1: Yeah. Yeah. That's that's very clear. Thank you. Great. Well, I wish you all the best. Okay. Thank you. Thank you. Bye. Bye bye."
+}

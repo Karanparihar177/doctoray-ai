@@ -1,0 +1,65 @@
+{
+  "appointment_id": "MY-APT-008",
+  "status": "completed",
+  "exit_code": 0,
+  "retryable": false,
+  "error": null,
+  "dry_run": false,
+  "transcript_saved": true,
+  "summary_saved": true,
+  "block_reasons": null,
+  "guardrails_passed": true,
+  "guardrail_issues": [],
+  "urgent_flags": [],
+  "pii_counts": {
+    "DATE_TIME": 14,
+    "PERSON": 2
+  },
+  "trace_id": "01a2a785-1c4a-715f-aa2a-80fb70dd6651",
+  "metrics": {
+    "total_ms": 21511,
+    "stage_ms": {
+      "fetch_videos": 5,
+      "extract_audio": 5998,
+      "transcribe": 7347,
+      "save_transcript": 1,
+      "input_guardrails": 4231,
+      "summarise": 3623,
+      "output_guardrails": 9,
+      "save_summary": 2
+    },
+    "llm_calls": [
+      {
+        "purpose": "input_screen",
+        "model": "gemini-3.5-flash-lite",
+        "input_tokens": 2864,
+        "output_tokens": 59,
+        "latency_ms": 2177,
+        "cost_usd": 0.001653
+      },
+      {
+        "purpose": "summary",
+        "model": "gemini-3.5-flash-lite",
+        "input_tokens": 3295,
+        "output_tokens": 1164,
+        "latency_ms": 3618,
+        "cost_usd": 0.006012
+      }
+    ],
+    "llm_tokens": {
+      "input": 6159,
+      "output": 1223
+    },
+    "stt": {
+      "provider": "deepgram",
+      "model": "nova-3",
+      "audio_seconds": 457.9,
+      "cost_usd": 0.032818
+    },
+    "cost_usd": {
+      "stt": 0.032818,
+      "llm": 0.007665,
+      "total": 0.040483
+    }
+  }
+}

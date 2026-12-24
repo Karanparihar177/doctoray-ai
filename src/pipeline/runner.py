@@ -61,8 +61,10 @@ def run(
     deps = deps or build_default_deps(settings, appointment_id, dry_run)
     pipeline = Pipeline(deps)
     graph = build_graph(pipeline)
-    config = {"run_name": "appointment_summary", "tags": ["doctoray-ai", "deepgram", "gemini"],
-              "metadata": {"appointment_id": appointment_id, "llm_model": deps.llm.model_name}}
+    config = {"run_name": "appointment_summary",
+              "tags": ["doctoray-ai", deps.stt.name, deps.llm.model_name],
+              "metadata": {"appointment_id": appointment_id, "llm_model": deps.llm.model_name,
+                           "stt_provider": deps.stt.name, "stt_model": deps.stt.model}}
 
     final: dict = {}
     status, error, retryable, trace_id = "failed", None, False, None

@@ -1,0 +1,113 @@
+{
+  "markdown": "# Overview\nA patient presented with a few days of frequent loose, watery stools, lower left abdominal cramp-like pain, initial vomiting, and a history of a Chinese takeaway meal. The doctor discussed a likely diagnosis of gastroenteritis, advised conservative management with hydration and paracetamol, and recommended taking time off work with a follow-up if symptoms persist.\n\n## Chief complaint\nDiarrhea\n\n## Symptoms and history\n- The patient experienced diarrhea for a few days, going to the toilet six to seven times a day with loose and watery stools.\n- The patient reported lower left abdominal pain that feels like a muscular cramp and comes and goes.\n- The patient felt weak and shaky.\n- The patient felt a bit hot with a temperature when symptoms started three or four days ago.\n- The patient vomited at the start of the symptoms with normal food color and no blood, but vomiting has stopped.\n- The patient had a loss of appetite and was mainly eating light foods like soups, smoothies, and liquids while being able to hold down fluids.\n- The patient ate a Chinese takeaway meal with friends prior to the onset of symptoms.\n- The patient has a history of asthma which is well controlled with an inhaler, and takes no other medications.\n\n## Assessment discussed\n- The doctor suspects gastroenteritis, which is a tummy bug or infection caused mainly by viruses or potentially bacteria.\n\n## Advice and instructions\n- The doctor recommended conservative management, focusing on staying well-hydrated by drinking fluids.\n- The doctor suggested getting diolite from the pharmacy to replenish minerals and vitamins.\n- The doctor advised taking paracetamol, two tablets up to four times a day, if feeling feverish and weak.\n- The doctor advised the patient to take time off work to rest and let the condition clear from their system.\n\n## Follow-up\n- The doctor asked the patient to come back in a few days if symptoms have not improved, so further tests like a stool sample can be considered.",
+  "summary": {
+    "overview": "A patient presented with a few days of frequent loose, watery stools, lower left abdominal cramp-like pain, initial vomiting, and a history of a Chinese takeaway meal. The doctor discussed a likely diagnosis of gastroenteritis, advised conservative management with hydration and paracetamol, and recommended taking time off work with a follow-up if symptoms persist.",
+    "chief_complaint": "Diarrhea",
+    "symptoms_and_history": [
+      {
+        "text": "The patient experienced diarrhea for a few days, going to the toilet six to seven times a day with loose and watery stools.",
+        "speaker": "patient",
+        "evidence_quote": "I've just had some diarrhea for <DATE_TIME>, and it's been affecting me. I need to stay close to the toilet.",
+        "verified": true
+      },
+      {
+        "text": "The patient reported lower left abdominal pain that feels like a muscular cramp and comes and goes.",
+        "speaker": "patient",
+        "evidence_quote": "So it's, like, in my lower abdomen. So, yeah, just to one side. One side. On the left side.",
+        "verified": true
+      },
+      {
+        "text": "The patient felt weak and shaky.",
+        "speaker": "patient",
+        "evidence_quote": "yeah, I feel a bit weak and shaky.",
+        "verified": true
+      },
+      {
+        "text": "The patient felt a bit hot with a temperature when symptoms started three or four days ago.",
+        "speaker": "patient",
+        "evidence_quote": "I didn't measure my temperature. No. But I felt just a bit hot.",
+        "verified": true
+      },
+      {
+        "text": "The patient vomited at the start of the symptoms with normal food color and no blood, but vomiting has stopped.",
+        "speaker": "patient",
+        "evidence_quote": "I vomited at the start of the symptoms, but now I've stopped vomiting.",
+        "verified": true
+      },
+      {
+        "text": "The patient had a loss of appetite and was mainly eating light foods like soups, smoothies, and liquids while being able to hold down fluids.",
+        "speaker": "patient",
+        "evidence_quote": "I had a loss of appetite. So I haven't been eating as much. Okay. But I've been able to hold down fluids.",
+        "verified": true
+      },
+      {
+        "text": "The patient ate a Chinese takeaway meal with friends prior to the onset of symptoms.",
+        "speaker": "patient",
+        "evidence_quote": "I ate at a Chinese restaurant with friends.",
+        "verified": true
+      },
+      {
+        "text": "The patient has a history of asthma which is well controlled with an inhaler, and takes no other medications.",
+        "speaker": "patient",
+        "evidence_quote": "other than asthma, I use an inhaler. Everything else is fine.",
+        "verified": true
+      }
+    ],
+    "examination_and_findings": [],
+    "assessment_discussed": [
+      {
+        "text": "The doctor suspects gastroenteritis, which is a tummy bug or infection caused mainly by viruses or potentially bacteria.",
+        "speaker": "doctor",
+        "evidence_quote": "It seems like you may have something called gastroenteritis. Okay. Which is essentially just a tummy bug or infection of your of your tummy.",
+        "verified": true
+      }
+    ],
+    "medications": [],
+    "advice_and_instructions": [
+      {
+        "text": "The doctor recommended conservative management, focusing on staying well-hydrated by drinking fluids.",
+        "speaker": "doctor",
+        "evidence_quote": "At this stage, what what we'd recommend is just what we say conservative management. So I don't think you need anything like antibiotics. It's really just making sure you're well hydrated",
+        "verified": true
+      },
+      {
+        "text": "The doctor suggested getting diolite from the pharmacy to replenish minerals and vitamins.",
+        "speaker": "doctor",
+        "evidence_quote": "There there are things like diolite you can get from the pharmacy, which it's... It helps replenish some of your minerals and vitamins.",
+        "verified": true
+      },
+      {
+        "text": "The doctor advised taking paracetamol, two tablets up to four times a day, if feeling feverish and weak.",
+        "speaker": "doctor",
+        "evidence_quote": "If you are feeling feverish and weak, taking some paracetamol. Yeah. Two tablets up to four times a day for <DATE_TIME> can also help.",
+        "verified": true
+      },
+      {
+        "text": "The doctor advised the patient to take time off work to rest and let the condition clear from their system.",
+        "speaker": "doctor",
+        "evidence_quote": "I'll certainly advise you to take some time off work. Actually, I know you're quite keen to work. I would say <DATE_TIME> Yeah. Clears from your system. Just take some time off and rest.",
+        "verified": true
+      }
+    ],
+    "follow_up": [
+      {
+        "text": "The doctor asked the patient to come back in a few days if symptoms have not improved, so further tests like a stool sample can be considered.",
+        "speaker": "doctor",
+        "evidence_quote": "you know, if your symptoms haven't got better, you know, in in <DATE_TIME>, I'd like you to come back and see you again.",
+        "verified": true
+      }
+    ],
+    "unclear_or_missing": [],
+    "language": "English"
+  },
+  "guardrail_report": {
+    "passed": true,
+    "schema_ok": true,
+    "safety_ok": true,
+    "grounded_ok": true,
+    "ungrounded_ratio": 0.0,
+    "items_checked": 14,
+    "urgent_flags": [],
+    "issues": []
+  }
+}

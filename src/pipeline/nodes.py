@@ -68,7 +68,7 @@ class Pipeline:
             out = self.d.media.extract_audio(Path(video), self.d.workdir / f"audio_{i:02d}.{self.s.media.audio_format}")
             durations.append(self.d.media.duration(out))
             audio_paths.append(str(out))
-            # Path(video).unlink(missing_ok=True)  # the video is no longer needed once the audio exists
+            Path(video).unlink(missing_ok=True)  # video no longer needed once audio is extracted
         total = sum(durations)
         if total < 1:
             raise PermanentError("the video contains no usable audio")
@@ -80,14 +80,21 @@ class Pipeline:
         segments: list[Segment] = []
         detected, offset = None, 0.0
         used_provider, used_model = self.d.stt.name, self.d.stt.model
+        price_map = {
+            "deepgram": self.s.stt.deepgram_price_per_hour,
+            "groq": self.s.stt.groq_price_per_hour,
+            "sarvam": self.s.stt.sarvam_price_per_hour,
+        }
         for path, duration in zip(state["audio_paths"], state["audio_durations"]):
             with ls.trace(name="stt_transcribe", run_type="tool",
                           inputs={"provider": self.d.stt.name, "model": self.d.stt.model, "audio_seconds": round(duration, 1)}) as rt:
                 result = self.d.stt.transcribe(Path(path), language)
                 used_provider = result.provider or self.d.stt.name
                 used_model = result.model or self.d.stt.model
+                cost_usd = round(duration / 3600 * price_map.get(used_provider, self.s.stt.deepgram_price_per_hour), 6)
                 rt.end(outputs={"provider": used_provider, "model": used_model,
-                                "segments": len(result.segments), "language": result.language})
+                                "segments": len(result.segments), "language": result.language,
+                                "cost_usd": cost_usd})
             segments += [Segment(x.start + offset, x.end + offset, x.speaker, x.text) for x in result.segments]
             detected = detected or result.language
             offset += duration  # multiple recordings of one appointment are joined in order
@@ -98,11 +105,6 @@ class Pipeline:
                "duration_seconds": round(state["audio_seconds"], 1), "segments": [asdict(x) for x in segments]}
         raw_path = self.d.workdir / "transcript.raw.json"
         raw_path.write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
-        price_map = {
-            "deepgram": self.s.stt.deepgram_price_per_hour,
-            "groq": self.s.stt.groq_price_per_hour,
-            "sarvam": self.s.stt.sarvam_price_per_hour,
-        }
         price_per_hour = price_map.get(used_provider, self.s.stt.deepgram_price_per_hour)
         self.d.metrics.stt = {
             "provider": used_provider, "model": used_model, "audio_seconds": raw["duration_seconds"],
@@ -171,8 +173,25 @@ class Pipeline:
                                {"summary": state.get("summary"), "guardrail_report": report})
             return {"summary_saved": False}
         markdown = render_markdown(summary)
+        m = self.d.metrics.to_dict()
         self.d.backend.save_summary(appointment_id, summary, markdown, {
-            "model": self.d.llm.model_name, "guardrails_passed": passed, "urgent_flags": report.get("urgent_flags", []), "metrics": self.d.metrics.to_dict()})
+            "model": self.d.llm.model_name, "guardrails_passed": passed, "urgent_flags": report.get("urgent_flags", []), "metrics": m})
         self.d.local.write(appointment_id, "summary.json", {"markdown": markdown, "summary": summary.model_dump(),
                                                             "guardrail_report": report})
+        # Emit aggregated cost spans so they appear as named children in LangSmith.
+        with ls.trace(name="cost_summary", run_type="chain", inputs={"appointment_id": appointment_id}) as rt:
+            rt.end(outputs={
+                "stt_summary": m["stt"],
+                "llm_summary": {
+                    "total_input_tokens": m["llm_tokens"]["input"],
+                    "total_output_tokens": m["llm_tokens"]["output"],
+                    "cost_usd": m["cost_usd"]["llm"],
+                    "calls": m["llm_calls"],
+                },
+                "cost_metric": {
+                    "stt_usd": m["cost_usd"]["stt"],
+                    "llm_usd": m["cost_usd"]["llm"],
+                    "total_usd": m["cost_usd"]["total"],
+                },
+            })
         return {"summary_saved": True}

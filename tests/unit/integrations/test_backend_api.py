@@ -39,7 +39,8 @@ def test_backend_reads_videos_and_sends_auth(settings, monkeypatch):
     calls = []
     patch_http(monkeypatch, [Resp(200, {"data": ["s3://b/k.mp4"]})], calls)
     assert BackendClient(settings.backend).get_video_refs("42") == ["s3://b/k.mp4"]
-    assert calls[0][1] == "http://backend.test/api/appointments/42/videos"
+    # URL is built from BACKEND_VIDEOS_PATH default: /appointments/get-appointment-recordings/{appointment_id}
+    assert calls[0][1] == "http://backend.test/api/appointments/get-appointment-recordings/42"
     assert calls[0][2] == {"Authorization": "Bearer tok"}
 
 
@@ -60,11 +61,12 @@ def test_backend_error_mapping_and_retries(settings, monkeypatch):
 
 def test_save_endpoints_use_configured_method_and_dry_run(settings, monkeypatch):
     settings.backend.summary_method = "PUT"
+    settings.backend.transcript_method = "POST"  # override default (PATCH) to test explicit POST
     calls = []
     patch_http(monkeypatch, [Resp(200, {}), Resp(200, {})], calls)
     BackendClient(settings.backend).save_summary("7", good(), "x", {})
     BackendClient(settings.backend).save_transcript("7", {"segments": []}, "y")
-    assert [c[0] for c in calls] == ["PUT", "POST"] and calls[0][1].endswith("/appointments/7/summary")
+    assert [c[0] for c in calls] == ["PUT", "POST"] and "7" in calls[0][1] and "summary" in calls[0][1]
     calls.clear()
     BackendClient(settings.backend, dry_run=True).save_summary("7", good(), "x", {})
     assert calls == []

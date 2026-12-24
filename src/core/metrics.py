@@ -27,9 +27,10 @@ class RunMetrics:
     def add_stage_time(self, stage: str, ms: int) -> None:
         self.stage_ms[stage] = self.stage_ms.get(stage, 0) + ms
 
-    def record_llm(self, u: LlmUsage) -> None:
-        cost = (u.input_tokens * self.price_in_per_m + u.output_tokens * self.price_out_per_m) / 1_000_000
-        self.llm_calls.append({**u.__dict__, "cost_usd": round(cost, 6)})
+    def record_llm(self, u: LlmUsage) -> float:
+        cost = round((u.input_tokens * self.price_in_per_m + u.output_tokens * self.price_out_per_m) / 1_000_000, 6)
+        self.llm_calls.append({**u.__dict__, "cost_usd": cost})
+        return cost
 
     def to_dict(self) -> dict:
         llm_cost = sum(c["cost_usd"] for c in self.llm_calls)

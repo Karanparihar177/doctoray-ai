@@ -1,0 +1,33 @@
+{
+  "appointment_id": "12345",
+  "status": "failed",
+  "exit_code": 1,
+  "retryable": false,
+  "error": "fetch videos: backend rejected the credentials (401)",
+  "dry_run": true,
+  "transcript_saved": false,
+  "summary_saved": false,
+  "block_reasons": null,
+  "guardrails_passed": null,
+  "guardrail_issues": [],
+  "urgent_flags": [],
+  "pii_counts": null,
+  "trace_id": null,
+  "metrics": {
+    "total_ms": 416,
+    "stage_ms": {
+      "fetch_videos": 144
+    },
+    "llm_calls": [],
+    "llm_tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "stt": {},
+    "cost_usd": {
+      "stt": 0.0,
+      "llm": 0,
+      "total": 0.0
+    }
+  }
+}
