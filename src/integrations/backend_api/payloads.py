@@ -10,6 +10,19 @@ from src.summarization.doc_schemas import DocumentSummary
 from src.summarization.schemas import ClinicalSummary
 
 
+def _summary_metrics(meta: dict) -> dict | None:
+    metrics = meta.get("metrics")
+    if not isinstance(metrics, dict):
+        return None
+    tokens = metrics.get("llm_tokens") if isinstance(metrics.get("llm_tokens"), dict) else {}
+    costs = metrics.get("cost_usd") if isinstance(metrics.get("cost_usd"), dict) else {}
+    return {
+        "total_ms": metrics.get("total_ms", 0),
+        "llm_tokens": {"input": tokens.get("input", 0), "output": tokens.get("output", 0)},
+        "cost_usd": {"stt": costs.get("stt", 0), "llm": costs.get("llm", 0), "total": costs.get("total", 0)},
+    }
+
+
 def build_transcript_payload(
     raw: dict,
     text: str,
@@ -53,7 +66,7 @@ def build_document_summary_payload(
             "urgentFlags": meta.get("urgent_flags", []),
             "aiGenerated": True,
         },
-        "metrics": meta.get("metrics"),
+        "metrics": _summary_metrics(meta),
     }
     if status == 2 or error_message is not None or error is not None:
         payload["errorMessage"] = error_message
@@ -80,7 +93,7 @@ def build_summary_payload(
             "urgentFlags": meta.get("urgent_flags", []),
             "aiGenerated": True,
         },
-        "metrics": meta.get("metrics"),
+        "metrics": _summary_metrics(meta),
     }
     if status == 2 or error_message is not None or error is not None:
         payload["errorMessage"] = error_message
