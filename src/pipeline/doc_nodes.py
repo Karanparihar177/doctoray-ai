@@ -187,6 +187,21 @@ class DocumentPipeline:
         if summary is None or (not passed and self.s.guardrails.on_output_guardrail_failure == "skip"):
             self.d.local.write(document_id, "document_summary_rejected.json",
                                {"summary": state.get("summary"), "guardrail_report": report})
+            issues = report.get("issues", [])
+            issue_messages = [issue.get("message", "") for issue in issues if isinstance(issue, dict)]
+            reason = "; ".join(message for message in issue_messages if message)
+            if not reason:
+                reason = "The document summary did not pass the medical content checks."
+            self.d.backend.save_document_summary(
+                document_id,
+                None,
+                "",
+                {"model": self.d.llm.model_name, "document_type": None, "guardrails_passed": False,
+                 "urgent_flags": report.get("urgent_flags", []), "metrics": self.d.metrics.to_dict()},
+                status=2,
+                error_message=reason,
+                error={"type": "guardrail_rejection", "issues": issues, "retryable": False},
+            )
             return {"summary_saved": False}
         markdown = render_document_markdown(summary)
         m = self.d.metrics.to_dict()
